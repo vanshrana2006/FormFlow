@@ -46,7 +46,7 @@ export default function InsightsPage() {
           aria-label="Date window"
           value={days}
           onChange={(e) => setDays(Number(e.target.value))}
-          className="rounded-xl border border-white/[0.12] bg-[#0B0E1D] px-3 py-1.5 text-xs font-medium text-white outline-none focus:border-[#8B5CF6]"
+          className="rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-3 py-1.5 text-xs font-medium text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
         >
           <option value={7}>Last 7 days</option>
           <option value={30}>Last 30 days</option>
@@ -55,12 +55,14 @@ export default function InsightsPage() {
         </select>
       }
     >
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6">
-        <div className="mx-auto max-w-5xl space-y-6">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-8">
+        <div className="mx-auto max-w-6xl space-y-6">
           {loading || !data ? (
-            <div className="flex items-center gap-2 py-12 text-sm text-[#94A3B8]">
-              <Loader2 className="h-4 w-4 animate-spin text-[#8B5CF6]" />
-              <span>Calculating insights from database...</span>
+            <div className="flex items-center gap-2 py-12 text-sm text-[#8E9099]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#D4FF00]" />
+              <span className="font-mono-tech text-xs uppercase tracking-[0.12em]">
+                Calculating insights from database...
+              </span>
             </div>
           ) : (
             <>
@@ -91,9 +93,14 @@ export default function InsightsPage() {
               </div>
 
               <Card className="p-6">
-                <h2 className="text-sm font-semibold text-[#F8FAFC]">
-                  Submission Trend
-                </h2>
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                  <h2 className="font-display text-sm font-semibold tracking-tight text-[#F4F3EE]">
+                    Submission Trend
+                  </h2>
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#7A7B86]">
+                    DAILY TELEMETRY
+                  </span>
+                </div>
                 {data.daily_trend.length === 0 ? (
                   <div className="py-8">
                     <EmptyState
@@ -104,8 +111,8 @@ export default function InsightsPage() {
                     />
                   </div>
                 ) : (
-                  <div className="mt-5 flex h-44 items-end gap-2 border-b border-white/[0.08] pb-2">
-                    {data.daily_trend.map((pt) => {
+                  <div className="mt-5 flex h-44 items-end gap-2 border-b border-white/[0.1] pb-2">
+                    {data.daily_trend.map((pt, i) => {
                       const heightPct = Math.max(
                         8,
                         Math.round((pt.count / maxTrend) * 100)
@@ -113,17 +120,23 @@ export default function InsightsPage() {
                       return (
                         <div
                           key={pt.date}
-                          className="flex flex-1 flex-col items-center gap-1.5"
+                          className="flex h-full flex-1 flex-col items-center justify-end gap-1.5"
                           title={`${pt.date}: ${pt.count} submission(s)`}
                         >
-                          <span className="tabular-nums text-[11px] font-medium text-[#CBD5E1]">
+                          <span className="font-mono-tech tabular-nums text-[10px] font-medium text-[#CBD5E1]">
                             {pt.count}
                           </span>
-                          <div
-                            style={{ height: `${heightPct}%` }}
-                            className="w-full max-w-[36px] rounded-t-md bg-gradient-to-t from-[#7C3AED] to-[#38BDF8] transition-all"
-                          />
-                          <span className="truncate text-[10px] text-[#94A3B8]">
+                          <div className="flex w-full flex-1 items-end justify-center">
+                            <div
+                              style={{ height: `${heightPct}%` }}
+                              className={`w-full max-w-[32px] rounded-t-[2px] transition-all ${
+                                i === data.daily_trend.length - 1
+                                  ? "bg-[#D4FF00]"
+                                  : "bg-[#2B59FF]"
+                              }`}
+                            />
+                          </div>
+                          <span className="font-mono-tech truncate text-[10px] text-[#7A7B86]">
                             {pt.date.slice(5)}
                           </span>
                         </div>
@@ -134,15 +147,18 @@ export default function InsightsPage() {
               </Card>
 
               <Card className="overflow-hidden">
-                <div className="border-b border-white/[0.08] px-5 py-3.5">
-                  <h2 className="text-sm font-semibold text-[#F8FAFC]">
+                <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
+                  <h2 className="font-display text-sm font-semibold tracking-tight text-[#F4F3EE]">
                     Form Performance Comparison
                   </h2>
+                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#7A7B86]">
+                    {data.form_comparison.length} FORMS
+                  </span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-white/[0.08] bg-white/[0.03] text-xs font-semibold text-[#94A3B8]">
+                      <tr className="font-mono-tech border-b border-white/[0.08] bg-[#08080A] text-[10px] font-medium uppercase tracking-[0.14em] text-[#7A7B86]">
                         <th className="px-4 py-3">Form</th>
                         <th className="px-4 py-3">Status</th>
                         <th className="px-4 py-3">Responses</th>
@@ -152,11 +168,11 @@ export default function InsightsPage() {
                     </thead>
                     <tbody className="divide-y divide-white/[0.06]">
                       {data.form_comparison.map((row) => (
-                        <tr key={row.form_id} className="hover:bg-white/[0.04]">
-                          <td className="px-4 py-3 font-medium text-[#F8FAFC]">
+                        <tr key={row.form_id} className="hover:bg-white/[0.03]">
+                          <td className="px-4 py-3 font-medium text-[#F4F3EE]">
                             <Link
                               href={`/forms/${row.form_id}/results`}
-                              className="hover:text-[#38BDF8] hover:underline"
+                              className="hover:text-[#D4FF00]"
                             >
                               {row.title}
                             </Link>
@@ -171,13 +187,13 @@ export default function InsightsPage() {
                               {row.status === "published" ? "Published" : "Draft"}
                             </Badge>
                           </td>
-                          <td className="tabular-nums px-4 py-3 text-sm text-[#E2E8F0]">
+                          <td className="font-mono-tech tabular-nums px-4 py-3 text-xs text-[#F4F3EE]">
                             {row.total_responses}
                           </td>
-                          <td className="tabular-nums px-4 py-3 text-sm text-[#E2E8F0]">
+                          <td className="font-mono-tech tabular-nums px-4 py-3 text-xs text-[#F4F3EE]">
                             {row.completion_rate}%
                           </td>
-                          <td className="px-4 py-3 text-xs text-[#94A3B8]">
+                          <td className="font-mono-tech px-4 py-3 text-xs text-[#8E9099]">
                             {row.last_submitted_at
                               ? formatRelativeTime(row.last_submitted_at)
                               : "—"}

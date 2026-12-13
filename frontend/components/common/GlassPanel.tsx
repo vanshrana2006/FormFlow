@@ -4,7 +4,7 @@ import React from "react";
 
 interface GlassPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   glow?: boolean;
-  tone?: "default" | "violet" | "blue";
+  tone?: "default" | "violet" | "blue" | "volt";
 }
 
 export function GlassPanel({
@@ -15,16 +15,16 @@ export function GlassPanel({
   ...props
 }: GlassPanelProps) {
   const borderClass =
-    tone === "violet"
-      ? "border-[#8B5CF6]/35"
+    tone === "volt" || tone === "violet"
+      ? "border-[#D4FF00]/45"
       : tone === "blue"
-        ? "border-[#38BDF8]/35"
-        : "border-white/[0.12]";
+        ? "border-[#2B59FF]/50"
+        : "border-white/[0.13]";
 
   return (
     <div
-      className={`glass-panel rounded-2xl border ${borderClass} ${
-        glow ? "glass-panel-glow" : ""
+      className={`rounded-[6px] border bg-[#0F0F13] ${borderClass} ${
+        glow ? "shadow-[0_24px_64px_-24px_rgba(0,0,0,0.85)]" : ""
       } ${className}`}
       {...props}
     >

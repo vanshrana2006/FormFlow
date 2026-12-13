@@ -10,6 +10,7 @@ import React, {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
+import { getStoredAccessToken, setLoggingOut } from "@/lib/api";
 import { authService, type AuthSession } from "@/services/authService";
 
 interface AuthContextValue {
@@ -56,15 +57,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   useEffect(() => {
+    if (pathname === "/login") {
+      setLoggingOut(false);
+    }
     if (publicRoute) {
       setLoading(false);
-      // On homepage, check session passively if user already has a token
       if (pathname === "/" && !sessionRef.current) {
         try {
-          const hasStoredToken = Boolean(
-            typeof window !== "undefined" &&
-              window.localStorage.getItem("ff_auth_token")
-          );
+          const hasStoredToken = Boolean(getStoredAccessToken());
           if (hasStoredToken) {
             void authService
               .me()
@@ -85,17 +85,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [pathname, publicRoute, refreshSession]);
 
   const logout = useCallback(async () => {
+    setLoggingOut(true);
     await authService.logout();
     setSession(null);
-    router.push("/login");
+    router.replace("/login");
   }, [router]);
 
   if (!publicRoute && loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#05050A]">
-        <div className="flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-[#0D1020]/90 px-4 py-2 text-sm text-[#CBD5E1] shadow-[0_0_32px_-8px_rgba(139,92,246,0.45)] backdrop-blur-xl">
-          <Loader2 className="h-4 w-4 animate-spin text-[#A78BFA]" />
-          <span>Synchronizing workspace...</span>
+      <div className="flex min-h-screen items-center justify-center bg-[#08080A]">
+        <div className="flex items-center gap-2.5 border border-white/[0.14] bg-[#0F0F13] px-4 py-2 font-mono-tech text-xs uppercase tracking-[0.12em] text-[#F4F3EE]">
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D4FF00]" />
+          <span>Verifying session</span>
         </div>
       </div>
     );

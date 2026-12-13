@@ -101,26 +101,26 @@ export function AIAssistModal({
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            className="relative z-10 max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/[0.1] bg-[#0D1020] p-6 shadow-2xl"
+            className="relative z-10 max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close AI assistant"
-              className="absolute right-4 top-4 rounded-lg p-1 text-[#94A3B8] hover:bg-white/[0.08] hover:text-[#F8FAFC]"
+              className="absolute right-4 top-4 rounded-[3px] p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#7C3AED] text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-[#D4FF00]/40 bg-[#D4FF00]/10 text-[#D4FF00]">
                 <Sparkles className="h-4 w-4" />
               </div>
               <div>
-                <h2 className="text-base font-semibold text-[#F8FAFC]">
+                <h2 className="font-display text-base font-semibold tracking-tight text-[#F4F3EE]">
                   Form Assistant
                 </h2>
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[#8E9099]">
                   Generate structured form drafts using built-in templates (no API key needed)
                 </p>
               </div>
@@ -133,7 +133,7 @@ export function AIAssistModal({
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder="Describe the form you want (e.g. Customer NPS feedback survey, Job application, Event RSVP)..."
-                className="w-full resize-none rounded-lg border border-white/[0.1] p-3 text-sm outline-none focus:border-[#8B5CF6]"
+                className="w-full resize-none rounded-[4px] border border-white/[0.12] bg-[#08080A] p-3 text-sm text-[#F4F3EE] outline-none placeholder:text-[#64656F] focus:border-[#D4FF00]"
               />
               <div className="flex flex-wrap gap-1.5">
                 {[
@@ -145,7 +145,7 @@ export function AIAssistModal({
                     key={sample}
                     type="button"
                     onClick={() => setPrompt(sample)}
-                    className="rounded-full border border-white/[0.1] bg-[#0B0E1D] px-2.5 py-1 text-[11px] text-[#CBD5E1] hover:border-[#8B5CF6]/55 hover:text-[#F8FAFC]"
+                    className="rounded-[3px] border border-white/[0.1] bg-[#08080A] px-2.5 py-1 text-[11px] text-[#CBD5E1] hover:border-[#D4FF00]/60 hover:text-[#D4FF00]"
                   >
                     {sample}
                   </button>
@@ -154,7 +154,7 @@ export function AIAssistModal({
               <button
                 type="submit"
                 disabled={loading || prompt.trim().length < 3}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white hover:brightness-110 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#F4F3EE] px-4 py-2 text-xs font-semibold text-[#08080A] transition hover:bg-[#D4FF00] disabled:opacity-50"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -166,29 +166,29 @@ export function AIAssistModal({
             </form>
 
             {error && (
-              <p className="mt-3 text-xs font-medium text-rose-400">{error}</p>
+              <p className="mt-3 text-xs font-medium text-[#FF6B47]">{error}</p>
             )}
 
             {result && (
               <div className="mt-5 space-y-3 border-t border-white/[0.1] pt-4">
-                <div className="flex items-start gap-2 rounded-lg bg-[#080A16] p-3 text-xs text-[#CBD5E1]">
-                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#38BDF8]" />
+                <div className="flex items-start gap-2 rounded-[4px] border border-white/[0.08] bg-[#08080A] p-3 text-xs text-[#CBD5E1]">
+                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2B59FF]" />
                   <div>
                     <p>{result.message}</p>
                     {!result.external_llm_configured && (
-                      <p className="mt-1 text-[11px] text-[#94A3B8]">
+                      <p className="mt-1 text-[11px] text-[#8E9099]">
                         External LLM provider: unconfigured (<code>AI_PROVIDER_API_KEY</code> not set).
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-white/[0.1] p-4">
-                  <p className="text-sm font-semibold text-[#F8FAFC]">
+                <div className="rounded-[4px] border border-white/[0.1] bg-[#08080A] p-4">
+                  <p className="font-display text-sm font-semibold text-[#F4F3EE]">
                     {result.suggested_title}
                   </p>
                   {result.suggested_description && (
-                    <p className="mt-0.5 text-xs text-[#94A3B8]">
+                    <p className="mt-0.5 text-xs text-[#8E9099]">
                       {result.suggested_description}
                     </p>
                   )}
@@ -196,12 +196,12 @@ export function AIAssistModal({
                     {result.questions.map((q, idx) => (
                       <li
                         key={idx}
-                        className="flex items-center justify-between text-xs text-[#F8FAFC]"
+                        className="flex items-center justify-between text-xs text-[#F4F3EE]"
                       >
                         <span className="truncate">
                           {idx + 1}. {q.title}
                         </span>
-                        <span className="ml-2 shrink-0 rounded bg-white/[0.08] px-1.5 py-0.5 text-[10px] font-medium text-[#CBD5E1]">
+                        <span className="font-mono-tech ml-2 shrink-0 rounded-[2px] border border-white/10 bg-[#15151B] px-1.5 py-0.5 text-[10px] font-medium text-[#CBD5E1]">
                           {q.type}
                         </span>
                       </li>
@@ -214,7 +214,7 @@ export function AIAssistModal({
                     type="button"
                     onClick={handleApply}
                     disabled={applying}
-                    className="rounded-lg bg-[#6366F1] px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+                    className="rounded-[4px] bg-[#D4FF00] px-4 py-2 text-xs font-semibold text-[#08080A] hover:brightness-95 disabled:opacity-50"
                   >
                     {applying ? "Creating form..." : "Create form from draft"}
                   </button>

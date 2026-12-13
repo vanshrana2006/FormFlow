@@ -6,17 +6,12 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
+  ArrowDown,
   ArrowRight,
-  BarChart3,
-  Compass,
+  ArrowUpRight,
   Layers,
-  MousePointerClick,
-  Plug,
-  Sparkles,
-  Workflow,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { GlassPanel } from "@/components/common/GlassPanel";
 import { MagneticButton } from "@/components/common/MagneticButton";
 import { MotionText } from "@/components/common/MotionText";
 import {
@@ -39,7 +34,7 @@ const HeroThreeStage = dynamic(
     ),
   {
     ssr: false,
-    loading: () => <CosmicFallback title="Loading 3D hero scene" />,
+    loading: () => <CosmicFallback title="Loading FormFlow GLSL field" />,
   }
 );
 
@@ -50,7 +45,7 @@ const WorldThreeStage = dynamic(
     ),
   {
     ssr: false,
-    loading: () => <CosmicFallback title="Loading 3D universe destinations" />,
+    loading: () => <CosmicFallback title="Loading 3D studio atlas" />,
   }
 );
 
@@ -61,35 +56,14 @@ const ScrollThreeStage = dynamic(
     ),
   {
     ssr: false,
-    loading: () => <CosmicFallback title="Loading 3D scroll choreography" />,
+    loading: () => <CosmicFallback title="Loading scroll assembly stage" />,
   }
 );
 
-const DEST_ICONS: Record<WorldDestinationId, React.ReactNode> = {
-  create: <Layers className="h-4 w-4" />,
-  experience: <MousePointerClick className="h-4 w-4" />,
-  connect: <Plug className="h-4 w-4" />,
-  analyze: <BarChart3 className="h-4 w-4" />,
-  automate: <Workflow className="h-4 w-4" />,
-};
-
-const STORY_CHAPTERS = [
-  {
-    step: "01",
-    title: "Modular Blocks Snap Into Spatial Flow",
-    body: "Start from an idea or AI draft. Drag, reorder, branch, and style every prompt inside a zero-friction dark studio canvas.",
-  },
-  {
-    step: "02",
-    title: "Conversational Focus Doubles Completion",
-    body: "Respondents experience one luminous question at a time with keyboard shortcuts, live validation, and zero cognitive overload.",
-  },
-  {
-    step: "03",
-    title: "Signals Stream Into Contacts & Workflows",
-    body: "Every submission feeds live analytics, sanitized CSV exports, CRM webhooks, and idempotent automation pipelines.",
-  },
-];
+const MANIFESTO_WORDS =
+  "Most forms interrogate people with lifeless boxes. FormFlow turns every prompt into a calibrated conversation — one deliberate frame at a time — routing intent, logic and telemetry into living action.".split(
+    " "
+  );
 
 export function LandingUniverseClient() {
   const { session } = useAuth();
@@ -110,8 +84,8 @@ export function LandingUniverseClient() {
 
     const trigger = ScrollTrigger.create({
       trigger: el,
-      start: "top bottom",
-      end: "bottom top",
+      start: "top 75%",
+      end: "bottom 45%",
       scrub: true,
       onUpdate: (self) => {
         setScrollProgress(self.progress);
@@ -133,132 +107,145 @@ export function LandingUniverseClient() {
   return (
     <TransitionManager>
       <CustomCursor />
-      <div className="min-h-screen overflow-x-hidden bg-[#05050A] text-[#F8FAFC]">
-        {/* Top Floating Glass Navbar */}
-        <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#05050A]/75 backdrop-blur-xl">
-          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-8">
-            <Link href="/" className="group flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-[#7C3AED] to-[#3B82F6] text-white shadow-[0_0_24px_-4px_rgba(124,58,237,0.75)] transition group-hover:scale-105">
-                <Layers className="h-4 w-4" />
+      <div className="min-h-screen overflow-x-hidden bg-[#08080A] text-[#F4F3EE]">
+        {/* TOP ARCHITECTURAL HEADER */}
+        <header className="glass-header fixed inset-x-0 top-0 z-50 border-b border-white/[0.12]">
+          <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8">
+            <Link href="/" className="group flex items-center gap-3">
+              <div className="flex h-7 w-7 items-center justify-center rounded-[3px] bg-[#F4F3EE] text-[#08080A] transition group-hover:bg-[#D4FF00]">
+                <Layers className="h-3.5 w-3.5" />
               </div>
-              <span className="text-[15px] font-semibold tracking-tight text-white">
-                FormFlow
+              <span className="font-display text-sm font-bold tracking-[0.06em] uppercase text-[#F4F3EE]">
+                FORMFLOW
               </span>
             </Link>
 
             <nav
               aria-label="Landing navigation"
-              className="hidden items-center gap-7 text-xs font-medium text-[#CBD5E1] md:flex"
+              className="hidden items-center gap-8 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#A1A1AA] md:flex"
             >
-              <a href="#world" className="transition hover:text-white">
-                3D Universe
+              <a href="#story" className="transition hover:text-[#F4F3EE]">
+                Architecture <span className="text-[#52525B]">[01]</span>
               </a>
-              <a href="#story" className="transition hover:text-white">
-                Architecture
+              <a href="#world" className="transition hover:text-[#F4F3EE]">
+                Universe <span className="text-[#52525B]">[04]</span>
               </a>
-              <a href="#demo" className="transition hover:text-white">
-                Live Demo
+              <a href="#demo" className="transition hover:text-[#F4F3EE]">
+                Instrument <span className="text-[#52525B]">[02]</span>
               </a>
-              <Link href="/form/custfeed" className="transition hover:text-[#38BDF8]">
-                Public Survey
+              <Link
+                href="/form/custfeed"
+                className="transition hover:text-[#D4FF00]"
+              >
+                Live Survey <span className="text-[#2B59FF]">↗</span>
               </Link>
             </nav>
 
             <div className="flex items-center gap-2.5">
               <Link
                 href={session ? "/dashboard" : "/login"}
-                className="rounded-full border border-white/[0.14] bg-white/[0.04] px-4 py-2 text-xs font-semibold text-[#E2E8F0] transition hover:border-white/30 hover:bg-white/[0.09] hover:text-white"
+                className="rounded-[3px] border border-white/[0.16] px-3.5 py-1.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.1em] text-[#F4F3EE] transition hover:border-white/[0.45]"
               >
                 {session ? "Open Studio" : "Sign in"}
               </Link>
               <Link
                 href={primaryCtaHref}
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] px-4 py-2 text-xs font-semibold text-white shadow-[0_6px_22px_-4px_rgba(124,58,237,0.6)] transition hover:brightness-110"
+                className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#F4F3EE] px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.1em] text-[#08080A] transition hover:bg-[#D4FF00]"
               >
                 <span>Start Creating</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
           </div>
         </header>
 
-        {/* HERO SECTION */}
+        {/* SECTION 1 — EDITORIAL WEBGL HERO */}
         <section
           id="hero"
-          className="relative flex min-h-screen items-center overflow-hidden pt-20"
+          className="relative flex min-h-screen flex-col justify-between border-b border-white/[0.12] pt-14"
         >
-          {/* 3D WebGL Background Stage */}
+          {/* Full-bleed GLSL Contour Shader + Spline Field */}
           <div className="absolute inset-0 z-0">
             <HeroThreeStage />
           </div>
 
-          {/* Atmospheric radial readability vignette */}
+          {/* Readability gradient mask */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#05050A] via-[#05050A]/75 to-transparent"
+            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#08080A]/65 via-transparent to-[#08080A]/90"
           />
+
+          {/* Right Vertical Margin Index */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-t from-[#05050A] to-transparent"
-          />
+            className="pointer-events-none absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 items-center gap-3 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#71717A] xl:flex"
+          >
+            <span className="writing-vertical">
+              FF — 001 / CONVERSATIONAL SYSTEMS LAB
+            </span>
+          </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-8">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/35 bg-[#8B5CF6]/12 px-3.5 py-1.5 text-xs font-medium text-[#C4B5FD] backdrop-blur-md">
-                <Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />
-                <span>Next-Generation Spatial Form Platform</span>
-              </div>
+          <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 py-12 sm:px-8 sm:py-16">
+            <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#8E8E98]">
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 bg-[#D4FF00]" />
+                <span>FF-001 / RESPONSE ARCHITECTURE</span>
+              </span>
+              <span className="hidden sm:inline">21 FIELDS · LOGIC · LIVE ANALYTICS</span>
+            </div>
 
+            <div className="my-auto py-10">
               <MotionText
                 as="h1"
-                className="mt-6 text-4xl font-semibold leading-[1.04] tracking-[-0.03em] text-white sm:text-6xl lg:text-[68px]"
+                className="font-display max-w-5xl text-[clamp(3.1rem,8vw,7.3rem)] font-medium leading-[0.94] tracking-[-0.045em] text-[#F4F3EE]"
               >
-                Forms are just the beginning.
+                Forms are just
+                <br />
+                the beginning.
               </MotionText>
+            </div>
 
-              <MotionText
-                as="p"
-                delay={0.12}
-                className="mt-6 max-w-xl text-base leading-relaxed text-[#CBD5E1] sm:text-lg"
-              >
-                Create extraordinary experiences. Collect meaningful responses.
-                Discover what people really think.
-              </MotionText>
-
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <MagneticButton href={primaryCtaHref} variant="primary">
-                  <span>Start Creating</span>
-                  <ArrowRight className="h-4 w-4" />
-                </MagneticButton>
-                <MagneticButton onClick={scrollToWorld} variant="glass">
-                  <Compass className="h-4 w-4 text-[#38BDF8]" />
-                  <span>Explore FormFlow</span>
-                </MagneticButton>
+            <div className="grid items-end gap-8 border-t border-white/[0.14] pt-8 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <p className="max-w-lg text-base leading-relaxed text-[#D4D4D8] sm:text-lg">
+                  Create extraordinary experiences. Collect meaningful responses.
+                  Discover what people really think.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <MagneticButton href={primaryCtaHref} variant="primary">
+                    <span>Start Creating</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </MagneticButton>
+                  <MagneticButton onClick={scrollToWorld} variant="glass">
+                    <span>Explore FormFlow</span>
+                    <ArrowDown className="h-3.5 w-3.5 text-[#D4FF00]" />
+                  </MagneticButton>
+                </div>
               </div>
 
-              <div className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-white/[0.1] pt-6">
+              <div className="grid grid-cols-3 gap-4 border-t border-white/[0.1] pt-4 font-mono-tech lg:col-span-6 lg:border-t-0 lg:pt-0">
                 <div>
-                  <p className="text-xl font-semibold text-white tabular-nums">
-                    21+
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#71717A]">
+                    01 / Blocks
                   </p>
-                  <p className="mt-0.5 text-xs text-[#94A3B8]">
-                    Question blocks
+                  <p className="font-display mt-1 text-2xl font-semibold text-[#F4F3EE] tabular-nums">
+                    21
                   </p>
                 </div>
                 <div>
-                  <p className="text-xl font-semibold text-[#38BDF8] tabular-nums">
-                    5 Worlds
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#71717A]">
+                    02 / Atlas
                   </p>
-                  <p className="mt-0.5 text-xs text-[#94A3B8]">
-                    Unified studio
+                  <p className="font-display mt-1 text-2xl font-semibold text-[#D4FF00] tabular-nums">
+                    4 Stages
                   </p>
                 </div>
                 <div>
-                  <p className="text-xl font-semibold text-[#C4B5FD] tabular-nums">
-                    Real-Time
+                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#71717A]">
+                    03 / Engine
                   </p>
-                  <p className="mt-0.5 text-xs text-[#94A3B8]">
-                    Analytics &amp; CSV
+                  <p className="font-display mt-1 text-2xl font-semibold text-[#2B59FF] tabular-nums">
+                    Live SQL
                   </p>
                 </div>
               </div>
@@ -266,36 +253,105 @@ export function LandingUniverseClient() {
           </div>
         </section>
 
-        {/* INTERACTIVE 3D WORLD — 5 DESTINATIONS */}
+        {/* SECTION 2 — SCROLL-SCRUBBED EDITORIAL MANIFESTO + 3D ASSEMBLY */}
+        <section
+          id="story"
+          ref={storyContainerRef}
+          className="relative scroll-mt-16 border-b border-white/[0.12] bg-[#08080A] py-20 sm:py-28"
+        >
+          <div className="mx-auto grid max-w-[1440px] gap-12 px-4 sm:px-8 lg:grid-cols-12">
+            {/* Left Sticky 3D Blueprint Assembly */}
+            <div className="lg:col-span-4">
+              <div className="lg:sticky lg:top-24">
+                <div className="mb-3 flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8E8E98]">
+                  <span>THE RECORD // 01</span>
+                  <span className="tabular-nums text-[#D4FF00]">
+                    {Math.round(scrollProgress * 100)}% ASSEMBLED
+                  </span>
+                </div>
+                <div className="h-[340px] overflow-hidden border border-white/[0.14] bg-[#0B0B0E]">
+                  <ScrollThreeStage progress={scrollProgress} />
+                </div>
+                <p className="mt-3 font-mono-tech text-[11px] leading-relaxed text-[#71717A]">
+                  Scroll controls slab assembly geometry &amp; reading focal bar.
+                </p>
+              </div>
+            </div>
+
+            {/* Right Editorial Scroll-Scrubbed Text + 4-Stage Pipeline */}
+            <div className="space-y-16 lg:col-span-8">
+              <p className="font-display text-3xl font-medium leading-[1.14] tracking-[-0.03em] sm:text-5xl">
+                {MANIFESTO_WORDS.map((word, idx) => {
+                  const threshold = idx / MANIFESTO_WORDS.length;
+                  const lit = scrollProgress >= threshold * 0.85;
+                  return (
+                    <span
+                      key={`${word}-${idx}`}
+                      className={`inline-block transition-colors duration-200 ${
+                        lit ? "text-[#F4F3EE]" : "text-[#3F3F46]"
+                      }`}
+                    >
+                      {word}&nbsp;
+                    </span>
+                  );
+                })}
+              </p>
+
+              {/* Hairline 4-Step Narrative Matrix */}
+              <div className="divide-y divide-white/[0.12] border-y border-white/[0.12]">
+                {WORLD_DESTINATIONS.map((step) => (
+                  <div
+                    key={step.id}
+                    className="grid items-baseline gap-4 py-5 sm:grid-cols-12"
+                  >
+                    <span
+                      className="font-mono-tech text-xs font-semibold sm:col-span-2"
+                      style={{ color: step.accentHex }}
+                    >
+                      {step.index} / {step.label}
+                    </span>
+                    <h3 className="font-display text-lg font-medium text-[#F4F3EE] sm:col-span-4">
+                      {step.tagline}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#8E8E98] sm:col-span-6">
+                      {step.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 3 — INTERACTIVE 3D ARCHITECTURAL UNIVERSE (4 MONUMENTS) */}
         <section
           id="world"
-          className="relative border-t border-white/[0.07] bg-[#060711] py-20 sm:py-28"
+          className="relative scroll-mt-16 border-b border-white/[0.12] bg-[#0B0B0E] py-20 sm:py-28"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#38BDF8]">
-                  Interactive 3D Universe
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-8">
+                <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#D4FF00]">
+                  Interactive 3D Atlas
                 </p>
                 <MotionText
                   as="h2"
-                  className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+                  className="font-display mt-3 text-3xl font-medium tracking-[-0.03em] text-[#F4F3EE] sm:text-5xl"
                 >
-                  Navigate the five pillars of FormFlow
+                  CREATE → EXPERIENCE → CONNECT → UNDERSTAND
                 </MotionText>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-[#94A3B8]">
-                Click any 3D monument or select a destination below to fly the
-                camera across the studio constellation and launch directly into
-                that workflow.
+              <p className="text-sm leading-relaxed text-[#8E8E98] lg:col-span-4">
+                Select any architectural monument in 3D space or via tabs to fly
+                the camera across the FormFlow system and inspect its live route.
               </p>
             </div>
 
-            {/* Destination Selector Pills */}
+            {/* Destination Selector Tabs */}
             <div
               role="tablist"
-              aria-label="FormFlow 3D World Destinations"
-              className="mt-8 flex flex-wrap gap-2"
+              aria-label="FormFlow 3D Destinations"
+              className="mt-8 grid grid-cols-2 border border-white/[0.14] bg-[#08080A] sm:grid-cols-4"
             >
               {WORLD_DESTINATIONS.map((dest) => {
                 const isSelected = dest.id === selectedDest;
@@ -306,188 +362,134 @@ export function LandingUniverseClient() {
                     aria-selected={isSelected}
                     type="button"
                     onClick={() => setSelectedDest(dest.id)}
-                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold tracking-wide transition ${
+                    className={`flex items-center justify-between border-b border-r border-white/[0.12] px-4 py-3.5 text-left font-mono-tech text-xs transition last:border-r-0 sm:border-b-0 ${
                       isSelected
-                        ? "border-[#8B5CF6] bg-[#8B5CF6]/20 text-white shadow-[0_0_24px_-6px_rgba(139,92,246,0.7)]"
-                        : "border-white/[0.1] bg-white/[0.03] text-[#94A3B8] hover:border-white/25 hover:text-white"
+                        ? "bg-[#F4F3EE] font-semibold text-[#08080A]"
+                        : "text-[#A1A1AA] hover:bg-white/[0.04] hover:text-[#F4F3EE]"
                     }`}
                   >
-                    {DEST_ICONS[dest.id]}
-                    <span>{dest.label}</span>
+                    <span>
+                      {dest.index} {dest.label}
+                    </span>
+                    <span
+                      className="h-2 w-2"
+                      style={{ backgroundColor: dest.accentHex }}
+                    />
                   </button>
                 );
               })}
             </div>
 
-            {/* 3D World Viewport + Active Destination Glass HUD */}
-            <div className="relative mt-6 grid gap-6 lg:grid-cols-12">
-              <div className="relative h-[380px] overflow-hidden rounded-3xl border border-white/[0.1] bg-[#05050A] sm:h-[460px] lg:col-span-8">
+            {/* 3D Viewport + Architectural Spec Sheet */}
+            <div className="mt-4 grid gap-4 lg:grid-cols-12">
+              <div className="relative h-[380px] overflow-hidden border border-white/[0.14] bg-[#08080A] sm:h-[480px] lg:col-span-8">
                 <WorldThreeStage
                   selectedId={selectedDest}
                   onSelect={setSelectedDest}
                 />
-                <div className="pointer-events-none absolute left-4 top-4 rounded-full border border-white/10 bg-[#05050A]/70 px-3 py-1 text-[11px] font-medium text-[#CBD5E1] backdrop-blur-md">
-                  Click any 3D sculpture to inspect
+                <div className="pointer-events-none absolute left-4 top-4 border border-white/[0.16] bg-[#08080A]/90 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#A1A1AA]">
+                  Click 3D monument · Camera follows destination
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between lg:col-span-4">
-                <GlassPanel glow tone="blue" className="flex h-full flex-col justify-between p-6">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span
-                        className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em]"
-                        style={{
-                          backgroundColor: `${activeDest.accentHex}22`,
-                          color: "#F8FAFC",
-                          border: `1px solid ${activeDest.accentHex}55`,
-                        }}
-                      >
-                        {DEST_ICONS[activeDest.id]}
-                        <span>{activeDest.label}</span>
-                      </span>
-                      <span className="text-[11px] text-[#64748B]">
-                        Destination {WORLD_DESTINATIONS.findIndex((d) => d.id === activeDest.id) + 1}/5
-                      </span>
-                    </div>
-
-                    <h3 className="mt-5 text-2xl font-semibold tracking-tight text-white">
-                      {activeDest.tagline}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#CBD5E1]">
-                      {activeDest.description}
-                    </p>
+              <div className="flex flex-col justify-between border border-white/[0.14] bg-[#0F0F13] p-7 lg:col-span-4">
+                <div>
+                  <div className="flex items-center justify-between border-b border-white/[0.1] pb-4 font-mono-tech text-[11px] uppercase tracking-[0.14em]">
+                    <span style={{ color: activeDest.accentHex }}>
+                      {activeDest.specCode}
+                    </span>
+                    <span className="text-[#71717A]">{activeDest.index} / 04</span>
                   </div>
 
-                  <div className="mt-8 space-y-3 border-t border-white/[0.08] pt-5">
-                    <Link
-                      href={activeDest.href}
-                      className="flex w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_-8px_rgba(124,58,237,0.6)] transition hover:brightness-110"
-                    >
-                      <span>{activeDest.routeLabel}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                    <p className="text-[11px] text-[#94A3B8]">
-                      Real live workflow route inside FormFlow.
-                    </p>
-                  </div>
-                </GlassPanel>
+                  <h3 className="font-display mt-6 text-3xl font-medium tracking-tight text-[#F4F3EE]">
+                    {activeDest.tagline}
+                  </h3>
+                  <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
+                    {activeDest.description}
+                  </p>
+                </div>
+
+                <div className="mt-8 border-t border-white/[0.1] pt-6">
+                  <Link
+                    href={activeDest.href}
+                    className="flex w-full items-center justify-between rounded-[3px] bg-[#F4F3EE] px-4 py-3 font-mono-tech text-xs font-semibold uppercase tracking-[0.1em] text-[#08080A] transition hover:bg-[#D4FF00]"
+                  >
+                    <span>{activeDest.routeLabel}</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* SCROLL STORYTELLING SECTION */}
-        <section
-          id="story"
-          ref={storyContainerRef}
-          className="relative border-t border-white/[0.07] bg-[#05050A] py-20 sm:py-28"
-        >
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-8 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A78BFA]">
-                Spatial Architecture
-              </p>
-              <MotionText
-                as="h2"
-                className="text-3xl font-semibold tracking-tight text-white sm:text-4xl"
-              >
-                Every question assembles with purpose
-              </MotionText>
-
-              <div className="space-y-4 pt-2">
-                {STORY_CHAPTERS.map((ch, idx) => {
-                  const stageThreshold = idx * 0.28;
-                  const active = scrollProgress >= stageThreshold;
-                  return (
-                    <GlassPanel
-                      key={ch.step}
-                      tone={active ? "violet" : "default"}
-                      className={`p-5 transition duration-300 ${
-                        active ? "opacity-100" : "opacity-65"
-                      }`}
-                    >
-                      <div className="flex items-start gap-4">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 text-xs font-bold text-[#C4B5FD]">
-                          {ch.step}
-                        </span>
-                        <div>
-                          <h3 className="text-base font-semibold text-white">
-                            {ch.title}
-                          </h3>
-                          <p className="mt-1.5 text-sm leading-relaxed text-[#94A3B8]">
-                            {ch.body}
-                          </p>
-                        </div>
-                      </div>
-                    </GlassPanel>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="relative h-[400px] overflow-hidden rounded-3xl border border-white/[0.1] bg-[#080A16] sm:h-[480px] lg:col-span-6">
-              <ScrollThreeStage progress={scrollProgress} />
-              <div className="pointer-events-none absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl border border-white/10 bg-[#05050A]/75 px-4 py-2 text-xs text-[#CBD5E1] backdrop-blur-md">
-                <span>Scroll assembly telemetry</span>
-                <span className="tabular-nums font-semibold text-[#38BDF8]">
-                  {Math.round(scrollProgress * 100)}%
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* INTERACTIVE PRODUCT DEMO */}
+        {/* SECTION 4 — HIGH-CONTRAST GALLERY PAPER BAND: INTERACTIVE INSTRUMENT */}
         <section
           id="demo"
-          className="relative border-t border-white/[0.07] bg-cosmos py-20 sm:py-28"
+          className="bg-paper-editorial scroll-mt-16 border-b border-[#111113]/15 py-20 sm:py-28"
         >
           <div className="mx-auto max-w-5xl px-4 sm:px-8">
-            <div className="mb-10 text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#38BDF8]">
-                Feel The Conversational Flow
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2B59FF]">
+                  Instrument // Live Demonstration
+                </p>
+                <MotionText
+                  as="h2"
+                  className="font-display mt-3 text-4xl font-medium tracking-[-0.035em] text-[#111113] sm:text-5xl"
+                >
+                  Try the instrument.
+                </MotionText>
+              </div>
+              <p className="max-w-sm text-sm text-[#52525B]">
+                Experience FormFlow’s one-question-at-a-time pacing right here,
+                or launch the seeded public survey backed by PostgreSQL.
               </p>
-              <MotionText
-                as="h2"
-                className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
-              >
-                Try the respondent experience right here
-              </MotionText>
             </div>
 
             <InteractiveFormDemo />
           </div>
         </section>
 
-        {/* FOOTER */}
-        <footer className="border-t border-white/[0.08] bg-[#05050A] py-12">
-          <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-8">
-            <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#3B82F6] text-white">
-                <Layers className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-white">FormFlow Studio</p>
-                <p className="text-xs text-[#94A3B8]">
-                  Conversational forms, analytics &amp; workflow automation.
-                </p>
-              </div>
+        {/* SECTION 5 — EDITORIAL CLOSING CTA + FOOTER */}
+        <section className="bg-[#08080A] py-20 sm:py-24">
+          <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 px-4 sm:px-8 lg:flex-row lg:items-end">
+            <div>
+              <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#D4FF00]">
+                Deploy Your First Flow
+              </p>
+              <h2 className="font-display mt-3 max-w-2xl text-3xl font-medium tracking-[-0.03em] text-[#F4F3EE] sm:text-5xl">
+                Build forms that respect attention.
+              </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#94A3B8]">
-              <Link href="/dashboard" className="transition hover:text-white">
-                Forms Studio
+            <div className="flex flex-wrap items-center gap-3">
+              <MagneticButton href={primaryCtaHref} variant="primary">
+                <span>Open Studio</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </MagneticButton>
+              <MagneticButton href="/form/custfeed" variant="glass">
+                <span>Public Demo Survey</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#D4FF00]" />
+              </MagneticButton>
+            </div>
+          </div>
+
+          <div className="mx-auto mt-16 flex max-w-[1440px] flex-col justify-between gap-4 border-t border-white/[0.12] px-4 pt-8 font-mono-tech text-xs text-[#71717A] sm:flex-row sm:items-center sm:px-8">
+            <span>FF // FORMFLOW CONVERSATIONAL STUDIO</span>
+            <div className="flex flex-wrap gap-6">
+              <Link href="/dashboard" className="transition hover:text-[#F4F3EE]">
+                STUDIO
               </Link>
-              <Link href="/form/custfeed" className="transition hover:text-white">
-                Live Demo Survey
+              <Link href="/form/custfeed" className="transition hover:text-[#F4F3EE]">
+                LIVE SURVEY
               </Link>
-              <Link href="/login" className="transition hover:text-white">
-                Sign In / Register
+              <Link href="/login" className="transition hover:text-[#F4F3EE]">
+                SIGN IN
               </Link>
             </div>
           </div>
-        </footer>
+        </section>
       </div>
     </TransitionManager>
   );

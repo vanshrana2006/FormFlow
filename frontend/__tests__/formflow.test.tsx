@@ -914,7 +914,7 @@ describe("3D Landing Universe & Interactive Demo", () => {
     expect(screen.getByText(/Amazing 3D UX/)).toBeInTheDocument();
   });
 
-  it("renders LandingUniverseClient with WebGL fallback and 5 destination switcher", async () => {
+  it("renders LandingUniverseClient with WebGL fallback and 4 architectural destination switcher", async () => {
     const user = userEvent.setup();
     render(<LandingUniverseClient />);
 
@@ -925,17 +925,17 @@ describe("3D Landing Universe & Interactive Demo", () => {
       screen.getAllByRole("link", { name: /start creating/i }).length
     ).toBeGreaterThanOrEqual(2);
 
-    await user.click(screen.getByRole("tab", { name: /analyze/i }));
-    expect(screen.getByText("Live Response Telemetry")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /view insights/i })).toHaveAttribute(
+    await user.click(screen.getByRole("tab", { name: /understand/i }));
+    expect(screen.getAllByText("Telemetry & Response Matrix").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByRole("link", { name: /explore live insights/i })).toHaveAttribute(
       "href",
       "/insights"
     );
 
-    await user.click(screen.getByRole("tab", { name: /automate/i }));
-    expect(screen.getByText("Idempotent Workflows")).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: /connect/i }));
+    expect(screen.getAllByText("Signal Dispatch & CRM Sync").length).toBeGreaterThanOrEqual(1);
     expect(
-      screen.getByRole("link", { name: /inspect automations/i })
-    ).toHaveAttribute("href", "/automations");
+      screen.getByRole("link", { name: /configure integrations/i })
+    ).toHaveAttribute("href", "/integrations");
   });
 });

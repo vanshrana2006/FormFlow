@@ -134,7 +134,7 @@ export default function OverviewPage() {
             variant="outline"
             size="sm"
             onClick={() => setAiOpen(true)}
-            icon={<Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />}
+            icon={<Sparkles className="h-3.5 w-3.5 text-[#D4FF00]" />}
           >
             <span className="hidden sm:inline">Form Assistant</span>
           </Button>
@@ -151,31 +151,32 @@ export default function OverviewPage() {
     >
       <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8">
         <div className="mx-auto max-w-6xl space-y-6">
-          <div className="glass-panel glass-panel-glow flex flex-wrap items-end justify-between gap-4 rounded-2xl px-6 py-5">
+          <div className="flex flex-wrap items-end justify-between gap-4 rounded-[6px] border border-white/[0.12] bg-[#0F0F13] px-6 py-5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#38BDF8]">
+              <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[#D4FF00]">
+                {"// "}
                 {session?.workspace_name || "Workspace"}
               </p>
-              <h2 className="mt-1 text-2xl font-semibold tracking-tight text-white">
+              <h2 className="font-display mt-1.5 text-2xl font-semibold tracking-[-0.025em] text-[#F4F3EE]">
                 Welcome back{session?.name ? `, ${session.name.split(" ")[0]}` : ""}
               </h2>
-              <p className="mt-1 text-sm text-[#94A3B8]">
+              <p className="mt-1 text-sm text-[#8E9099]">
                 Monitor live form collection, conversion rates, and automated audience workflows.
               </p>
             </div>
             <div className="flex items-center gap-2">
               <Link
                 href="/dashboard"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.05] px-3.5 text-xs font-medium text-[#E2E8F0] transition hover:bg-white/[0.1] hover:text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#08080A] px-3.5 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30"
               >
                 <span>All forms</span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#94A3B8]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[#8E9099]" />
               </Link>
               <Link
                 href="/insights"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.05] px-3.5 text-xs font-medium text-[#E2E8F0] transition hover:bg-white/[0.1] hover:text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#08080A] px-3.5 text-xs font-medium text-[#F4F3EE] transition hover:border-[#D4FF00]/50 hover:text-[#D4FF00]"
               >
-                <BarChart3 className="h-3.5 w-3.5 text-[#38BDF8]" />
+                <BarChart3 className="h-3.5 w-3.5 text-[#2B59FF]" />
                 <span>Full insights</span>
               </Link>
             </div>
@@ -186,7 +187,7 @@ export default function OverviewPage() {
               {[1, 2, 3, 4].map((n) => (
                 <div
                   key={n}
-                  className="h-28 animate-pulse rounded-2xl border border-white/[0.08] bg-[#0D1020]/75 p-5"
+                  className="h-28 animate-pulse rounded-[6px] border border-white/[0.08] bg-[#0F0F13] p-5"
                 />
               ))}
             </div>
@@ -207,7 +208,7 @@ export default function OverviewPage() {
                 <Button
                   variant="outline"
                   onClick={() => setAiOpen(true)}
-                  icon={<Sparkles className="h-4 w-4 text-[#38BDF8]" />}
+                  icon={<Sparkles className="h-4 w-4 text-[#D4FF00]" />}
                 >
                   Draft with Assistant
                 </Button>
@@ -249,34 +250,34 @@ export default function OverviewPage() {
                 <Card className="overflow-hidden lg:col-span-7">
                   <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
                     <div>
-                      <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                      <h3 className="font-display text-sm font-semibold tracking-tight text-[#F4F3EE]">
                         Recent Forms
                       </h3>
-                      <p className="text-xs text-[#94A3B8]">
+                      <p className="font-mono-tech text-[11px] text-[#7A7B86]">
                         Sorted by most recently updated
                       </p>
                     </div>
                     <Link
                       href="/dashboard"
-                      className="text-xs font-medium text-[#38BDF8] hover:underline"
+                      className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#2B59FF] hover:text-[#D4FF00]"
                     >
-                      Manage all
+                      Manage all &rarr;
                     </Link>
                   </div>
                   <div className="divide-y divide-white/[0.07]">
                     {forms.slice(0, 5).map((form) => (
                       <div
                         key={form.id}
-                        className="flex items-center justify-between gap-3 px-5 py-3.5 transition hover:bg-white/[0.04]"
+                        className="flex items-center justify-between gap-3 px-5 py-3.5 transition hover:bg-white/[0.03]"
                       >
                         <div className="min-w-0 flex-1">
                           <Link
                             href={`/forms/${form.id}/edit`}
-                            className="block truncate text-sm font-medium text-[#F8FAFC] hover:text-[#38BDF8]"
+                            className="font-display block truncate text-sm font-medium text-[#F4F3EE] hover:text-[#D4FF00]"
                           >
                             {form.title}
                           </Link>
-                          <p className="mt-0.5 text-xs text-[#94A3B8]">
+                          <p className="font-mono-tech mt-0.5 text-[11px] text-[#7A7B86]">
                             {form.question_count} questions · Updated{" "}
                             {formatRelativeTime(form.updated_at)}
                           </p>
@@ -290,7 +291,7 @@ export default function OverviewPage() {
                           </Badge>
                           <Link
                             href={`/forms/${form.id}/results`}
-                            className="tabular-nums rounded-lg border border-white/[0.12] bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-[#CBD5E1] transition hover:border-[#8B5CF6]/45 hover:text-white"
+                            className="font-mono-tech tabular-nums rounded-[3px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1 text-[11px] font-medium text-[#CBD5E1] transition hover:border-[#D4FF00]/50 hover:text-[#D4FF00]"
                           >
                             {form.response_count} resp.
                           </Link>
@@ -302,29 +303,29 @@ export default function OverviewPage() {
 
                 <div className="space-y-5 lg:col-span-5">
                   <Card className="p-5">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                       <div>
-                        <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                        <h3 className="font-display text-sm font-semibold tracking-tight text-[#F4F3EE]">
                           30-Day Submission Pulse
                         </h3>
-                        <p className="text-xs text-[#94A3B8]">
+                        <p className="font-mono-tech text-[11px] text-[#7A7B86]">
                           Daily persisted response counts
                         </p>
                       </div>
                       <Link
                         href="/insights"
-                        className="text-xs font-medium text-[#38BDF8] hover:underline"
+                        className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#2B59FF] hover:text-[#D4FF00]"
                       >
                         Details
                       </Link>
                     </div>
                     {!insights || insights.daily_trend.length === 0 ? (
-                      <div className="py-10 text-center text-xs text-[#94A3B8]">
+                      <div className="py-10 text-center text-xs text-[#8E9099]">
                         No submissions recorded in the past 30 days.
                       </div>
                     ) : (
                       <div className="mt-5 flex h-32 items-end gap-2 border-b border-white/[0.08] pb-2">
-                        {insights.daily_trend.map((pt) => {
+                        {insights.daily_trend.map((pt, i) => {
                           const h = Math.max(
                             10,
                             Math.round((pt.count / maxTrend) * 100)
@@ -332,17 +333,23 @@ export default function OverviewPage() {
                           return (
                             <div
                               key={pt.date}
-                              className="flex flex-1 flex-col items-center gap-1"
+                              className="flex h-full flex-1 flex-col items-center justify-end gap-1"
                               title={`${pt.date}: ${pt.count} submission(s)`}
                             >
-                              <span className="tabular-nums text-[10px] font-semibold text-[#CBD5E1]">
+                              <span className="font-mono-tech tabular-nums text-[10px] font-semibold text-[#CBD5E1]">
                                 {pt.count}
                               </span>
-                              <div
-                                style={{ height: `${h}%` }}
-                                className="w-full max-w-[28px] rounded-t-md bg-gradient-to-t from-[#7C3AED] to-[#38BDF8]"
-                              />
-                              <span className="truncate text-[10px] text-[#94A3B8]">
+                              <div className="flex w-full flex-1 items-end justify-center">
+                                <div
+                                  style={{ height: `${h}%` }}
+                                  className={`w-full max-w-[26px] rounded-t-[2px] transition-all ${
+                                    i === insights.daily_trend.length - 1
+                                      ? "bg-[#D4FF00]"
+                                      : "bg-[#2B59FF]"
+                                  }`}
+                                />
+                              </div>
+                              <span className="font-mono-tech truncate text-[10px] text-[#7A7B86]">
                                 {pt.date.slice(5)}
                               </span>
                             </div>
@@ -353,22 +360,22 @@ export default function OverviewPage() {
                   </Card>
 
                   <Card className="p-5">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                       <div className="flex items-center gap-2">
-                        <Zap className="h-4 w-4 text-[#38BDF8]" />
-                        <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                        <Zap className="h-4 w-4 text-[#D4FF00]" />
+                        <h3 className="font-display text-sm font-semibold tracking-tight text-[#F4F3EE]">
                           Active Automations
                         </h3>
                       </div>
                       <Link
                         href="/automations"
-                        className="text-xs font-medium text-[#38BDF8] hover:underline"
+                        className="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#2B59FF] hover:text-[#D4FF00]"
                       >
                         Open flows
                       </Link>
                     </div>
                     {automations.length === 0 ? (
-                      <p className="mt-3 text-xs text-[#94A3B8]">
+                      <p className="mt-3 text-xs text-[#8E9099]">
                         No automations created yet.
                       </p>
                     ) : (
@@ -376,9 +383,9 @@ export default function OverviewPage() {
                         {automations.slice(0, 3).map((auto) => (
                           <div
                             key={auto.id}
-                            className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs"
+                            className="flex items-center justify-between rounded-[4px] border border-white/[0.08] bg-[#08080A] px-3 py-2 text-xs"
                           >
-                            <span className="truncate font-medium text-[#F8FAFC]">
+                            <span className="truncate font-medium text-[#F4F3EE]">
                               {auto.name}
                             </span>
                             <Badge

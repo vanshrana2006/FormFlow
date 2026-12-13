@@ -173,8 +173,8 @@ export default function IntegrationsPage() {
       <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="mx-auto max-w-5xl space-y-5">
             {loading ? (
-              <div className="flex items-center gap-2 py-12 text-sm text-[#CBD5E1]">
-                <Loader2 className="h-4 w-4 animate-spin" />
+              <div className="flex items-center gap-2 py-12 text-sm text-[#8E9099]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#D4FF00]" />
                 <span>Loading integrations...</span>
               </div>
             ) : (
@@ -188,14 +188,14 @@ export default function IntegrationsPage() {
                     <div>
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2.5">
-                          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.07] text-[#F8FAFC]">
-                            <Plug className="h-4 w-4" />
+                          <div className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/[0.12] bg-[#08080A] text-[#F4F3EE]">
+                            <Plug className="h-4 w-4 text-[#2B59FF]" />
                           </div>
                           <div>
-                            <h2 className="text-sm font-semibold text-[#F8FAFC]">
+                            <h2 className="font-display text-sm font-semibold text-[#F4F3EE]">
                               {integ.name}
                             </h2>
-                            <p className="text-xs capitalize text-[#94A3B8]">
+                            <p className="font-mono-tech text-[10px] uppercase tracking-wider text-[#7A7B86]">
                               {integ.provider.replace("_", " ")}
                             </p>
                           </div>
@@ -216,7 +216,7 @@ export default function IntegrationsPage() {
                         </Badge>
                       </div>
 
-                      <p className="mt-3 text-xs text-[#CBD5E1]">
+                      <p className="mt-3 text-xs text-[#A4A6B0]">
                         {integ.requires_external_credentials &&
                         !integ.has_credentials
                           ? "External API credentials are required before live syncing can run."
@@ -226,8 +226,8 @@ export default function IntegrationsPage() {
                       </p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-3.5">
-                      <span className="text-xs text-[#94A3B8]">
+                    <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-3.5">
+                      <span className="font-mono-tech text-[11px] text-[#7A7B86]">
                         {integ.enabled ? "Auto-dispatch ON" : "Auto-dispatch OFF"}
                       </span>
                       <div className="flex items-center gap-2">
@@ -272,21 +272,21 @@ export default function IntegrationsPage() {
         >
           <div
             onClick={() => setConfigTarget(null)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
           <form
             noValidate
             onSubmit={handleSave}
-            className="relative z-10 w-full max-w-md space-y-4 rounded-2xl border border-white/[0.1] bg-[#0D1020] p-6 shadow-2xl"
+            className="relative z-10 w-full max-w-md space-y-4 rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#F8FAFC]">
+              <h2 className="font-display text-base font-semibold text-[#F4F3EE]">
                 Configure {configTarget.name}
               </h2>
               <button
                 type="button"
                 onClick={() => setConfigTarget(null)}
-                className="rounded p-1 text-[#94A3B8] hover:bg-white/[0.08]"
+                className="rounded-[3px] p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -296,7 +296,7 @@ export default function IntegrationsPage() {
               configTarget.provider === "rest_api") && (
               <>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                  <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                     Destination URL
                   </label>
                   <input
@@ -304,18 +304,18 @@ export default function IntegrationsPage() {
                     value={urlVal}
                     onChange={(e) => setUrlVal(e.target.value)}
                     placeholder="https://example.com/webhooks/formflow"
-                    className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
+                    className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                   />
                 </div>
                 {configTarget.provider === "rest_api" && (
                   <div>
-                    <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                    <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                       HTTP Method
                     </label>
                     <select
                       value={methodVal}
                       onChange={(e) => setMethodVal(e.target.value)}
-                      className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
+                      className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE]"
                     >
                       <option value="POST">POST</option>
                       <option value="PUT">PUT</option>
@@ -324,7 +324,7 @@ export default function IntegrationsPage() {
                   </div>
                 )}
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                  <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                     Custom Headers (JSON)
                   </label>
                   <textarea
@@ -332,7 +332,7 @@ export default function IntegrationsPage() {
                     value={headersJson}
                     onChange={(e) => setHeadersJson(e.target.value)}
                     placeholder={'{\n  "X-Custom-Source": "formflow"\n}'}
-                    className="w-full rounded-lg border border-white/[0.1] px-3 py-2 font-mono text-xs"
+                    className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 font-mono text-xs text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                   />
                 </div>
               </>
@@ -340,7 +340,7 @@ export default function IntegrationsPage() {
 
             {configTarget.provider === "salesforce" && (
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                   Salesforce Instance URL
                 </label>
                 <input
@@ -348,13 +348,13 @@ export default function IntegrationsPage() {
                   value={instanceUrl}
                   onChange={(e) => setInstanceUrl(e.target.value)}
                   placeholder="https://your-instance.my.salesforce.com"
-                  className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                 />
               </div>
             )}
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+              <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                 API Key / Bearer Token (stored encrypted server-side)
               </label>
               <input
@@ -366,16 +366,16 @@ export default function IntegrationsPage() {
                     ? "•••••••• (leave blank to keep existing)"
                     : "Enter token or leave blank"
                 }
-                className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
+                className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
               />
             </div>
 
-            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#F8FAFC]">
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#F4F3EE]">
               <input
                 type="checkbox"
                 checked={enabled}
                 onChange={(e) => setEnabled(e.target.checked)}
-                className="h-4 w-4 accent-[#191919]"
+                className="h-4 w-4 accent-[#D4FF00]"
               />
               <span>Dispatch submissions to this integration</span>
             </label>
@@ -384,14 +384,14 @@ export default function IntegrationsPage() {
               <button
                 type="button"
                 onClick={() => setConfigTarget(null)}
-                className="rounded-lg border border-white/[0.1] px-4 py-2 text-sm font-medium"
+                className="rounded-[4px] border border-white/[0.14] bg-[#15151B] px-4 py-2 text-xs font-medium text-[#CBD5E1]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white"
+                className="rounded-[4px] bg-[#F4F3EE] px-4 py-2 text-xs font-semibold text-[#08080A] hover:bg-[#D4FF00]"
               >
                 {saving ? "Saving..." : "Save"}
               </button>
@@ -409,52 +409,52 @@ export default function IntegrationsPage() {
         >
           <div
             onClick={() => setLogsTarget(null)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
-          <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/[0.1] bg-[#0D1020] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/[0.1] px-5 py-4">
+          <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/[0.14] bg-[#0F0F13] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/[0.09] px-5 py-4">
               <div>
-                <h2 className="text-sm font-semibold text-[#F8FAFC]">
+                <h2 className="font-display text-sm font-semibold text-[#F4F3EE]">
                   Delivery Logs
                 </h2>
-                <p className="text-xs text-[#94A3B8]">{logsTarget.name}</p>
+                <p className="font-mono-tech text-[11px] text-[#7A7B86]">{logsTarget.name}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setLogsTarget(null)}
-                className="rounded p-1 text-[#94A3B8] hover:bg-white/[0.08]"
+                className="rounded-[3px] p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <div className="flex-1 space-y-3 overflow-y-auto p-5">
               {logs.length === 0 ? (
-                <p className="text-xs text-[#94A3B8]">No delivery logs yet.</p>
+                <p className="text-xs text-[#8E9099]">No delivery logs yet.</p>
               ) : (
                 logs.map((log) => (
                   <div
                     key={log.id}
-                    className="rounded-xl border border-white/[0.1] bg-[#0B0E1D] p-3.5 text-xs"
+                    className="rounded-[4px] border border-white/[0.1] bg-[#08080A] p-3.5 text-xs"
                   >
                     <div className="flex items-center justify-between">
                       <span
-                        className={`rounded-full px-2 py-0.5 font-semibold ${
+                        className={`font-mono-tech rounded-[2px] px-2 py-0.5 text-[10px] font-semibold uppercase ${
                           log.status === "success"
-                            ? "bg-emerald-500/15 text-emerald-300"
-                            : "bg-rose-500/15 text-rose-300"
+                            ? "bg-[#00C47D]/15 text-[#00C47D]"
+                            : "bg-[#FF3D00]/15 text-[#FF6B47]"
                         }`}
                       >
                         {log.status} {log.http_status ? `(${log.http_status})` : ""}
                       </span>
-                      <span className="text-[#94A3B8]">
+                      <span className="font-mono-tech text-[10px] text-[#7A7B86]">
                         {formatRelativeTime(log.created_at)}
                       </span>
                     </div>
-                    <p className="mt-1.5 font-medium text-[#F8FAFC]">
+                    <p className="mt-1.5 font-medium text-[#F4F3EE]">
                       Event: {log.event_type}
                     </p>
                     {log.error_message && (
-                      <p className="mt-1 text-rose-400">{log.error_message}</p>
+                      <p className="mt-1 text-[#FF6B47]">{log.error_message}</p>
                     )}
                   </div>
                 ))

@@ -36,6 +36,11 @@ export async function downloadAuthenticatedFile(
 }
 
 const TOKEN_STORAGE_KEY = "formflow_access_token";
+let loggingOut = false;
+
+export function setLoggingOut(flag: boolean): void {
+  loggingOut = flag;
+}
 
 export function getStoredAccessToken(): string | null {
   if (typeof window === "undefined") return null;
@@ -88,7 +93,7 @@ apiClient.interceptors.response.use(
         path.startsWith("/login") ||
         path.startsWith("/form/") ||
         path.startsWith("/p/");
-      if (!isPublic) {
+      if (!isPublic && !loggingOut) {
         setStoredAccessToken(null);
         window.location.assign("/login");
       }

@@ -1,4 +1,4 @@
-import { apiClient, setStoredAccessToken } from "@/lib/api";
+import { apiClient, setLoggingOut, setStoredAccessToken } from "@/lib/api";
 
 export interface AuthSession {
   user_id: string;
@@ -20,6 +20,7 @@ export interface ForgotPasswordResponse {
 
 export const authService = {
   async login(email: string, password: string): Promise<AuthSession> {
+    setLoggingOut(false);
     const res = await apiClient.post<AuthSession>("/auth/login", {
       email,
       password,
@@ -36,6 +37,7 @@ export const authService = {
     password: string;
     workspace_name?: string;
   }): Promise<AuthSession> {
+    setLoggingOut(false);
     const res = await apiClient.post<AuthSession>("/auth/register", payload);
     if (res.data.access_token) {
       setStoredAccessToken(res.data.access_token);
@@ -67,6 +69,7 @@ export const authService = {
     otp: string;
     new_password: string;
   }): Promise<AuthSession> {
+    setLoggingOut(false);
     const res = await apiClient.post<AuthSession>(
       "/auth/reset-password",
       payload
@@ -93,6 +96,7 @@ export const authService = {
   },
 
   async logout(): Promise<void> {
+    setLoggingOut(true);
     try {
       await apiClient.post("/auth/logout");
     } finally {

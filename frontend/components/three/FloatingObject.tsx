@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -8,151 +8,146 @@ interface FloatingObjectProps {
   reducedMotion?: boolean;
 }
 
+const VERTEX_SHADER = `
+  uniform float uTime;
+  uniform vec2 uPointer;
+  varying float vElev;
+  varying vec2 vUv;
+
+  void main() {
+    vUv = uv;
+    vec3 pos = position;
+    float d = distance(uv, uPointer * 0.5 + 0.5);
+    float wave1 = sin(pos.x * 0.9 + uTime * 0.65) * cos(pos.y * 0.7 - uTime * 0.45) * 0.55;
+    float wave2 = sin(pos.x * 1.8 - pos.y * 1.4 + uTime * 0.9) * 0.22;
+    float ripple = exp(-d * 3.6) * sin(d * 18.0 - uTime * 2.4) * 0.42;
+    float elev = wave1 + wave2 + ripple;
+    pos.z += elev;
+    vElev = elev;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+  }
+`;
+
+const FRAGMENT_SHADER = `
+  uniform float uTime;
+  varying float vElev;
+  varying vec2 vUv;
+
+  void main() {
+    float contour = abs(fract(vElev * 9.0) - 0.5);
+    float line = 1.0 - smoothstep(0.0, 0.065, contour);
+
+    vec3 baseCol = vec3(0.031, 0.031, 0.039);
+    vec3 lineCol = mix(vec3(0.169, 0.349, 1.0), vec3(0.831, 1.0, 0.0), smoothstep(0.1, 0.85, vElev + 0.4));
+    lineCol = mix(lineCol, vec3(1.0, 0.239, 0.0), smoothstep(0.65, 1.0, sin(vUv.x * 4.0 + uTime * 0.3) * 0.5 + 0.5) * 0.35);
+
+    float edgeFade = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x)
+                   * smoothstep(0.0, 0.18, vUv.y) * smoothstep(1.0, 0.82, vUv.y);
+
+    vec3 finalCol = mix(baseCol, lineCol, line * 0.72 * edgeFade);
+    gl_FragColor = vec4(finalCol, clamp(line * 0.85 * edgeFade + 0.12, 0.0, 0.95));
+  }
+`;
+
 export function FloatingObject({ reducedMotion = false }: FloatingObjectProps) {
-  const rigRef = useRef<THREE.Group>(null);
-  const innerCoreRef = useRef<THREE.Mesh>(null);
-  const ringARef = useRef<THREE.Mesh>(null);
-  const ringBRef = useRef<THREE.Mesh>(null);
-  const cardARef = useRef<THREE.Mesh>(null);
-  const cardBRef = useRef<THREE.Mesh>(null);
-  const cardCRef = useRef<THREE.Mesh>(null);
+  const shaderRef = useRef<THREE.ShaderMaterial>(null);
+  const packetARef = useRef<THREE.Mesh>(null);
+  const packetBRef = useRef<THREE.Mesh>(null);
+  const packetCRef = useRef<THREE.Mesh>(null);
   const { pointer } = useThree();
 
+  const uniforms = useMemo(
+    () => ({
+      uTime: { value: 0 },
+      uPointer: { value: new THREE.Vector2(0, 0) },
+    }),
+    []
+  );
+
+  const { splineA, splineB, lineGeoA, lineGeoB } = useMemo(() => {
+    const sA = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-7, -1.6, 0.5),
+      new THREE.Vector3(-2.5, 0.6, 1.6),
+      new THREE.Vector3(2.2, -0.4, 1.2),
+      new THREE.Vector3(7, 1.9, -0.2),
+    ]);
+    const sB = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-6.5, 1.8, -0.8),
+      new THREE.Vector3(-1.8, -0.8, 1.4),
+      new THREE.Vector3(3.0, 0.9, 1.5),
+      new THREE.Vector3(6.8, -1.2, 0.2),
+    ]);
+    return {
+      splineA: sA,
+      splineB: sB,
+      lineGeoA: new THREE.BufferGeometry().setFromPoints(sA.getPoints(80)),
+      lineGeoB: new THREE.BufferGeometry().setFromPoints(sB.getPoints(80)),
+    };
+  }, []);
+
   useFrame((state, delta) => {
-    if (!rigRef.current) return;
+    if (shaderRef.current) {
+      if (!reducedMotion) {
+        shaderRef.current.uniforms.uTime.value += delta;
+      }
+      shaderRef.current.uniforms.uPointer.value.lerp(pointer, 0.08);
+    }
+
     const t = state.clock.elapsedTime;
-
     if (!reducedMotion) {
-      const targetRotY = pointer.x * 0.35 + Math.sin(t * 0.35) * 0.12;
-      const targetRotX = -pointer.y * 0.22 + Math.cos(t * 0.28) * 0.07;
-      rigRef.current.rotation.y = THREE.MathUtils.lerp(
-        rigRef.current.rotation.y,
-        targetRotY,
-        1 - Math.exp(-delta * 4)
-      );
-      rigRef.current.rotation.x = THREE.MathUtils.lerp(
-        rigRef.current.rotation.x,
-        targetRotX,
-        1 - Math.exp(-delta * 4)
-      );
-
-      if (innerCoreRef.current) {
-        innerCoreRef.current.rotation.y += delta * 0.45;
-        innerCoreRef.current.rotation.z += delta * 0.25;
+      if (packetARef.current) {
+        const p = splineA.getPointAt((t * 0.12) % 1);
+        packetARef.current.position.copy(p);
+        packetARef.current.rotation.y += delta * 1.4;
       }
-      if (ringARef.current) {
-        ringARef.current.rotation.z += delta * 0.32;
-        ringARef.current.rotation.x = Math.PI / 3 + Math.sin(t * 0.5) * 0.14;
+      if (packetBRef.current) {
+        const p = splineB.getPointAt(((t * 0.09) + 0.35) % 1);
+        packetBRef.current.position.copy(p);
+        packetBRef.current.rotation.x += delta * 1.2;
       }
-      if (ringBRef.current) {
-        ringBRef.current.rotation.y -= delta * 0.36;
-      }
-      if (cardARef.current) {
-        cardARef.current.position.y = 0.85 + Math.sin(t * 1.1) * 0.14;
-      }
-      if (cardBRef.current) {
-        cardBRef.current.position.y = -0.65 + Math.cos(t * 1.3 + 1.2) * 0.15;
-      }
-      if (cardCRef.current) {
-        cardCRef.current.position.y = 0.2 + Math.sin(t * 0.9 + 2.4) * 0.16;
+      if (packetCRef.current) {
+        const p = splineA.getPointAt(((t * 0.12) + 0.5) % 1);
+        packetCRef.current.position.copy(p);
       }
     }
   });
 
   return (
-    <group ref={rigRef} position={[1.45, 0.1, 0]}>
-      {/* Central Luminescent Octahedral Core */}
-      <mesh ref={innerCoreRef}>
-        <icosahedronGeometry args={[1.08, 1]} />
-        <meshPhysicalMaterial
-          color="#6d28d9"
-          emissive="#4c1d95"
-          emissiveIntensity={0.65}
-          metalness={0.25}
-          roughness={0.14}
-          clearcoat={1}
-          clearcoatRoughness={0.08}
-          iridescence={0.85}
+    <group position={[0.4, -0.2, -0.5]}>
+      {/* GLSL Topographic Contours Plane */}
+      <mesh rotation={[-Math.PI / 2.6, 0, -0.15]} position={[0, -0.7, -1.2]}>
+        <planeGeometry args={[16, 10, 96, 64]} />
+        <shaderMaterial
+          ref={shaderRef}
+          vertexShader={VERTEX_SHADER}
+          fragmentShader={FRAGMENT_SHADER}
+          uniforms={uniforms}
           transparent
-          opacity={0.9}
+          side={THREE.DoubleSide}
+          depthWrite={false}
         />
       </mesh>
 
-      {/* Wireframe Halo Lattice */}
-      <mesh scale={1.36}>
-        <icosahedronGeometry args={[1.08, 1]} />
-        <meshBasicMaterial
-          color="#38bdf8"
-          wireframe
-          transparent
-          opacity={0.22}
-        />
-      </mesh>
+      {/* Architectural Spline Trajectories */}
+      <lineSegments geometry={lineGeoA}>
+        <lineBasicMaterial color="#2B59FF" transparent opacity={0.48} />
+      </lineSegments>
+      <lineSegments geometry={lineGeoB}>
+        <lineBasicMaterial color="#F4F3EE" transparent opacity={0.22} />
+      </lineSegments>
 
-      {/* Orbital Ultraviolet Ring */}
-      <mesh ref={ringARef} rotation={[Math.PI / 3, 0.2, 0]}>
-        <torusGeometry args={[2.2, 0.032, 16, 96]} />
-        <meshStandardMaterial
-          color="#a855f7"
-          emissive="#8b5cf6"
-          emissiveIntensity={1.4}
-          roughness={0.2}
-          metalness={0.7}
-        />
+      {/* Travelling Telemetry Data Packets */}
+      <mesh ref={packetARef}>
+        <boxGeometry args={[0.14, 0.14, 0.14]} />
+        <meshBasicMaterial color="#D4FF00" />
       </mesh>
-
-      {/* Secondary Cyber Blue Orbit */}
-      <mesh ref={ringBRef} rotation={[-Math.PI / 4, -0.4, 0.2]}>
-        <torusGeometry args={[2.75, 0.022, 14, 96]} />
-        <meshStandardMaterial
-          color="#38bdf8"
-          emissive="#0284c7"
-          emissiveIntensity={1.2}
-          roughness={0.2}
-          metalness={0.8}
-        />
+      <mesh ref={packetBRef}>
+        <boxGeometry args={[0.12, 0.12, 0.12]} />
+        <meshBasicMaterial color="#FF3D00" />
       </mesh>
-
-      {/* Floating Glass Card Shards representing conversational blocks */}
-      <mesh ref={cardARef} position={[-2.05, 0.85, 0.7]} rotation={[0.12, 0.35, -0.06]}>
-        <boxGeometry args={[1.45, 0.88, 0.07]} />
-        <meshPhysicalMaterial
-          color="#1e1b4b"
-          emissive="#6366f1"
-          emissiveIntensity={0.35}
-          roughness={0.12}
-          metalness={0.15}
-          clearcoat={1}
-          transparent
-          opacity={0.76}
-        />
-      </mesh>
-
-      <mesh ref={cardBRef} position={[2.0, -0.65, 0.55]} rotation={[-0.1, -0.35, 0.08]}>
-        <boxGeometry args={[1.38, 0.82, 0.07]} />
-        <meshPhysicalMaterial
-          color="#0f172a"
-          emissive="#0ea5e9"
-          emissiveIntensity={0.4}
-          roughness={0.12}
-          metalness={0.2}
-          clearcoat={1}
-          transparent
-          opacity={0.78}
-        />
-      </mesh>
-
-      <mesh ref={cardCRef} position={[0.25, 0.2, 2.05]} rotation={[0.04, -0.1, 0]}>
-        <boxGeometry args={[1.1, 0.42, 0.06]} />
-        <meshPhysicalMaterial
-          color="#312e81"
-          emissive="#a855f7"
-          emissiveIntensity={0.55}
-          roughness={0.1}
-          metalness={0.25}
-          transparent
-          opacity={0.82}
-        />
+      <mesh ref={packetCRef}>
+        <boxGeometry args={[0.11, 0.11, 0.11]} />
+        <meshBasicMaterial color="#2B59FF" />
       </mesh>
     </group>
   );

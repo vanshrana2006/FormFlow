@@ -57,26 +57,26 @@ export function BuilderCanvas({
       className="bg-studio-dots flex flex-1 flex-col items-center justify-center overflow-y-auto p-4 sm:p-8"
     >
       {/* Subtle Studio Viewport Toolbar */}
-      <div className="mb-3 flex w-full max-w-3xl items-center justify-between text-xs text-[#94A3B8]">
-        <span className="font-medium text-[#CBD5E1]">
+      <div className="mb-3 flex w-full max-w-3xl items-center justify-between text-xs text-[#8E9099]">
+        <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#A4A6B0]">
           {selectedWelcome
-            ? "Welcome Screen"
+            ? "STAGE // WELCOME"
             : selectedEnding
-            ? "End Screen"
+            ? "STAGE // END SCREEN"
             : selectedQuestion
-            ? `Question ${questionIndex + 1}`
-            : "Canvas"}
+            ? `QUESTION // ${String(questionIndex + 1).padStart(2, "0")}`
+            : "STAGE // CANVAS"}
         </span>
-        <div className="inline-flex items-center rounded-xl border border-white/[0.12] bg-[#0D1020]/90 p-0.5 shadow-2xs backdrop-blur-md">
+        <div className="inline-flex items-center rounded-[4px] border border-white/[0.12] bg-[#0F0F13] p-0.5">
           <button
             type="button"
             onClick={() => setViewport("desktop")}
             title="Desktop canvas"
             aria-label="Desktop canvas preview"
-            className={`rounded-lg p-1.5 transition ${
+            className={`rounded-[3px] p-1.5 transition ${
               viewport === "desktop"
-                ? "bg-[#8B5CF6]/25 text-white"
-                : "text-[#94A3B8] hover:text-white"
+                ? "bg-[#F4F3EE] text-[#08080A]"
+                : "text-[#8E9099] hover:text-[#F4F3EE]"
             }`}
           >
             <Monitor className="h-3.5 w-3.5" />
@@ -86,10 +86,10 @@ export function BuilderCanvas({
             onClick={() => setViewport("mobile")}
             title="Mobile canvas"
             aria-label="Mobile canvas preview"
-            className={`rounded-lg p-1.5 transition ${
+            className={`rounded-[3px] p-1.5 transition ${
               viewport === "mobile"
-                ? "bg-[#8B5CF6]/25 text-white"
-                : "text-[#94A3B8] hover:text-white"
+                ? "bg-[#F4F3EE] text-[#08080A]"
+                : "text-[#8E9099] hover:text-[#F4F3EE]"
             }`}
           >
             <Smartphone className="h-3.5 w-3.5" />
@@ -106,7 +106,7 @@ export function BuilderCanvas({
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
-        className={`relative flex min-h-[460px] w-full flex-col justify-center rounded-2xl border border-white/[0.14] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.8),0_0_40px_-14px_rgba(139,92,246,0.28)] transition-all ${
+        className={`relative flex min-h-[460px] w-full flex-col justify-center rounded-[6px] border border-white/[0.16] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)] transition-all ${
           viewport === "mobile"
             ? "max-w-[390px] px-6 py-10"
             : "max-w-3xl px-8 py-12 sm:px-14"
@@ -264,7 +264,7 @@ export function BuilderCanvas({
                   placeholder="Description (optional)"
                   aria-label="Question description"
                   style={{ color: mutedInk }}
-                  className={`mt-1.5 w-full rounded-md border border-transparent bg-transparent px-1 py-0.5 text-base outline-none transition placeholder:opacity-50 hover:border-[#E5E5E3]/70 focus:border-[#D4D4D1] ${
+                  className={`mt-1.5 w-full rounded-md border border-transparent bg-transparent px-1 py-0.5 text-base outline-none transition placeholder:opacity-70 hover:border-[#E5E5E3]/70 focus:border-[#D4D4D1] ${
                     alignCenter ? "text-center" : ""
                   }`}
                 />

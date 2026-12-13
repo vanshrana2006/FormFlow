@@ -27,7 +27,7 @@ export function MagneticButton({
   children,
   variant = "primary",
   className = "",
-  strength = 0.24,
+  strength = 0.22,
   ...rest
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -46,10 +46,10 @@ export function MagneticButton({
 
   const visualClasses =
     variant === "primary"
-      ? "bg-gradient-to-r from-[#7C3AED] via-[#6366F1] to-[#3B82F6] text-white border border-white/20 shadow-[0_12px_36px_-8px_rgba(124,58,237,0.65)] hover:shadow-[0_18px_46px_-8px_rgba(56,189,248,0.6)]"
+      ? "bg-[#F4F3EE] text-[#08080A] border border-[#F4F3EE] hover:bg-[#D4FF00] hover:border-[#D4FF00]"
       : variant === "glass"
-        ? "bg-white/[0.06] text-[#F8FAFC] border border-white/[0.16] backdrop-blur-xl hover:bg-white/[0.12] hover:border-[#8B5CF6]/50"
-        : "bg-transparent text-[#CBD5E1] border border-transparent hover:text-white hover:bg-white/[0.06]";
+        ? "bg-[#0F0F13] text-[#F4F3EE] border border-white/[0.24] hover:border-[#F4F3EE] hover:bg-[#17171D]"
+        : "bg-transparent text-[#A1A1AA] border border-transparent hover:text-[#F4F3EE]";
 
   const content = (
     <motion.div
@@ -57,20 +57,14 @@ export function MagneticButton({
       onMouseMove={handleMove}
       onMouseLeave={reset}
       animate={{ x: offset.x, y: offset.y }}
-      transition={{ type: "spring", stiffness: 280, damping: 20, mass: 0.5 }}
+      transition={{ type: "spring", stiffness: 320, damping: 22, mass: 0.45 }}
       className="inline-block"
       data-magnetic="true"
     >
       <span
-        className={`group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-sm font-semibold tracking-tight transition duration-200 active:scale-[0.98] ${visualClasses} ${className}`}
+        className={`group relative inline-flex items-center justify-center gap-2.5 rounded-[4px] px-5 py-3 font-mono-tech text-xs font-semibold uppercase tracking-[0.1em] transition duration-150 active:scale-[0.985] ${visualClasses} ${className}`}
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition duration-700 group-hover:translate-x-full"
-        />
-        <span className="relative z-10 inline-flex items-center gap-2">
-          {children}
-        </span>
+        {children}
       </span>
     </motion.div>
   );

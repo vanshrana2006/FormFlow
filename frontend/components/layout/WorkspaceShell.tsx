@@ -67,7 +67,7 @@ export function WorkspaceShell({
     workspaceName || session?.workspace_name || "Workspace";
 
   return (
-    <div className="flex h-screen overflow-hidden bg-cosmos text-[#F8FAFC]">
+    <div className="flex h-screen overflow-hidden bg-[#08080A] text-[#F4F3EE]">
       {/* Desktop Collapsible Sidebar */}
       <div className="hidden md:block">
         <WorkspaceSidebar
@@ -105,7 +105,7 @@ export function WorkspaceShell({
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Close navigation"
-              className="absolute right-3 top-3.5 rounded-lg p-1.5 text-[#94A3B8] hover:bg-white/[0.08] hover:text-white"
+              className="absolute right-3 top-3.5 rounded-[3px] p-1.5 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -114,27 +114,27 @@ export function WorkspaceShell({
       )}
 
       {/* Main Column */}
-      <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="glass-header flex h-15 shrink-0 items-center justify-between gap-3 border-b border-white/[0.08] px-4 sm:px-6">
+      <main className="flex min-w-0 flex-1 flex-col overflow-hidden bg-cosmos">
+        <header className="glass-header flex h-15 shrink-0 items-center justify-between gap-3 border-b border-white/[0.09] px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.04] text-white hover:bg-white/[0.08] md:hidden"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-white/[0.12] bg-[#0F0F13] text-[#F4F3EE] hover:border-white/30 md:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
 
             <div className="min-w-0">
               <div className="flex items-center gap-2.5">
-                <h1 className="truncate text-[15px] font-semibold tracking-tight text-[#F8FAFC]">
+                <h1 className="font-display truncate text-[16px] font-semibold tracking-[-0.02em] text-[#F4F3EE]">
                   {title}
                 </h1>
                 {badge}
               </div>
               {subtitle && (
-                <p className="hidden truncate text-xs text-[#94A3B8] sm:block">
+                <p className="font-mono-tech hidden truncate text-[11px] text-[#7A7B86] sm:block">
                   {subtitle}
                 </p>
               )}
@@ -145,11 +145,11 @@ export function WorkspaceShell({
             <Link
               href="/team"
               title="Workspace & Team settings"
-              className="hidden items-center gap-1.5 rounded-xl border border-white/[0.1] bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-[#CBD5E1] transition hover:border-[#8B5CF6]/45 hover:bg-white/[0.08] hover:text-white lg:inline-flex"
+              className="hidden items-center gap-1.5 rounded-[4px] border border-white/[0.1] bg-[#0F0F13] px-2.5 py-1.5 text-xs font-medium text-[#CBD5E1] transition hover:border-[#D4FF00]/45 hover:text-[#F4F3EE] lg:inline-flex"
             >
-              <Building2 className="h-3.5 w-3.5 text-[#A78BFA]" />
+              <Building2 className="h-3.5 w-3.5 text-[#2B59FF]" />
               <span className="max-w-[130px] truncate">{activeWorkspace}</span>
-              <Users className="h-3 w-3 text-[#94A3B8]" />
+              <Users className="h-3 w-3 text-[#7A7B86]" />
             </Link>
 
             {headerActions}

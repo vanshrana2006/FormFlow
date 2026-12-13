@@ -32,7 +32,7 @@ async function loginAsDemo(page: Page) {
 }
 
 test.describe.serial("FormFlow Complete Playwright E2E & Responsive Suite", () => {
-  test("3D Landing Universe: Hero, 5 destinations, Scroll section, InteractiveFormDemo, and responsive mobile", async ({
+  test("3D Landing Universe: Hero, 4 architectural destinations, Scroll section, InteractiveFormDemo, and responsive mobile", async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -48,15 +48,14 @@ test.describe.serial("FormFlow Complete Playwright E2E & Responsive Suite", () =
     await expect(page.getByRole("button", { name: /explore formflow/i })).toBeVisible();
 
     const destChecks = [
-      { tab: /create/i, tagline: "Visual Studio Builder" },
-      { tab: /experience/i, tagline: "Fluid Respondent Stage" },
-      { tab: /connect/i, tagline: "Incoming Signals & Contacts" },
-      { tab: /analyze/i, tagline: "Live Response Telemetry" },
-      { tab: /automate/i, tagline: "Idempotent Workflows" },
+      { tab: /create/i, tagline: "Structural Studio Canvas" },
+      { tab: /experience/i, tagline: "One-Prompt Focus Stage" },
+      { tab: /connect/i, tagline: "Signal Dispatch & CRM Sync" },
+      { tab: /understand/i, tagline: "Telemetry & Response Matrix" },
     ];
     for (const d of destChecks) {
       await page.getByRole("tab", { name: d.tab }).click();
-      await expect(page.getByRole("heading", { name: d.tagline })).toBeVisible();
+      await expect(page.getByRole("heading", { name: d.tagline }).last()).toBeVisible();
     }
 
     // Interactive product demo on landing page

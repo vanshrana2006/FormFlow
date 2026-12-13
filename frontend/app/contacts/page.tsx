@@ -189,13 +189,13 @@ export default function ContactsPage() {
       title="Contacts"
       subtitle="Manage leads, segments, CSV imports, and submission opt-ins"
       badge={
-        <span className="tabular-nums rounded-full bg-white/[0.07] px-2.5 py-0.5 text-xs font-medium text-[#CBD5E1]">
+        <span className="font-mono-tech tabular-nums rounded-[3px] border border-white/10 bg-[#0F0F13] px-2 py-0.5 text-[11px] font-medium text-[#CBD5E1]">
           {contacts.length}
         </span>
       }
       headerActions={
         <>
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#0D1020] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] shadow-2xs transition hover:bg-white/[0.06]">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-3 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30">
             <Upload className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Import CSV</span>
             <input
@@ -220,7 +220,7 @@ export default function ContactsPage() {
                 )
               );
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#0D1020] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] shadow-2xs transition hover:bg-white/[0.06]"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-3 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30"
           >
             <Download className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Export CSV</span>
@@ -228,7 +228,7 @@ export default function ContactsPage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] px-3.5 py-1.5 text-xs font-medium text-white shadow-2xs transition hover:brightness-110"
+            className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#F4F3EE] px-3.5 py-1.5 text-xs font-semibold text-[#08080A] transition hover:bg-[#D4FF00]"
           >
             <UserPlus className="h-3.5 w-3.5" />
             <span>Add contact</span>
@@ -238,18 +238,18 @@ export default function ContactsPage() {
     >
       <div className="flex min-h-0 flex-1 overflow-hidden">
           {/* Lists sub-panel */}
-          <aside className="hidden w-60 shrink-0 flex-col border-r border-white/[0.1] bg-[#0D1020] p-4 lg:flex">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+          <aside className="hidden w-60 shrink-0 flex-col border-r border-white/[0.09] bg-[#08080A] p-4 lg:flex">
+            <h2 className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[#7A7B86]">
               Contact Lists
             </h2>
             <div className="mt-3 flex-1 space-y-1 overflow-y-auto">
               <button
                 type="button"
                 onClick={() => setSelectedListId("")}
-                className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-medium ${
+                className={`flex w-full items-center justify-between rounded-[4px] px-2.5 py-2 text-left text-xs font-medium transition ${
                   selectedListId === ""
-                    ? "bg-white/[0.08] text-[#F8FAFC]"
-                    : "text-[#CBD5E1] hover:bg-[#080A16]"
+                    ? "bg-[#15151B] text-[#F4F3EE] ring-1 ring-[#D4FF00]/50"
+                    : "text-[#8E9099] hover:bg-white/[0.04] hover:text-[#F4F3EE]"
                 }`}
               >
                 <span>All Contacts</span>
@@ -259,14 +259,14 @@ export default function ContactsPage() {
                   key={lst.id}
                   type="button"
                   onClick={() => setSelectedListId(lst.id)}
-                  className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-medium ${
+                  className={`flex w-full items-center justify-between rounded-[4px] px-2.5 py-2 text-left text-xs font-medium transition ${
                     selectedListId === lst.id
-                      ? "bg-white/[0.08] text-[#F8FAFC]"
-                      : "text-[#CBD5E1] hover:bg-[#080A16]"
+                      ? "bg-[#15151B] text-[#F4F3EE] ring-1 ring-[#D4FF00]/50"
+                      : "text-[#8E9099] hover:bg-white/[0.04] hover:text-[#F4F3EE]"
                   }`}
                 >
                   <span className="truncate">{lst.name}</span>
-                  <span className="rounded-full bg-[#080A16] px-1.5 py-0.5 text-[10px]">
+                  <span className="font-mono-tech rounded-[2px] border border-white/10 bg-[#08080A] px-1.5 py-0.5 text-[10px]">
                     {lst.member_count}
                   </span>
                 </button>
@@ -275,19 +275,19 @@ export default function ContactsPage() {
 
             <form
               onSubmit={handleCreateList}
-              className="mt-4 flex gap-1.5 border-t border-white/[0.1] pt-3"
+              className="mt-4 flex gap-1.5 border-t border-white/[0.09] pt-3"
             >
               <input
                 type="text"
                 value={newListName}
                 onChange={(e) => setNewListName(e.target.value)}
                 placeholder="New list name..."
-                className="min-w-0 flex-1 rounded-lg border border-white/[0.1] px-2.5 py-1.5 text-xs outline-none focus:border-[#8B5CF6]"
+                className="min-w-0 flex-1 rounded-[4px] border border-white/[0.12] bg-[#0F0F13] px-2.5 py-1.5 text-xs text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
               />
               <button
                 type="submit"
                 aria-label="Create contact list"
-                className="rounded-lg bg-[#7C3AED] px-2.5 py-1.5 text-white hover:brightness-110"
+                className="rounded-[4px] bg-[#F4F3EE] px-2.5 py-1.5 text-[#08080A] hover:bg-[#D4FF00]"
               >
                 <FolderPlus className="h-3.5 w-3.5" />
               </button>
@@ -298,13 +298,13 @@ export default function ContactsPage() {
           <div className="flex-1 overflow-y-auto p-6">
             <div className="mb-4 flex flex-wrap items-center gap-3">
               <div className="relative w-full max-w-xs">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64656F]" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search contacts..."
-                  className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] py-2 pl-9 pr-3 text-sm outline-none focus:border-[#8B5CF6]"
+                  className="w-full rounded-[4px] border border-white/[0.12] bg-[#0F0F13] py-2 pl-9 pr-3 text-sm text-[#F4F3EE] outline-none placeholder:text-[#64656F] focus:border-[#D4FF00]"
                 />
               </div>
 
@@ -312,7 +312,7 @@ export default function ContactsPage() {
                 value={consentFilter}
                 onChange={(e) => setConsentFilter(e.target.value)}
                 aria-label="Filter by consent"
-                className="rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-xs font-medium"
+                className="rounded-[4px] border border-white/[0.12] bg-[#0F0F13] px-3 py-2 text-xs font-medium text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
               >
                 <option value="all">All consent statuses</option>
                 <option value="yes">Marketing opted in</option>
@@ -321,8 +321,8 @@ export default function ContactsPage() {
             </div>
 
             {loading ? (
-              <div className="flex items-center gap-2 py-12 text-sm text-[#CBD5E1]">
-                <Loader2 className="h-4 w-4 animate-spin" />
+              <div className="flex items-center gap-2 py-12 text-sm text-[#8E9099]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#D4FF00]" />
                 <span>Loading contacts...</span>
               </div>
             ) : contacts.length === 0 ? (
@@ -344,7 +344,7 @@ export default function ContactsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-white/[0.1] bg-[#0A0D1C] text-xs font-semibold text-[#CBD5E1]">
+                      <tr className="font-mono-tech border-b border-white/[0.09] bg-[#08080A] text-[10px] font-medium uppercase tracking-[0.12em] text-[#7A7B86]">
                         <th className="px-4 py-3">Contact</th>
                         <th className="px-4 py-3">Company</th>
                         <th className="px-4 py-3">Consent</th>
@@ -357,15 +357,15 @@ export default function ContactsPage() {
                         <tr
                           key={c.id}
                           onClick={() => openEditModal(c)}
-                          className="cursor-pointer transition hover:bg-[#0A0D1C]"
+                          className="cursor-pointer transition hover:bg-white/[0.03]"
                         >
                           <td className="px-4 py-3">
-                            <p className="font-medium text-[#F8FAFC]">
+                            <p className="font-medium text-[#F4F3EE]">
                               {[c.first_name, c.last_name]
                                 .filter(Boolean)
                                 .join(" ") || c.email}
                             </p>
-                            <p className="text-xs text-[#94A3B8]">{c.email}</p>
+                            <p className="font-mono-tech text-[11px] text-[#7A7B86]">{c.email}</p>
                           </td>
                           <td className="px-4 py-3 text-xs text-[#CBD5E1]">
                             {c.company || "—"}
@@ -378,7 +378,7 @@ export default function ContactsPage() {
                               {c.marketing_consent ? "Opted in" : "Unconfirmed"}
                             </Badge>
                           </td>
-                          <td className="px-4 py-3 text-xs text-[#94A3B8]">
+                          <td className="font-mono-tech px-4 py-3 text-xs text-[#8E9099]">
                             {formatRelativeTime(c.updated_at)}
                           </td>
                           <td className="px-4 py-3 text-right">
@@ -389,7 +389,7 @@ export default function ContactsPage() {
                                 setDeleteTarget(c);
                               }}
                               aria-label={`Delete ${c.email}`}
-                              className="rounded-lg p-1.5 text-[#94A3B8] hover:bg-rose-500/15 hover:text-rose-400"
+                              className="rounded-[3px] p-1.5 text-[#8E9099] hover:bg-[#FF3D00]/15 hover:text-[#FF6B47]"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -413,27 +413,27 @@ export default function ContactsPage() {
         >
           <div
             onClick={() => setModalOpen(false)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
           <form
             onSubmit={handleSaveContact}
-            className="relative z-10 w-full max-w-md space-y-4 rounded-2xl border border-white/[0.1] bg-[#0D1020] p-6 shadow-2xl"
+            className="relative z-10 w-full max-w-md space-y-4 rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#F8FAFC]">
+              <h2 className="font-display text-base font-semibold text-[#F4F3EE]">
                 {editing ? "Edit contact" : "Add contact"}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded p-1 text-[#94A3B8] hover:bg-white/[0.08]"
+                className="rounded-[3px] p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+              <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                 Email *
               </label>
               <input
@@ -441,63 +441,63 @@ export default function ContactsPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
+                className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                   First name
                 </label>
                 <input
                   type="text"
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                   Last name
                 </label>
                 <input
                   type="text"
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                   Phone
                 </label>
                 <input
                   type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                   Company
                 </label>
                 <input
                   type="text"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                 />
               </div>
             </div>
 
             {lists.length > 0 && (
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                   Lists
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -514,10 +514,10 @@ export default function ContactsPage() {
                               : [...prev, lst.id]
                           )
                         }
-                        className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
+                        className={`rounded-[3px] border px-2.5 py-1 text-xs font-medium ${
                           checked
-                            ? "border-[#191919] bg-[#7C3AED] text-white"
-                            : "border-white/[0.1] bg-[#0D1020] text-[#CBD5E1]"
+                            ? "border-[#D4FF00] bg-[#D4FF00] text-[#08080A]"
+                            : "border-white/[0.12] bg-[#08080A] text-[#CBD5E1]"
                         }`}
                       >
                         {lst.name}
@@ -528,12 +528,12 @@ export default function ContactsPage() {
               </div>
             )}
 
-            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#F8FAFC]">
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#F4F3EE]">
               <input
                 type="checkbox"
                 checked={consent}
                 onChange={(e) => setConsent(e.target.checked)}
-                className="h-4 w-4 accent-[#191919]"
+                className="h-4 w-4 accent-[#D4FF00]"
               />
               <span>Marketing &amp; follow-up consent granted</span>
             </label>
@@ -542,14 +542,14 @@ export default function ContactsPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg border border-white/[0.1] px-4 py-2 text-sm font-medium"
+                className="rounded-[4px] border border-white/[0.14] bg-[#15151B] px-4 py-2 text-xs font-medium text-[#CBD5E1]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+                className="rounded-[4px] bg-[#F4F3EE] px-4 py-2 text-xs font-semibold text-[#08080A] hover:bg-[#D4FF00] disabled:opacity-50"
               >
                 {saving ? "Saving..." : "Save contact"}
               </button>

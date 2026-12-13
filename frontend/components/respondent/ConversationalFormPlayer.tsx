@@ -416,12 +416,11 @@ export function ConversationalFormPlayer({
     >
       {/* Top Progress Bar */}
       {showProgressBar && (
-        <div className="fixed left-0 right-0 top-0 z-30 h-1.5 bg-black/15">
+        <div className="fixed left-0 right-0 top-0 z-30 h-1 bg-black/15">
           <motion.div
             className="h-full"
             style={{
               backgroundColor: accent,
-              boxShadow: `0 0 14px ${accent}`,
             }}
             initial={{ width: 0 }}
             animate={{ width: `${progressPercent}%` }}
@@ -438,7 +437,7 @@ export function ConversationalFormPlayer({
             <img
               src={resolveBackendUrl(theme.logo_url)}
               alt={`${form.title} logo`}
-              className="h-7 w-auto max-w-[120px] rounded object-contain"
+              className="h-7 w-auto max-w-[120px] rounded-[3px] object-contain"
             />
           )}
           <div className="min-w-0">
@@ -456,14 +455,14 @@ export function ConversationalFormPlayer({
         <div className="flex items-center gap-2">
           {mode === "preview" && (
             <>
-              <span className="rounded-full border border-[#E5E5E3] bg-white/90 px-2.5 py-1 text-xs font-medium text-[#191919] shadow-2xs">
+              <span className="font-mono-tech rounded-[3px] border border-[#111113]/20 bg-[#F4F3EE] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#111113]">
                 Live Preview
               </span>
               <button
                 type="button"
                 onClick={handleResetPreview}
                 title="Restart preview"
-                className="inline-flex items-center gap-1 rounded-lg border border-[#E5E5E3] bg-white/90 px-2.5 py-1 text-xs font-medium text-[#191919] transition hover:bg-white"
+                className="inline-flex items-center gap-1 rounded-[4px] border border-[#111113]/20 bg-[#F4F3EE] px-2.5 py-1 text-xs font-medium text-[#111113] transition hover:bg-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Restart</span>
@@ -473,7 +472,7 @@ export function ConversationalFormPlayer({
                   type="button"
                   onClick={onClosePreview}
                   aria-label="Close preview"
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#191919] px-3 py-1 text-xs font-medium text-white transition hover:bg-[#333333]"
+                  className="inline-flex items-center gap-1 rounded-[4px] bg-[#111113] px-3 py-1 text-xs font-medium text-[#F4F3EE] transition hover:bg-black"
                 >
                   <X className="h-3.5 w-3.5" />
                   <span>Exit preview</span>
@@ -482,8 +481,8 @@ export function ConversationalFormPlayer({
             </>
           )}
           {mode === "public" && !completed && !onWelcome && totalQuestions > 0 && (
-            <span className="text-xs font-medium" style={{ color: mutedInk }}>
-              {currentIndex + 1} of {totalQuestions}
+            <span className="font-mono-tech text-xs font-medium" style={{ color: mutedInk }}>
+              {String(currentIndex + 1).padStart(2, "0")} / {String(totalQuestions).padStart(2, "0")}
             </span>
           )}
         </div>
@@ -562,7 +561,20 @@ export function ConversationalFormPlayer({
             transition={{ duration: 0.16, ease: "easeOut" }}
             className="space-y-5"
           >
-            <h1 className="text-3xl font-semibold leading-tight sm:text-4xl">
+            <div
+              className="font-mono-tech inline-flex items-center gap-2 rounded-[3px] border border-current/15 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em]"
+              style={{ color: mutedInk }}
+            >
+              <span
+                className="h-1.5 w-1.5 rounded-full"
+                style={{ backgroundColor: accent }}
+              />
+              <span>
+                {totalQuestions}{" "}
+                {totalQuestions === 1 ? "QUESTION" : "QUESTIONS"} · INTERACTIVE FLOW
+              </span>
+            </div>
+            <h1 className="font-display text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
               {form.welcome_screen?.title || form.title}
             </h1>
             {(form.welcome_screen?.description || form.description) && (
@@ -585,7 +597,10 @@ export function ConversationalFormPlayer({
                 <ArrowRight className="h-4 w-4" />
               </button>
               <span className="ml-3 text-xs" style={{ color: mutedInk }}>
-                press <strong>Enter ↵</strong>
+                press{" "}
+                <strong className="font-mono rounded-[2px] border border-current/20 px-1.5 py-0.5 text-[11px]">
+                  Enter ↵
+                </strong>
               </span>
             </div>
           </motion.div>
@@ -656,7 +671,7 @@ export function ConversationalFormPlayer({
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     role="alert"
-                    className="mt-4 inline-flex items-center gap-2 rounded-lg bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700"
+                    className="mt-4 inline-flex items-center gap-2 rounded-[4px] border border-[#FF3D00]/45 bg-[#FF3D00]/12 px-3 py-2 text-sm font-medium text-[#FF3D00]"
                   >
                     <AlertCircle className="h-4 w-4 shrink-0" />
                     <span>{fieldError || submitError}</span>
@@ -693,7 +708,10 @@ export function ConversationalFormPlayer({
                       className="hidden text-xs sm:inline"
                       style={{ color: mutedInk }}
                     >
-                      press <strong>Enter ↵</strong>
+                      press{" "}
+                      <strong className="font-mono rounded-[2px] border border-current/20 px-1.5 py-0.5 text-[11px]">
+                        Enter ↵
+                      </strong>
                     </span>
                   )}
                 </div>
@@ -710,7 +728,7 @@ export function ConversationalFormPlayer({
         </div>
 
         {!completed && !onWelcome && totalQuestions > 0 && (
-          <div className="flex items-center overflow-hidden rounded-xl border border-white/15 bg-black/10 backdrop-blur-md shadow-xs">
+          <div className="flex items-center overflow-hidden rounded-[4px] border border-current/20 bg-black/5">
             <button
               type="button"
               onClick={handlePrev}
@@ -718,7 +736,7 @@ export function ConversationalFormPlayer({
               aria-label="Previous question"
               title="Previous question (Arrow Up)"
               style={{ color: ink }}
-              className="flex h-8 w-8 items-center justify-center border-r border-white/15 transition hover:bg-black/10 disabled:opacity-35"
+              className="flex h-8 w-8 items-center justify-center border-r border-current/15 transition hover:bg-black/10 disabled:opacity-35"
             >
               <ArrowUp className="h-4 w-4" />
             </button>

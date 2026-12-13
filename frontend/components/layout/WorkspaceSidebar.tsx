@@ -122,13 +122,13 @@ export function WorkspaceSidebar({
   return (
     <>
       <aside
-        className={`flex h-full shrink-0 flex-col border-r border-white/[0.08] bg-[#070914]/95 backdrop-blur-2xl transition-[width] duration-200 ${
+        className={`flex h-full shrink-0 flex-col border-r border-white/[0.09] bg-[#08080A] transition-[width] duration-200 ${
           collapsed ? "w-[72px]" : "w-64"
         }`}
       >
         {/* Brand Header */}
         <div
-          className={`flex h-15 items-center border-b border-white/[0.08] ${
+          className={`flex h-15 items-center border-b border-white/[0.09] ${
             collapsed ? "justify-center px-2" : "justify-between px-4"
           }`}
         >
@@ -138,16 +138,16 @@ export function WorkspaceSidebar({
             title="FormFlow Studio"
             className="group flex items-center gap-2.5"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-[#7C3AED] to-[#3B82F6] text-white shadow-[0_0_20px_-4px_rgba(124,58,237,0.65)] transition group-hover:scale-[1.04]">
-              <Layers className="h-4 w-4" />
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-white/20 bg-[#F4F3EE] text-[#08080A] transition group-hover:border-[#D4FF00] group-hover:bg-[#D4FF00]">
+              <Layers className="h-3.5 w-3.5" />
             </div>
             {!collapsed && (
               <div>
-                <span className="block text-[15px] font-semibold leading-none tracking-tight text-[#F8FAFC]">
+                <span className="font-display block text-[15px] font-semibold leading-none tracking-[-0.02em] text-[#F4F3EE]">
                   FormFlow
                 </span>
-                <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-wider text-[#94A3B8]">
-                  3D Studio
+                <span className="font-mono-tech mt-1 block text-[9px] font-medium uppercase tracking-[0.16em] text-[#7A7B86]">
+                  STUDIO // V2
                 </span>
               </div>
             )}
@@ -159,7 +159,7 @@ export function WorkspaceSidebar({
               onClick={onToggleCollapse}
               aria-label="Collapse sidebar"
               title="Collapse sidebar"
-              className="rounded-lg p-1.5 text-[#94A3B8] transition hover:bg-white/[0.08] hover:text-white"
+              className="rounded-[3px] p-1.5 text-[#7A7B86] transition hover:bg-white/[0.06] hover:text-[#F4F3EE]"
             >
               <PanelLeftClose className="h-4 w-4" />
             </button>
@@ -174,11 +174,11 @@ export function WorkspaceSidebar({
               onClick={onCreateForm}
               title="Create new form"
               aria-label="Create new form"
-              className={`flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-gradient-to-r from-[#7C3AED] via-[#6366F1] to-[#3B82F6] py-2.5 text-[13px] font-medium text-white shadow-[0_8px_22px_-6px_rgba(124,58,237,0.55)] transition hover:brightness-110 active:scale-[0.985] ${
+              className={`flex w-full items-center justify-center gap-2 rounded-[4px] border border-transparent bg-[#F4F3EE] py-2.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#08080A] transition hover:bg-[#D4FF00] active:scale-[0.985] ${
                 collapsed ? "px-0" : "px-3.5"
               }`}
             >
-              <Plus className="h-4 w-4 shrink-0" />
+              <Plus className="h-3.5 w-3.5 shrink-0" />
               {!collapsed && <span>Create new form</span>}
             </button>
           ) : (
@@ -186,11 +186,11 @@ export function WorkspaceSidebar({
               href="/dashboard"
               onClick={onNavigate}
               title="New form"
-              className={`flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-gradient-to-r from-[#7C3AED] via-[#6366F1] to-[#3B82F6] py-2.5 text-[13px] font-medium text-white shadow-[0_8px_22px_-6px_rgba(124,58,237,0.55)] transition hover:brightness-110 ${
+              className={`flex w-full items-center justify-center gap-2 rounded-[4px] border border-transparent bg-[#F4F3EE] py-2.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#08080A] transition hover:bg-[#D4FF00] ${
                 collapsed ? "px-0" : "px-3.5"
               }`}
             >
-              <Plus className="h-4 w-4 shrink-0" />
+              <Plus className="h-3.5 w-3.5 shrink-0" />
               {!collapsed && <span>New form</span>}
             </Link>
           )}
@@ -201,7 +201,7 @@ export function WorkspaceSidebar({
               onClick={onToggleCollapse}
               aria-label="Expand sidebar"
               title="Expand sidebar"
-              className="mt-2 flex w-full items-center justify-center rounded-lg py-1.5 text-[#94A3B8] transition hover:bg-white/[0.08] hover:text-white"
+              className="mt-2 flex w-full items-center justify-center rounded-[3px] py-1.5 text-[#7A7B86] transition hover:bg-white/[0.06] hover:text-[#F4F3EE]"
             >
               <PanelLeftOpen className="h-4 w-4" />
             </button>
@@ -216,7 +216,7 @@ export function WorkspaceSidebar({
           {groups.map((group) => (
             <div key={group} className="mb-4">
               {!collapsed && (
-                <div className="px-2.5 pb-1.5 pt-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#64748B]">
+                <div className="font-mono-tech px-2.5 pb-1.5 pt-1 text-[9.5px] font-medium uppercase tracking-[0.18em] text-[#64656F]">
                   {group}
                 </div>
               )}
@@ -233,22 +233,22 @@ export function WorkspaceSidebar({
                       href={item.href}
                       onClick={onNavigate}
                       title={collapsed ? item.label : undefined}
-                      className={`group relative flex w-full items-center rounded-xl py-2 text-[13px] font-medium transition ${
+                      className={`group relative flex w-full items-center rounded-[4px] py-2 text-[13px] font-medium transition ${
                         collapsed
                           ? "justify-center px-2"
                           : "justify-between px-2.5"
                       } ${
                         active
-                          ? "bg-[#8B5CF6]/18 text-white shadow-[inset_0_0_0_1px_rgba(139,92,246,0.35)]"
-                          : "text-[#94A3B8] hover:bg-white/[0.05] hover:text-[#F8FAFC]"
+                          ? "bg-[#15151B] text-[#F4F3EE] shadow-[inset_2px_0_0_#D4FF00,inset_0_0_0_1px_rgba(244,243,238,0.1)]"
+                          : "text-[#8E9099] hover:bg-white/[0.04] hover:text-[#F4F3EE]"
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
                         <Icon
                           className={`h-4 w-4 shrink-0 transition ${
                             active
-                              ? "text-[#38BDF8]"
-                              : "text-[#64748B] group-hover:text-[#CBD5E1]"
+                              ? "text-[#D4FF00]"
+                              : "text-[#64656F] group-hover:text-[#F4F3EE]"
                           }`}
                         />
                         {!collapsed && <span>{item.label}</span>}
@@ -256,8 +256,8 @@ export function WorkspaceSidebar({
                       {!collapsed &&
                         item.href === "/dashboard" &&
                         typeof formCount === "number" && (
-                          <span className="tabular-nums rounded-full border border-white/10 bg-white/[0.06] px-2 py-0.5 text-[11px] font-semibold text-[#CBD5E1]">
-                            {formCount}
+                          <span className="font-mono-tech tabular-nums rounded-[2px] border border-white/10 bg-[#08080A] px-1.5 py-0.5 text-[10px] font-medium text-[#A4A6B0]">
+                            {String(formCount).padStart(2, "0")}
                           </span>
                         )}
                     </Link>
@@ -267,24 +267,24 @@ export function WorkspaceSidebar({
             </div>
           ))}
 
-          {/* Direct shortcut back to 3D Universe */}
+          {/* Direct shortcut back to Landing Atlas */}
           <div className="mt-2 border-t border-white/[0.07] pt-3">
             <Link
               href="/"
               onClick={onNavigate}
-              title="3D Universe"
-              className={`group flex items-center rounded-xl py-2 text-xs font-medium text-[#94A3B8] transition hover:bg-white/[0.05] hover:text-[#38BDF8] ${
+              title="3D Atlas"
+              className={`group flex items-center rounded-[4px] py-2 text-xs font-medium text-[#8E9099] transition hover:bg-white/[0.04] hover:text-[#D4FF00] ${
                 collapsed ? "justify-center px-2" : "gap-2.5 px-2.5"
               }`}
             >
-              <Compass className="h-4 w-4 shrink-0 text-[#8B5CF6] group-hover:text-[#38BDF8]" />
-              {!collapsed && <span>3D Universe</span>}
+              <Compass className="h-4 w-4 shrink-0 text-[#2B59FF] group-hover:text-[#D4FF00]" />
+              {!collapsed && <span>Public Landing</span>}
             </Link>
           </div>
         </nav>
 
         {/* Authenticated User Profile Footer */}
-        <div className="border-t border-white/[0.08] p-2.5">
+        <div className="border-t border-white/[0.09] p-2.5">
           {collapsed ? (
             <div className="flex flex-col items-center gap-1.5">
               <button
@@ -292,7 +292,7 @@ export function WorkspaceSidebar({
                 onClick={openAccountModal}
                 title={`${displayUser} · Account settings`}
                 aria-label="Account settings"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-gradient-to-br from-[#7C3AED] to-[#2563EB] text-xs font-semibold text-white transition hover:opacity-90"
+                className="font-mono-tech flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/15 bg-[#15151B] text-[11px] font-semibold text-[#F4F3EE] transition hover:border-[#D4FF00] hover:text-[#D4FF00]"
               >
                 {displayUser.slice(0, 2).toUpperCase()}
               </button>
@@ -302,28 +302,28 @@ export function WorkspaceSidebar({
                   onClick={() => void logout()}
                   title="Sign out"
                   aria-label="Sign out"
-                  className="rounded-lg p-1.5 text-[#94A3B8] transition hover:bg-rose-500/15 hover:text-rose-400"
+                  className="rounded-[3px] p-1.5 text-[#8E9099] transition hover:bg-[#FF3D00]/15 hover:text-[#FF3D00]"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                 </button>
               )}
             </div>
           ) : (
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 py-2">
+            <div className="flex items-center justify-between gap-2 rounded-[4px] border border-white/[0.09] bg-[#0F0F13] px-2.5 py-2">
               <button
                 type="button"
                 onClick={openAccountModal}
                 className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
                 title="Account settings"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-gradient-to-br from-[#7C3AED] to-[#2563EB] text-xs font-semibold text-white">
+                <div className="font-mono-tech flex h-8 w-8 shrink-0 items-center justify-center rounded-[3px] border border-white/15 bg-[#15151B] text-[11px] font-semibold text-[#D4FF00]">
                   {displayUser.slice(0, 2).toUpperCase()}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-xs font-semibold text-[#F8FAFC]">
+                  <p className="truncate text-xs font-semibold text-[#F4F3EE]">
                     {displayUser}
                   </p>
-                  <p className="truncate text-[11px] text-[#94A3B8]">
+                  <p className="font-mono-tech truncate text-[10px] text-[#7A7B86]">
                     {displayWorkspace} ·{" "}
                     <span className="capitalize">{displayRole}</span>
                   </p>
@@ -335,7 +335,7 @@ export function WorkspaceSidebar({
                   onClick={openAccountModal}
                   aria-label="Account settings"
                   title="Account settings"
-                  className="rounded-lg p-1.5 text-[#94A3B8] transition hover:bg-white/[0.08] hover:text-white"
+                  className="rounded-[3px] p-1.5 text-[#8E9099] transition hover:bg-white/[0.08] hover:text-[#F4F3EE]"
                 >
                   <Settings className="h-3.5 w-3.5" />
                 </button>
@@ -345,7 +345,7 @@ export function WorkspaceSidebar({
                     onClick={() => void logout()}
                     title="Sign out"
                     aria-label="Sign out"
-                    className="rounded-lg p-1.5 text-[#94A3B8] transition hover:bg-rose-500/15 hover:text-rose-400"
+                    className="rounded-[3px] p-1.5 text-[#8E9099] transition hover:bg-[#FF3D00]/15 hover:text-[#FF3D00]"
                   >
                     <LogOut className="h-3.5 w-3.5" />
                   </button>
@@ -366,31 +366,31 @@ export function WorkspaceSidebar({
         >
           <div
             onClick={() => setAccountOpen(false)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
-          <div className="relative z-10 w-full max-w-md space-y-5 rounded-2xl border border-white/[0.14] bg-[#0D1020]/95 p-6 shadow-2xl backdrop-blur-2xl">
+          <div className="relative z-10 w-full max-w-md space-y-5 rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-semibold text-[#F8FAFC]">
+                <h2 className="font-display text-base font-semibold tracking-tight text-[#F4F3EE]">
                   Account Settings
                 </h2>
-                <p className="text-xs text-[#94A3B8]">
+                <p className="font-mono-tech text-[11px] text-[#7A7B86]">
                   {session?.email} · Role:{" "}
-                  <span className="capitalize">{displayRole}</span>
+                  <span className="capitalize text-[#A4A6B0]">{displayRole}</span>
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setAccountOpen(false)}
                 aria-label="Close account settings"
-                className="rounded-lg p-1.5 text-[#94A3B8] hover:bg-white/[0.08] hover:text-white"
+                className="rounded-[3px] p-1.5 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <form onSubmit={handleSaveProfile} className="space-y-2.5">
-              <label className="block text-xs font-medium text-[#CBD5E1]">
+              <label className="font-mono-tech block text-[10px] font-medium uppercase tracking-[0.14em] text-[#8E9099]">
                 Display Name
               </label>
               <div className="flex gap-2">
@@ -399,12 +399,12 @@ export function WorkspaceSidebar({
                   required
                   value={profileName}
                   onChange={(e) => setProfileName(e.target.value)}
-                  className="flex-1 rounded-xl border border-white/[0.12] bg-[#080A16] px-3 py-2 text-sm text-white outline-none focus:border-[#8B5CF6]"
+                  className="flex-1 rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                 />
                 <button
                   type="submit"
                   disabled={savingAccount}
-                  className="rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] px-3.5 py-2 text-xs font-medium text-white hover:brightness-110 disabled:opacity-50"
+                  className="rounded-[4px] bg-[#F4F3EE] px-4 py-2 text-xs font-semibold text-[#08080A] transition hover:bg-[#D4FF00] disabled:opacity-50"
                 >
                   Save
                 </button>
@@ -415,8 +415,8 @@ export function WorkspaceSidebar({
               onSubmit={handleChangePassword}
               className="space-y-3 border-t border-white/[0.08] pt-4"
             >
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#F8FAFC]">
-                <KeyRound className="h-3.5 w-3.5 text-[#38BDF8]" />
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#F4F3EE]">
+                <KeyRound className="h-3.5 w-3.5 text-[#2B59FF]" />
                 <span>Change Password</span>
               </div>
               <input
@@ -425,7 +425,7 @@ export function WorkspaceSidebar({
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Current password"
-                className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] px-3 py-2 text-sm text-white outline-none placeholder:text-[#64748B] focus:border-[#8B5CF6]"
+                className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none placeholder:text-[#64656F] focus:border-[#D4FF00]"
               />
               <input
                 type="password"
@@ -434,13 +434,13 @@ export function WorkspaceSidebar({
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="New password (min 6 characters)"
-                className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] px-3 py-2 text-sm text-white outline-none placeholder:text-[#64748B] focus:border-[#8B5CF6]"
+                className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none placeholder:text-[#64656F] focus:border-[#D4FF00]"
               />
               <div className="flex justify-end">
                 <button
                   type="submit"
                   disabled={savingAccount}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.06] px-3.5 py-2 text-xs font-medium text-white hover:bg-white/[0.12] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#15151B] px-3.5 py-2 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30 hover:bg-white/[0.08] disabled:opacity-50"
                 >
                   {savingAccount && (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />

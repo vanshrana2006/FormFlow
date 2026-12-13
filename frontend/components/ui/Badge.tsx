@@ -20,32 +20,32 @@ interface BadgeProps {
 
 const TONE_MAP: Record<BadgeTone, { wrap: string; dot: string }> = {
   published: {
-    wrap: "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30",
-    dot: "bg-emerald-400",
+    wrap: "bg-[#00C47D]/12 text-[#00C47D] border border-[#00C47D]/35",
+    dot: "bg-[#00C47D]",
   },
   success: {
-    wrap: "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30",
-    dot: "bg-emerald-400",
+    wrap: "bg-[#00C47D]/12 text-[#00C47D] border border-[#00C47D]/35",
+    dot: "bg-[#00C47D]",
   },
   draft: {
-    wrap: "bg-white/[0.06] text-[#CBD5E1] ring-1 ring-white/[0.12]",
-    dot: "bg-[#94A3B8]",
+    wrap: "bg-white/[0.04] text-[#A1A1AA] border border-white/[0.14]",
+    dot: "bg-[#71717A]",
   },
   neutral: {
-    wrap: "bg-white/[0.06] text-[#CBD5E1] ring-1 ring-white/[0.12]",
-    dot: "bg-[#94A3B8]",
+    wrap: "bg-white/[0.04] text-[#A1A1AA] border border-white/[0.14]",
+    dot: "bg-[#71717A]",
   },
   warning: {
-    wrap: "bg-amber-500/15 text-amber-300 ring-1 ring-amber-400/30",
-    dot: "bg-amber-400",
+    wrap: "bg-[#D4FF00]/12 text-[#D4FF00] border border-[#D4FF00]/35",
+    dot: "bg-[#D4FF00]",
   },
   error: {
-    wrap: "bg-rose-500/15 text-rose-300 ring-1 ring-rose-400/30",
-    dot: "bg-rose-400",
+    wrap: "bg-[#FF3D00]/15 text-[#FF7A52] border border-[#FF3D00]/35",
+    dot: "bg-[#FF3D00]",
   },
   info: {
-    wrap: "bg-[#8B5CF6]/20 text-[#C4B5FD] ring-1 ring-[#8B5CF6]/35",
-    dot: "bg-[#A78BFA]",
+    wrap: "bg-[#2B59FF]/15 text-[#8BA8FF] border border-[#2B59FF]/35",
+    dot: "bg-[#2B59FF]",
   },
 };
 
@@ -58,7 +58,7 @@ export function Badge({
   const palette = TONE_MAP[tone];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tracking-tight ${palette.wrap} ${className}`}
+      className={`font-mono-tech inline-flex items-center gap-1.5 rounded-[3px] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.06em] ${palette.wrap} ${className}`}
     >
       {dot && <span className={`h-1.5 w-1.5 rounded-full ${palette.dot}`} />}
       {children}

@@ -47,9 +47,9 @@ export default function PublicFormPage({
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#05050A]">
-        <div className="flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-[#0D1020]/90 px-4 py-2 text-sm text-[#CBD5E1] backdrop-blur-xl">
-          <Loader2 className="h-4 w-4 animate-spin text-[#A78BFA]" />
+      <div className="flex min-h-screen items-center justify-center bg-[#08080A]">
+        <div className="font-mono-tech flex items-center gap-2.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-4 py-2 text-xs uppercase tracking-[0.14em] text-[#CBD5E1]">
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D4FF00]" />
           <span>Loading form...</span>
         </div>
       </div>
@@ -59,14 +59,14 @@ export default function PublicFormPage({
   if (error || !form) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-cosmos p-6 text-center">
-        <div className="max-w-md rounded-2xl border border-white/[0.12] bg-[#0D1020]/85 p-8 backdrop-blur-xl shadow-2xl">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.06] text-[#C4B5FD]">
+        <div className="max-w-md rounded-[6px] border border-white/[0.14] bg-[#0F0F13] p-8 shadow-2xl">
+          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-[4px] border border-white/[0.12] bg-[#15151B] text-[#D4FF00]">
             <Lock className="h-5 w-5" />
           </div>
-          <h1 className="mt-4 text-lg font-semibold text-white">
+          <h1 className="font-display mt-4 text-lg font-semibold text-[#F4F3EE]">
             Form unavailable
           </h1>
-          <p className="mt-2 text-sm text-[#94A3B8]">
+          <p className="mt-2 text-sm text-[#8E9099]">
             {error || "This form is either unpublished or does not exist."}
           </p>
         </div>

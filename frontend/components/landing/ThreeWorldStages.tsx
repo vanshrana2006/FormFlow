@@ -19,17 +19,17 @@ export function HeroThreeStage() {
   return (
     <SceneCanvas
       className="h-full w-full"
-      cameraPosition={[0, 0.25, 7.6]}
+      cameraPosition={[0, 0.35, 7.2]}
       fov={44}
-      fallbackTitle="FormFlow 3D Orbital Hero"
+      fallbackTitle="FormFlow GLSL Topographic Telemetry Field"
     >
       <CameraController
-        targetPosition={[0, 0.25, 7.6]}
-        targetLookAt={[0.7, 0.05, 0]}
-        pointerParallax={0.85}
+        targetPosition={[0, 0.35, 7.2]}
+        targetLookAt={[0.3, -0.1, 0]}
+        pointerParallax={0.7}
         reducedMotion={reduced}
       />
-      <ParticleField count={320} spread={17} speed={0.035} reducedMotion={reduced} />
+      <ParticleField count={150} spread={17} speed={0.015} reducedMotion={reduced} />
       <FloatingObject reducedMotion={reduced} />
     </SceneCanvas>
   );
@@ -49,17 +49,17 @@ export function WorldThreeStage({
   return (
     <SceneCanvas
       className="h-full w-full"
-      cameraPosition={[0, 1.35, 6.2]}
-      fov={45}
-      fallbackTitle="FormFlow 5-Destination Interactive 3D Universe"
+      cameraPosition={[-3.1, 1.9, 5.2]}
+      fov={42}
+      fallbackTitle="FormFlow 4-Module Architectural 3D Atlas"
     >
       <CameraController
         targetPosition={active.cameraPosition}
         targetLookAt={active.position}
-        pointerParallax={0.45}
+        pointerParallax={0.38}
         reducedMotion={reduced}
       />
-      <ParticleField count={260} spread={18} speed={0.025} reducedMotion={reduced} />
+      <ParticleField count={120} spread={16} speed={0.01} reducedMotion={reduced} />
       <InteractiveWorld
         selectedId={selectedId}
         onSelect={onSelect}
@@ -71,22 +71,21 @@ export function WorldThreeStage({
 
 export function ScrollThreeStage({ progress }: { progress: number }) {
   const reduced = Boolean(useReducedMotion());
-  const camZ = 7.4 - Math.min(1, Math.max(0, progress)) * 1.4;
+  const camZ = 6.2 - Math.min(1, Math.max(0, progress)) * 1.1;
 
   return (
     <SceneCanvas
       className="h-full w-full"
-      cameraPosition={[0, 0.2, 7.4]}
-      fov={44}
-      fallbackTitle="Scroll Choreography 3D Assembly"
+      cameraPosition={[0, 0.1, 6.2]}
+      fov={42}
+      fallbackTitle="Scroll-Controlled Architectural Assembly"
     >
       <CameraController
-        targetPosition={[0, 0.2, camZ]}
+        targetPosition={[0, 0.1, camZ]}
         targetLookAt={[0, 0, 0]}
-        pointerParallax={0.35}
+        pointerParallax={0.28}
         reducedMotion={reduced}
       />
-      <ParticleField count={200} spread={15} speed={0.03} reducedMotion={reduced} />
       <ScrollScene progress={progress} reducedMotion={reduced} />
     </SceneCanvas>
   );

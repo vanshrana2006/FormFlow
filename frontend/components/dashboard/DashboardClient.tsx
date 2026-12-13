@@ -257,7 +257,7 @@ export function DashboardClient() {
             variant="outline"
             size="sm"
             onClick={() => setAiOpen(true)}
-            icon={<Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />}
+            icon={<Sparkles className="h-3.5 w-3.5 text-[#D4FF00]" />}
           >
             <span className="hidden sm:inline">Form Assistant</span>
           </Button>
@@ -274,18 +274,22 @@ export function DashboardClient() {
     >
       <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8">
         <div className="mx-auto max-w-6xl space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">
+              <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[#D4FF00]">
+                {"// "}
                 {workspaceTitle}
               </p>
-              <h2 className="mt-0.5 text-2xl font-semibold tracking-tight text-[#F8FAFC]">
+              <h2 className="font-display mt-1 text-3xl font-semibold tracking-[-0.03em] text-[#F4F3EE]">
                 Your Forms
               </h2>
             </div>
-            <div className="hidden items-center gap-2 text-xs text-[#94A3B8] sm:flex">
-              <span className="text-emerald-300">{publishedCount} live</span>
-              <span>·</span>
+            <div className="font-mono-tech hidden items-center gap-3 text-[11px] uppercase tracking-[0.12em] text-[#8E9099] sm:flex">
+              <span className="inline-flex items-center gap-1.5 text-[#00C47D]">
+                <span className="h-1.5 w-1.5 rounded-[1px] bg-[#00C47D]" />
+                {publishedCount} live
+              </span>
+              <span className="text-white/20">/</span>
               <span>{draftCount} draft</span>
             </div>
           </div>
@@ -322,17 +326,17 @@ export function DashboardClient() {
               </div>
 
               {/* Real Data Response Visualization Strip */}
-              <Card className="p-4">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#94A3B8]">
-                    Response Activity by Form
+              <Card className="p-4 sm:p-5">
+                <div className="mb-3.5 flex items-center justify-between border-b border-white/[0.08] pb-2.5">
+                  <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[#8E9099]">
+                    Response Telemetry Matrix
                   </span>
-                  <span className="tabular-nums text-xs text-[#CBD5E1]">
+                  <span className="font-mono-tech tabular-nums text-[11px] text-[#F4F3EE]">
                     {totalResponses} total submissions
                   </span>
                 </div>
-                <div className="space-y-2">
-                  {forms.slice(0, 4).map((f) => {
+                <div className="space-y-2.5">
+                  {forms.slice(0, 4).map((f, idx) => {
                     const widthPct =
                       totalResponses > 0
                         ? Math.max(
@@ -342,16 +346,21 @@ export function DashboardClient() {
                         : 4;
                     return (
                       <div key={f.id} className="flex items-center gap-3 text-xs">
-                        <span className="w-40 truncate text-[#CBD5E1]">
+                        <span className="font-mono-tech w-5 shrink-0 text-[10px] text-[#64656F]">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="w-44 shrink-0 truncate font-medium text-[#CBD5E1] sm:w-56">
                           {f.title}
                         </span>
-                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+                        <div className="h-2 flex-1 overflow-hidden rounded-[2px] bg-[#08080A] ring-1 ring-white/[0.06]">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] transition-all duration-500"
+                            className={`h-full rounded-[1px] transition-all duration-500 ${
+                              idx === 0 ? "bg-[#D4FF00]" : "bg-[#2B59FF]"
+                            }`}
                             style={{ width: `${widthPct}%` }}
                           />
                         </div>
-                        <span className="tabular-nums w-10 text-right font-medium text-[#94A3B8]">
+                        <span className="font-mono-tech tabular-nums w-10 text-right font-medium text-[#F4F3EE]">
                           {f.response_count}
                         </span>
                       </div>
@@ -363,31 +372,31 @@ export function DashboardClient() {
           )}
 
           {/* Controls Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.1] bg-[#0D1020]/80 px-3.5 py-2.5 backdrop-blur-xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-white/[0.1] bg-[#0F0F13] px-3.5 py-2.5">
             <div className="flex flex-1 flex-wrap items-center gap-2.5">
               <div className="relative w-full max-w-xs">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64656F]" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search forms..."
                   aria-label="Search forms"
-                  className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] py-1.5 pl-9 pr-8 text-sm text-white outline-none transition placeholder:text-[#64748B] focus:border-[#8B5CF6]"
+                  className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] py-1.5 pl-9 pr-8 text-sm text-[#F4F3EE] outline-none transition placeholder:text-[#64656F] focus:border-[#D4FF00]"
                 />
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch("")}
                     aria-label="Clear search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-[#94A3B8] hover:bg-white/[0.08] hover:text-white"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-[2px] p-0.5 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
                 )}
               </div>
 
-              <div className="hidden items-center rounded-xl border border-white/[0.08] bg-white/[0.04] p-0.5 sm:inline-flex">
+              <div className="hidden items-center rounded-[4px] border border-white/[0.08] bg-[#08080A] p-0.5 sm:inline-flex">
                 {(
                   [
                     { id: "all", label: "All" },
@@ -399,10 +408,10 @@ export function DashboardClient() {
                     key={st.id}
                     type="button"
                     onClick={() => setStatusFilter(st.id)}
-                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                    className={`rounded-[3px] px-2.5 py-1 text-xs font-medium transition ${
                       statusFilter === st.id
-                        ? "bg-[#8B5CF6]/25 text-white"
-                        : "text-[#94A3B8] hover:text-white"
+                        ? "bg-[#F4F3EE] text-[#08080A]"
+                        : "text-[#8E9099] hover:text-[#F4F3EE]"
                     }`}
                   >
                     {st.label}
@@ -418,7 +427,7 @@ export function DashboardClient() {
                     e.target.value as "all" | "published" | "draft"
                   )
                 }
-                className="rounded-xl border border-white/[0.12] bg-[#080A16] px-2.5 py-1.5 text-xs font-medium text-white outline-none focus:border-[#8B5CF6] sm:hidden"
+                className="rounded-[4px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] outline-none focus:border-[#D4FF00] sm:hidden"
               >
                 <option value="all">All statuses</option>
                 <option value="published">Published</option>
@@ -433,7 +442,7 @@ export function DashboardClient() {
                     e.target.value as "updated_at" | "created_at" | "title"
                   )
                 }
-                className="rounded-xl border border-white/[0.12] bg-[#080A16] px-3 py-1.5 text-xs font-medium text-white outline-none focus:border-[#8B5CF6]"
+                className="rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-1.5 text-xs font-medium text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
               >
                 <option value="updated_at">Last updated</option>
                 <option value="created_at">Date created</option>
@@ -441,15 +450,15 @@ export function DashboardClient() {
               </select>
             </div>
 
-            <div className="flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.04] p-0.5">
+            <div className="flex items-center gap-1 rounded-[4px] border border-white/[0.08] bg-[#08080A] p-0.5">
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
                 aria-label="Grid view"
-                className={`rounded-lg p-1.5 transition ${
+                className={`rounded-[3px] p-1.5 transition ${
                   viewMode === "grid"
-                    ? "bg-[#8B5CF6]/25 text-white"
-                    : "text-[#94A3B8] hover:text-white"
+                    ? "bg-[#F4F3EE] text-[#08080A]"
+                    : "text-[#8E9099] hover:text-[#F4F3EE]"
                 }`}
               >
                 <LayoutGrid className="h-4 w-4" />
@@ -458,10 +467,10 @@ export function DashboardClient() {
                 type="button"
                 onClick={() => setViewMode("list")}
                 aria-label="List view"
-                className={`rounded-lg p-1.5 transition ${
+                className={`rounded-[3px] p-1.5 transition ${
                   viewMode === "list"
-                    ? "bg-[#8B5CF6]/25 text-white"
-                    : "text-[#94A3B8] hover:text-white"
+                    ? "bg-[#F4F3EE] text-[#08080A]"
+                    : "text-[#8E9099] hover:text-[#F4F3EE]"
                 }`}
               >
                 <List className="h-4 w-4" />
@@ -470,7 +479,7 @@ export function DashboardClient() {
           </div>
 
           {error && (
-            <div className="flex items-center justify-between rounded-2xl border border-rose-500/35 bg-rose-500/15 px-4 py-3 text-sm text-rose-200">
+            <div className="flex items-center justify-between rounded-[6px] border border-[#FF3D00]/45 bg-[#FF3D00]/12 px-4 py-3 text-sm text-[#FFB4A0]">
               <span>{error}</span>
               <button
                 type="button"
@@ -527,7 +536,7 @@ export function DashboardClient() {
                     <Button
                       variant="outline"
                       onClick={() => setAiOpen(true)}
-                      icon={<Sparkles className="h-4 w-4 text-[#38BDF8]" />}
+                      icon={<Sparkles className="h-4 w-4 text-[#D4FF00]" />}
                     >
                       Draft with Form Assistant
                     </Button>
@@ -551,7 +560,7 @@ export function DashboardClient() {
               ))}
             </div>
           ) : (
-            <div className="overflow-visible rounded-2xl border border-white/[0.1] bg-[#0D1020]/80 backdrop-blur-xl">
+            <div className="overflow-visible rounded-[6px] border border-white/[0.1] bg-[#0F0F13]">
               {forms.map((form) => (
                 <FormCard
                   key={form.id}

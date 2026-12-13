@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Sparkles } from "lucide-react";
 import { WebGLErrorBoundary, detectWebGLSupport } from "@/components/three/webglSupport";
 
 interface SceneCanvasProps {
@@ -14,27 +13,45 @@ interface SceneCanvasProps {
 }
 
 export function CosmicFallback({
-  title = "Interactive Spatial Canvas",
+  title = "Interactive Spatial Architecture",
 }: {
   title?: string;
 }) {
   return (
     <div
-      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-cosmos"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#08080A]"
       role="img"
       aria-label={title}
     >
-      <div
+      <svg
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/4 top-1/4 h-72 w-72 rounded-full bg-[#7C3AED]/25 blur-[90px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-1/4 right-1/4 h-72 w-72 rounded-full bg-[#38BDF8]/20 blur-[90px]"
-      />
-      <div className="relative flex h-28 w-28 items-center justify-center rounded-3xl border border-white/15 bg-white/[0.04] backdrop-blur-2xl shadow-[0_0_60px_-10px_rgba(139,92,246,0.5)]">
-        <Sparkles className="h-9 w-9 text-[#C4B5FD]" />
-      </div>
+        className="pointer-events-none h-full w-full opacity-35"
+        viewBox="0 0 800 500"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <pattern id="ff-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(244,243,238,0.12)" strokeWidth="1" />
+          </pattern>
+        </defs>
+        <rect width="800" height="500" fill="url(#ff-grid)" />
+        <path
+          d="M 40 360 Q 240 210 430 280 T 760 150"
+          fill="none"
+          stroke="#2B59FF"
+          strokeWidth="2"
+          strokeDasharray="6 6"
+        />
+        <path
+          d="M 40 240 Q 260 340 480 200 T 760 280"
+          fill="none"
+          stroke="#D4FF00"
+          strokeWidth="1.5"
+          opacity="0.7"
+        />
+        <rect x="424" y="274" width="12" height="12" fill="#D4FF00" />
+        <rect x="254" y="290" width="10" height="10" fill="#FF3D00" />
+      </svg>
     </div>
   );
 }
@@ -82,25 +99,11 @@ export function SceneCanvas({
               dom.addEventListener("webglcontextlost", onLost, false);
             }}
           >
-            <fog attach="fog" args={["#05050a", 8, 24]} />
-            <ambientLight intensity={0.45} />
-            <directionalLight
-              position={[6, 8, 6]}
-              intensity={1.45}
-              color="#e0e7ff"
-            />
-            <pointLight
-              position={[-6, -3, 4]}
-              intensity={2.4}
-              color="#8b5cf6"
-              distance={22}
-            />
-            <pointLight
-              position={[6, 2, -3]}
-              intensity={2.1}
-              color="#38bdf8"
-              distance={22}
-            />
+            <fog attach="fog" args={["#08080a", 8, 22]} />
+            <ambientLight intensity={0.65} />
+            <directionalLight position={[6, 8, 6]} intensity={1.6} color="#F4F3EE" />
+            <pointLight position={[-6, 3, 4]} intensity={1.8} color="#2B59FF" distance={20} />
+            <pointLight position={[6, 2, -2]} intensity={1.2} color="#D4FF00" distance={18} />
             {children}
           </Canvas>
         )}

@@ -160,7 +160,7 @@ export default function LandingPagesBuilderPage() {
       title="Landing Pages"
       subtitle="Publish micro-sites with embedded interactive forms"
       badge={
-        <span className="tabular-nums rounded-full bg-white/[0.07] px-2.5 py-0.5 text-xs font-medium text-[#CBD5E1]">
+        <span className="font-mono-tech tabular-nums rounded-[3px] border border-white/10 bg-[#0F0F13] px-2 py-0.5 text-[11px] font-medium text-[#CBD5E1]">
           {pages.length}
         </span>
       }
@@ -168,7 +168,7 @@ export default function LandingPagesBuilderPage() {
         <button
           type="button"
           onClick={() => void handleCreatePage()}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] px-3.5 py-1.5 text-xs font-medium text-white shadow-2xs transition hover:brightness-110"
+          className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#F4F3EE] px-3.5 py-1.5 text-xs font-semibold text-[#08080A] transition hover:bg-[#D4FF00]"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Create page</span>
@@ -177,23 +177,23 @@ export default function LandingPagesBuilderPage() {
     >
       <div className="flex min-h-0 flex-1 overflow-hidden">
           {/* Pages List */}
-          <aside className="w-60 shrink-0 overflow-y-auto border-r border-white/[0.1] bg-[#0D1020] p-3">
-            <p className="px-2 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
+          <aside className="w-60 shrink-0 overflow-y-auto border-r border-white/[0.09] bg-[#08080A] p-3">
+            <p className="font-mono-tech px-2 pb-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[#7A7B86]">
               Your Pages
             </p>
             {loading ? (
-              <Loader2 className="m-4 h-4 w-4 animate-spin text-[#CBD5E1]" />
+              <Loader2 className="m-4 h-4 w-4 animate-spin text-[#D4FF00]" />
             ) : pages.length === 0 ? (
-              <p className="px-2 text-xs text-[#94A3B8]">No pages yet.</p>
+              <p className="px-2 text-xs text-[#8E9099]">No pages yet.</p>
             ) : (
               <div className="space-y-1">
                 {pages.map((p) => (
                   <div
                     key={p.id}
-                    className={`group flex items-center justify-between rounded-lg px-2.5 py-2 text-xs ${
+                    className={`group flex items-center justify-between rounded-[4px] px-2.5 py-2 text-xs transition ${
                       selectedId === p.id
-                        ? "bg-white/[0.08] font-semibold text-[#F8FAFC]"
-                        : "text-[#CBD5E1] hover:bg-[#080A16]"
+                        ? "bg-[#15151B] font-semibold text-[#F4F3EE] ring-1 ring-[#D4FF00]/50"
+                        : "text-[#8E9099] hover:bg-white/[0.04] hover:text-[#F4F3EE]"
                     }`}
                   >
                     <button
@@ -207,7 +207,7 @@ export default function LandingPagesBuilderPage() {
                       type="button"
                       onClick={() => void handleDeletePage(p.id)}
                       aria-label={`Delete ${p.title}`}
-                      className="opacity-0 group-hover:opacity-100 rounded p-0.5 text-[#94A3B8] hover:text-rose-400"
+                      className="opacity-0 group-hover:opacity-100 rounded p-0.5 text-[#8E9099] hover:text-[#FF6B47]"
                     >
                       <Trash2 className="h-3 w-3" />
                     </button>
@@ -221,8 +221,8 @@ export default function LandingPagesBuilderPage() {
           {!selectedPage ? (
             <div className="flex flex-1 items-center justify-center p-8 text-center">
               <div className="max-w-sm">
-                <LayoutTemplate className="mx-auto h-8 w-8 text-[#94A3B8]" />
-                <p className="mt-3 text-sm font-semibold text-[#F8FAFC]">
+                <LayoutTemplate className="mx-auto h-8 w-8 text-[#7A7B86]" />
+                <p className="font-display mt-3 text-sm font-semibold text-[#F4F3EE]">
                   Select or create a landing page
                 </p>
               </div>
@@ -230,7 +230,7 @@ export default function LandingPagesBuilderPage() {
           ) : (
             <div className="flex flex-1 flex-col overflow-hidden">
               {/* Editor toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.1] bg-[#0D1020] px-5 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.09] bg-[#08080A] px-5 py-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <input
                     type="text"
@@ -248,21 +248,21 @@ export default function LandingPagesBuilderPage() {
                         title: selectedPage.title,
                       })
                     }
-                    className="rounded border border-white/[0.1] px-2.5 py-1 text-xs font-semibold"
+                    className="rounded-[4px] border border-white/[0.12] bg-[#0F0F13] px-2.5 py-1 text-xs font-semibold text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                   />
-                  <span className="text-xs text-[#94A3B8]">
+                  <span className="font-mono-tech text-[11px] text-[#7A7B86]">
                     /p/{selectedPage.slug}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="flex rounded-lg border border-white/[0.1] p-0.5">
+                  <div className="flex rounded-[4px] border border-white/[0.12] bg-[#0F0F13] p-0.5">
                     <button
                       type="button"
                       onClick={() => setPreviewMobile(false)}
                       aria-label="Desktop preview"
-                      className={`rounded p-1 ${
-                        !previewMobile ? "bg-white/[0.08]" : "text-[#94A3B8]"
+                      className={`rounded-[3px] p-1 ${
+                        !previewMobile ? "bg-[#F4F3EE] text-[#08080A]" : "text-[#8E9099]"
                       }`}
                     >
                       <Monitor className="h-3.5 w-3.5" />
@@ -271,8 +271,8 @@ export default function LandingPagesBuilderPage() {
                       type="button"
                       onClick={() => setPreviewMobile(true)}
                       aria-label="Mobile preview"
-                      className={`rounded p-1 ${
-                        previewMobile ? "bg-white/[0.08]" : "text-[#94A3B8]"
+                      className={`rounded-[3px] p-1 ${
+                        previewMobile ? "bg-[#F4F3EE] text-[#08080A]" : "text-[#8E9099]"
                       }`}
                     >
                       <Smartphone className="h-3.5 w-3.5" />
@@ -289,10 +289,10 @@ export default function LandingPagesBuilderPage() {
                             : "published",
                       })
                     }
-                    className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-white ${
+                    className={`inline-flex items-center gap-1 rounded-[4px] px-3 py-1.5 text-xs font-semibold ${
                       selectedPage.status === "published"
-                        ? "bg-emerald-700"
-                        : "bg-[#7C3AED]"
+                        ? "bg-[#00C47D] text-[#08080A]"
+                        : "bg-[#F4F3EE] text-[#08080A] hover:bg-[#D4FF00]"
                     }`}
                   >
                     <Globe className="h-3.5 w-3.5" />
@@ -307,7 +307,7 @@ export default function LandingPagesBuilderPage() {
                     <Link
                       href={`/p/${selectedPage.slug}`}
                       target="_blank"
-                      className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] bg-[#0D1020] px-2.5 py-1.5 text-xs font-medium text-[#F8FAFC] hover:bg-white/[0.08]"
+                      className="inline-flex items-center gap-1 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] hover:border-white/30"
                     >
                       <span>View live</span>
                       <ExternalLink className="h-3 w-3" />
@@ -318,9 +318,9 @@ export default function LandingPagesBuilderPage() {
 
               <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-12">
                 {/* Block controls */}
-                <div className="space-y-4 overflow-y-auto border-r border-white/[0.1] bg-[#0D1020] p-4 lg:col-span-5">
+                <div className="space-y-4 overflow-y-auto border-r border-white/[0.09] bg-[#08080A] p-4 lg:col-span-5">
                   <div>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+                    <p className="font-mono-tech mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#7A7B86]">
                       Add Block
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -337,7 +337,7 @@ export default function LandingPagesBuilderPage() {
                           key={b.type}
                           type="button"
                           onClick={() => handleAddBlock(b.type)}
-                          className="rounded-lg border border-white/[0.1] px-2.5 py-1 text-xs font-medium text-[#F8FAFC] hover:border-[#8B5CF6]/55"
+                          className="rounded-[4px] border border-white/[0.12] bg-[#0F0F13] px-2.5 py-1 text-xs font-medium text-[#F4F3EE] transition hover:border-[#D4FF00]/60 hover:text-[#D4FF00]"
                         >
                           + {b.label}
                         </button>
@@ -349,16 +349,16 @@ export default function LandingPagesBuilderPage() {
                     {selectedPage.blocks.map((blk) => (
                       <div
                         key={blk.id}
-                        className="space-y-2 rounded-xl border border-white/[0.1] bg-[#0B0E1D] p-3 text-xs"
+                        className="space-y-2 rounded-[6px] border border-white/[0.1] bg-[#0F0F13] p-3 text-xs"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="font-semibold uppercase text-[#CBD5E1]">
+                          <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-[#A4A6B0]">
                             {blk.type.replace("_", " ")}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleRemoveBlock(blk.id)}
-                            className="text-rose-400 hover:underline"
+                            className="text-[#FF6B47] hover:underline"
                           >
                             Remove
                           </button>
@@ -375,7 +375,7 @@ export default function LandingPagesBuilderPage() {
                                 })
                               }
                               placeholder="Headline"
-                              className="w-full rounded border border-white/[0.1] bg-[#0D1020] px-2.5 py-1.5"
+                              className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1.5 text-[#F4F3EE]"
                             />
                             <input
                               type="text"
@@ -386,7 +386,7 @@ export default function LandingPagesBuilderPage() {
                                 })
                               }
                               placeholder="Subheadline"
-                              className="w-full rounded border border-white/[0.1] bg-[#0D1020] px-2.5 py-1.5"
+                              className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1.5 text-[#F4F3EE]"
                             />
                           </>
                         )}
@@ -402,7 +402,7 @@ export default function LandingPagesBuilderPage() {
                                 })
                               }
                               placeholder="Section heading"
-                              className="w-full rounded border border-white/[0.1] bg-[#0D1020] px-2.5 py-1.5"
+                              className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1.5 text-[#F4F3EE]"
                             />
                             <textarea
                               rows={3}
@@ -412,7 +412,7 @@ export default function LandingPagesBuilderPage() {
                                   body: e.target.value,
                                 })
                               }
-                              className="w-full rounded border border-white/[0.1] bg-[#0D1020] p-2"
+                              className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] p-2 text-[#F4F3EE]"
                             />
                           </>
                         )}
@@ -428,7 +428,7 @@ export default function LandingPagesBuilderPage() {
                                 })
                               }
                               placeholder="https://.../image.png"
-                              className="w-full rounded border border-white/[0.1] bg-[#0D1020] px-2.5 py-1.5"
+                              className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1.5 text-[#F4F3EE]"
                             />
                             <input
                               type="text"
@@ -439,7 +439,7 @@ export default function LandingPagesBuilderPage() {
                                 })
                               }
                               placeholder="Caption"
-                              className="w-full rounded border border-white/[0.1] bg-[#0D1020] px-2.5 py-1.5"
+                              className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1.5 text-[#F4F3EE]"
                             />
                           </>
                         )}
@@ -456,7 +456,7 @@ export default function LandingPagesBuilderPage() {
                                 title: picked?.title || "Form",
                               });
                             }}
-                            className="w-full rounded border border-white/[0.1] bg-[#0D1020] px-2.5 py-1.5"
+                            className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1.5 text-[#F4F3EE]"
                           >
                             <option value="">Select published form...</option>
                             {forms.map((f) => (
@@ -478,7 +478,7 @@ export default function LandingPagesBuilderPage() {
                                 })
                               }
                               placeholder="Button label"
-                              className="w-full rounded border border-white/[0.1] bg-[#0D1020] px-2.5 py-1.5"
+                              className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1.5 text-[#F4F3EE]"
                             />
                             <input
                               type="url"
@@ -489,7 +489,7 @@ export default function LandingPagesBuilderPage() {
                                 })
                               }
                               placeholder="https://..."
-                              className="w-full rounded border border-white/[0.1] bg-[#0D1020] px-2.5 py-1.5"
+                              className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1.5 text-[#F4F3EE]"
                             />
                           </>
                         )}
@@ -499,9 +499,9 @@ export default function LandingPagesBuilderPage() {
                 </div>
 
                 {/* Live Canvas Preview */}
-                <div className="flex justify-center overflow-y-auto bg-white/[0.08] p-6 lg:col-span-7">
+                <div className="bg-studio-dots flex justify-center overflow-y-auto p-6 lg:col-span-7">
                   <div
-                    className={`w-full rounded-2xl border border-white/[0.1] bg-[#0D1020] p-8 shadow-sm transition-all ${
+                    className={`w-full rounded-[6px] border border-white/[0.14] bg-[#0F0F13] p-8 transition-all ${
                       previewMobile ? "max-w-sm" : "max-w-2xl"
                     }`}
                   >
@@ -510,17 +510,17 @@ export default function LandingPagesBuilderPage() {
                         <div key={blk.id}>
                           {blk.type === "hero" && (
                             <div className="text-center">
-                              <h2 className="text-2xl font-bold text-[#F8FAFC]">
+                              <h2 className="font-display text-2xl font-bold tracking-tight text-[#F4F3EE]">
                                 {String(blk.data.headline || "")}
                               </h2>
-                              <p className="mt-2 text-sm text-[#CBD5E1]">
+                              <p className="mt-2 text-sm text-[#A4A6B0]">
                                 {String(blk.data.subheadline || "")}
                               </p>
                             </div>
                           )}
                           {blk.type === "text" && (
                             <div>
-                              <h3 className="text-base font-semibold text-[#F8FAFC]">
+                              <h3 className="font-display text-base font-semibold text-[#F4F3EE]">
                                 {String(blk.data.heading || "")}
                               </h3>
                               <p className="mt-1.5 text-sm leading-relaxed text-[#CBD5E1]">
@@ -535,31 +535,31 @@ export default function LandingPagesBuilderPage() {
                                 <img
                                   src={String(blk.data.url)}
                                   alt={String(blk.data.caption || "Page image")}
-                                  className="w-full rounded-xl object-cover"
+                                  className="w-full rounded-[4px] object-cover"
                                 />
                               ) : (
-                                <div className="rounded-xl border border-dashed border-white/[0.18] p-8 text-center text-xs text-[#94A3B8]">
+                                <div className="rounded-[4px] border border-dashed border-white/[0.18] p-8 text-center text-xs text-[#8E9099]">
                                   Enter an image URL to preview
                                 </div>
                               )}
                             </div>
                           )}
                           {blk.type === "form_embed" && (
-                            <div className="rounded-xl border border-white/[0.1] bg-[#0B0E1D] p-5 text-center">
-                              <p className="text-sm font-semibold text-[#F8FAFC]">
+                            <div className="rounded-[4px] border border-white/[0.12] bg-[#08080A] p-5 text-center">
+                              <p className="font-display text-sm font-semibold text-[#F4F3EE]">
                                 {String(blk.data.title || "Embedded Form")}
                               </p>
                               {blk.data.share_id ? (
                                 <Link
                                   href={`/form/${blk.data.share_id}`}
                                   target="_blank"
-                                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#7C3AED] px-4 py-2 text-xs font-medium text-white"
+                                  className="mt-3 inline-flex items-center gap-1.5 rounded-[4px] bg-[#F4F3EE] px-4 py-2 text-xs font-semibold text-[#08080A] hover:bg-[#D4FF00]"
                                 >
                                   <span>Open interactive form</span>
                                   <ExternalLink className="h-3.5 w-3.5" />
                                 </Link>
                               ) : (
-                                <p className="mt-1 text-xs text-[#94A3B8]">
+                                <p className="mt-1 text-xs text-[#8E9099]">
                                   Choose a published form on the left
                                 </p>
                               )}
@@ -567,7 +567,7 @@ export default function LandingPagesBuilderPage() {
                           )}
                           {blk.type === "cta" && (
                             <div className="text-center">
-                              <span className="inline-block rounded-lg bg-[#7C3AED] px-5 py-2.5 text-sm font-semibold text-white">
+                              <span className="inline-block rounded-[4px] bg-[#F4F3EE] px-5 py-2.5 text-sm font-semibold text-[#08080A]">
                                 {String(blk.data.label || "Learn more")}
                               </span>
                             </div>

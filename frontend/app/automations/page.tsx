@@ -223,7 +223,7 @@ export default function AutomationsPage() {
       title="Automations"
       subtitle="Automate contact tagging, list assignments, and outgoing webhooks"
       badge={
-        <span className="tabular-nums rounded-full bg-white/[0.07] px-2.5 py-0.5 text-xs font-medium text-[#CBD5E1]">
+        <span className="font-mono-tech tabular-nums rounded-[3px] border border-white/10 bg-[#0F0F13] px-2 py-0.5 text-[11px] font-medium text-[#CBD5E1]">
           {automations.length}
         </span>
       }
@@ -231,7 +231,7 @@ export default function AutomationsPage() {
         <button
           type="button"
           onClick={() => setCreateOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] px-3.5 py-1.5 text-xs font-medium text-white shadow-2xs transition hover:brightness-110"
+          className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#F4F3EE] px-3.5 py-1.5 text-xs font-semibold text-[#08080A] transition hover:bg-[#D4FF00]"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Create automation</span>
@@ -240,7 +240,7 @@ export default function AutomationsPage() {
     >
       <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="mx-auto max-w-5xl space-y-4">
-            <div className="rounded-xl border border-white/[0.1] bg-[#0D1020] px-4 py-3 text-xs text-[#CBD5E1]">
+            <div className="rounded-[6px] border border-white/[0.1] bg-[#0F0F13] px-4 py-3 text-xs text-[#A4A6B0]">
               Automations execute real local actions (Contact updates, List
               assignments, Webhooks, and Internal notification logs). Outbound
               email/SMS providers are not configured, so notification steps
@@ -249,8 +249,8 @@ export default function AutomationsPage() {
             </div>
 
             {loading ? (
-              <div className="flex items-center gap-2 py-12 text-sm text-[#CBD5E1]">
-                <Loader2 className="h-4 w-4 animate-spin" />
+              <div className="flex items-center gap-2 py-12 text-sm text-[#8E9099]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#D4FF00]" />
                 <span>Loading automations...</span>
               </div>
             ) : automations.length === 0 ? (
@@ -277,7 +277,7 @@ export default function AutomationsPage() {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                        <h3 className="font-display text-sm font-semibold text-[#F4F3EE]">
                           {auto.name}
                         </h3>
                         <Badge tone={auto.enabled ? "published" : "neutral"} dot>
@@ -298,29 +298,44 @@ export default function AutomationsPage() {
                         )}
                       </div>
                       {auto.description && (
-                        <p className="mt-1 text-xs text-[#94A3B8]">
+                        <p className="mt-1 text-xs text-[#8E9099]">
                           {auto.description}
                         </p>
                       )}
-                      <p className="mt-2 text-xs text-[#CBD5E1]">
-                        Trigger: <strong>{auto.trigger_type}</strong> ·{" "}
-                        {auto.actions.length} action(s) ·{" "}
-                        <span className="tabular-nums">{auto.execution_count}</span> run(s)
-                      </p>
+                      {/* Connected Trigger -> Actions Node Flow */}
+                      <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
+                        <span className="font-mono-tech rounded-[3px] border border-[#2B59FF]/45 bg-[#2B59FF]/12 px-2 py-0.5 font-medium text-[#8BA8FF]">
+                          TRIGGER: {auto.trigger_type}
+                        </span>
+                        <span className="text-[#64656F]">&rarr;</span>
+                        {auto.actions.map((step, sIdx) => (
+                          <React.Fragment key={sIdx}>
+                            <span className="font-mono-tech rounded-[3px] border border-white/[0.12] bg-[#08080A] px-2 py-0.5 text-[#F4F3EE]">
+                              {step.type}
+                            </span>
+                            {sIdx < auto.actions.length - 1 && (
+                              <span className="text-[#64656F]">&rarr;</span>
+                            )}
+                          </React.Fragment>
+                        ))}
+                        <span className="font-mono-tech ml-2 text-[#7A7B86]">
+                          · <span className="tabular-nums">{auto.execution_count}</span> run(s)
+                        </span>
+                      </div>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => void handleToggle(auto)}
-                        className="rounded-lg border border-white/[0.1] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] hover:bg-white/[0.08]"
+                        className="rounded-[4px] border border-white/[0.14] bg-[#08080A] px-3 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30"
                       >
                         {auto.enabled ? "Pause" : "Enable"}
                       </button>
                       <button
                         type="button"
                         onClick={() => void handleRunNow(auto)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] hover:bg-white/[0.08]"
+                        className="inline-flex items-center gap-1 rounded-[4px] border border-white/[0.14] bg-[#08080A] px-3 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-[#D4FF00]/60 hover:text-[#D4FF00]"
                       >
                         <Play className="h-3 w-3" />
                         <span>Run</span>
@@ -328,7 +343,7 @@ export default function AutomationsPage() {
                       <button
                         type="button"
                         onClick={() => void openExecutions(auto)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-white/[0.1] px-3 py-1.5 text-xs font-medium text-[#F8FAFC] hover:bg-white/[0.08]"
+                        className="inline-flex items-center gap-1 rounded-[4px] border border-white/[0.14] bg-[#08080A] px-3 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30"
                       >
                         <History className="h-3 w-3" />
                         <span>Logs</span>
@@ -337,7 +352,7 @@ export default function AutomationsPage() {
                         type="button"
                         onClick={() => void handleDelete(auto.id)}
                         aria-label={`Delete ${auto.name}`}
-                        className="rounded-lg p-1.5 text-[#94A3B8] hover:bg-rose-500/15 hover:text-rose-400"
+                        className="rounded-[4px] p-1.5 text-[#8E9099] hover:bg-[#FF3D00]/15 hover:text-[#FF6B47]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -358,27 +373,27 @@ export default function AutomationsPage() {
         >
           <div
             onClick={() => setCreateOpen(false)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
           <form
             onSubmit={handleCreate}
-            className="relative z-10 w-full max-w-md space-y-4 rounded-2xl border border-white/[0.1] bg-[#0D1020] p-6 shadow-2xl"
+            className="relative z-10 w-full max-w-md space-y-4 rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#F8FAFC]">
+              <h2 className="font-display text-base font-semibold text-[#F4F3EE]">
                 New Automation
               </h2>
               <button
                 type="button"
                 onClick={() => setCreateOpen(false)}
-                className="rounded p-1 text-[#94A3B8] hover:bg-white/[0.08]"
+                className="rounded-[3px] p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+              <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                 Name *
               </label>
               <input
@@ -387,12 +402,12 @@ export default function AutomationsPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Send webhook on submission"
-                className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
+                className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+              <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                 Trigger
               </label>
               <select
@@ -405,7 +420,7 @@ export default function AutomationsPage() {
                       | "scheduled_time"
                   )
                 }
-                className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
+                className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE]"
               >
                 <option value="form_submission">Form submission</option>
                 <option value="contact_created">Contact created</option>
@@ -415,13 +430,13 @@ export default function AutomationsPage() {
 
             {triggerType === "form_submission" && (
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+                <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                   Filter by Form (optional)
                 </label>
                 <select
                   value={triggerFormId}
                   onChange={(e) => setTriggerFormId(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE]"
                 >
                   <option value="">Any form</option>
                   {forms.map((f) => (
@@ -434,7 +449,7 @@ export default function AutomationsPage() {
             )}
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+              <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                 Action
               </label>
               <select
@@ -442,7 +457,7 @@ export default function AutomationsPage() {
                 onChange={(e) =>
                   setActionType(e.target.value as AutomationActionStep["type"])
                 }
-                className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
+                className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE]"
               >
                 <option value="internal_notification">
                   Internal notification log
@@ -455,7 +470,7 @@ export default function AutomationsPage() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+              <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                 {actionType === "send_webhook"
                   ? "Webhook URL"
                   : actionType === "add_to_list"
@@ -470,7 +485,7 @@ export default function AutomationsPage() {
                 <select
                   value={actionParam}
                   onChange={(e) => setActionParam(e.target.value)}
-                  className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE]"
                 >
                   {lists.map((l) => (
                     <option key={l.id} value={l.id}>
@@ -488,7 +503,7 @@ export default function AutomationsPage() {
                       ? "https://webhook.site/..."
                       : "Enter value..."
                   }
-                  className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
+                  className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                 />
               )}
             </div>
@@ -497,14 +512,14 @@ export default function AutomationsPage() {
               <button
                 type="button"
                 onClick={() => setCreateOpen(false)}
-                className="rounded-lg border border-white/[0.1] px-4 py-2 text-sm font-medium"
+                className="rounded-[4px] border border-white/[0.14] bg-[#15151B] px-4 py-2 text-xs font-medium text-[#CBD5E1]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white"
+                className="rounded-[4px] bg-[#F4F3EE] px-4 py-2 text-xs font-semibold text-[#08080A] hover:bg-[#D4FF00]"
               >
                 {saving ? "Creating..." : "Create"}
               </button>
@@ -522,17 +537,17 @@ export default function AutomationsPage() {
         >
           <div
             onClick={() => setRunTarget(null)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
-          <div className="relative z-10 w-full max-w-md space-y-4 rounded-2xl border border-white/[0.1] bg-[#0D1020] p-6 shadow-2xl">
+          <div className="relative z-10 w-full max-w-md space-y-4 rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-[#F8FAFC]">
+              <h2 className="font-display text-base font-semibold text-[#F4F3EE]">
                 Run &ldquo;{runTarget.name}&rdquo;
               </h2>
               <button
                 type="button"
                 onClick={() => setRunTarget(null)}
-                className="rounded p-1 text-[#94A3B8] hover:bg-white/[0.08]"
+                className="rounded-[3px] p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -541,13 +556,13 @@ export default function AutomationsPage() {
               This automation includes contact actions. Select a contact for the test trigger context, or run without a contact to inspect partial/error handling.
             </p>
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
+              <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                 Test Contact Context
               </label>
               <select
                 value={runContactId}
                 onChange={(e) => setRunContactId(e.target.value)}
-                className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
+                className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE]"
               >
                 <option value="">None (no contact provided)</option>
                 {contacts.map((c) => (
@@ -564,7 +579,7 @@ export default function AutomationsPage() {
               <button
                 type="button"
                 onClick={() => setRunTarget(null)}
-                className="rounded-lg border border-white/[0.1] px-4 py-2 text-sm font-medium"
+                className="rounded-[4px] border border-white/[0.14] bg-[#15151B] px-4 py-2 text-xs font-medium text-[#CBD5E1]"
               >
                 Cancel
               </button>
@@ -572,7 +587,7 @@ export default function AutomationsPage() {
                 type="button"
                 disabled={runningManual}
                 onClick={() => void executeManualRun(runTarget, runContactId || undefined)}
-                className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+                className="rounded-[4px] bg-[#F4F3EE] px-4 py-2 text-xs font-semibold text-[#08080A] hover:bg-[#D4FF00] disabled:opacity-60"
               >
                 {runningManual ? "Running..." : "Execute now"}
               </button>
@@ -590,53 +605,53 @@ export default function AutomationsPage() {
         >
           <div
             onClick={() => setSelectedAuto(null)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
-          <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/[0.1] bg-[#0D1020] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/[0.1] px-5 py-4">
+          <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/[0.14] bg-[#0F0F13] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/[0.09] px-5 py-4">
               <div>
-                <h2 className="text-sm font-semibold text-[#F8FAFC]">
+                <h2 className="font-display text-sm font-semibold text-[#F4F3EE]">
                   Execution History
                 </h2>
-                <p className="text-xs text-[#94A3B8]">{selectedAuto.name}</p>
+                <p className="font-mono-tech text-[11px] text-[#7A7B86]">{selectedAuto.name}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedAuto(null)}
-                className="rounded p-1 text-[#94A3B8] hover:bg-white/[0.08]"
+                className="rounded-[3px] p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <div className="flex-1 space-y-3 overflow-y-auto p-5">
               {loadingExecs ? (
-                <Loader2 className="h-4 w-4 animate-spin text-[#CBD5E1]" />
+                <Loader2 className="h-4 w-4 animate-spin text-[#D4FF00]" />
               ) : executions.length === 0 ? (
-                <p className="text-xs text-[#94A3B8]">No executions recorded yet.</p>
+                <p className="text-xs text-[#8E9099]">No executions recorded yet.</p>
               ) : (
                 executions.map((ex) => (
                   <div
                     key={ex.id}
-                    className="rounded-xl border border-white/[0.1] bg-[#0B0E1D] p-3.5 text-xs"
+                    className="rounded-[4px] border border-white/[0.1] bg-[#08080A] p-3.5 text-xs"
                   >
                     <div className="flex items-center justify-between">
                       <span
-                        className={`rounded-full px-2 py-0.5 font-semibold ${
+                        className={`font-mono-tech rounded-[2px] px-2 py-0.5 text-[10px] font-semibold uppercase ${
                           ex.status === "success"
-                            ? "bg-emerald-500/15 text-emerald-300"
+                            ? "bg-[#00C47D]/15 text-[#00C47D]"
                             : ex.status === "partial"
-                            ? "bg-amber-50 text-amber-700"
-                            : "bg-rose-500/15 text-rose-300"
+                            ? "bg-amber-500/15 text-amber-300"
+                            : "bg-[#FF3D00]/15 text-[#FF6B47]"
                         }`}
                       >
                         {ex.status} · Attempt #{ex.attempts}
                       </span>
-                      <span className="text-[#94A3B8]">
+                      <span className="font-mono-tech text-[10px] text-[#7A7B86]">
                         {formatRelativeTime(ex.executed_at)}
                       </span>
                     </div>
                     {ex.error_message && (
-                      <p className="mt-2 text-rose-400">{ex.error_message}</p>
+                      <p className="mt-2 text-[#FF6B47]">{ex.error_message}</p>
                     )}
                     <div className="mt-2 space-y-1.5 text-[#CBD5E1]">
                       {ex.step_results.map((st, idx) => {
@@ -645,22 +660,22 @@ export default function AutomationsPage() {
                         return (
                           <div
                             key={idx}
-                            className="flex items-start gap-2 rounded-lg border border-[#EAEAE8] bg-[#0D1020] px-2.5 py-1.5"
+                            className="flex items-start gap-2 rounded-[3px] border border-white/[0.08] bg-[#0F0F13] px-2.5 py-1.5"
                           >
                             <span
-                              className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
+                              className={`font-mono-tech mt-0.5 shrink-0 rounded-[2px] px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
                                 stepStatus === "success"
-                                  ? "bg-emerald-500/15 text-emerald-300"
-                                  : "bg-rose-500/15 text-rose-300"
+                                  ? "bg-[#00C47D]/15 text-[#00C47D]"
+                                  : "bg-[#FF3D00]/15 text-[#FF6B47]"
                               }`}
                             >
                               {stepStatus}
                             </span>
                             <div className="min-w-0">
-                              <p className="font-medium text-[#F8FAFC]">
+                              <p className="font-medium text-[#F4F3EE]">
                                 {stepType}
                               </p>
-                              <p className="break-words text-[11px] text-[#CBD5E1]">
+                              <p className="break-words text-[11px] text-[#8E9099]">
                                 {String(st.detail || st.error || "")}
                               </p>
                             </div>
@@ -672,7 +687,7 @@ export default function AutomationsPage() {
                       <button
                         type="button"
                         onClick={() => void handleRetry(ex.id)}
-                        className="mt-2 inline-flex items-center gap-1 rounded border border-white/[0.1] bg-[#0D1020] px-2.5 py-1 text-[11px] font-medium text-[#F8FAFC] hover:bg-white/[0.08]"
+                        className="mt-2 inline-flex items-center gap-1 rounded-[3px] border border-white/[0.14] bg-[#0F0F13] px-2.5 py-1 text-[11px] font-medium text-[#F4F3EE] hover:border-[#D4FF00]/60 hover:text-[#D4FF00]"
                       >
                         <RefreshCw className="h-3 w-3" />
                         <span>Retry</span>

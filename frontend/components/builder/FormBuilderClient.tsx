@@ -639,9 +639,9 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
 
   if (loading) {
     return (
-      <div className="flex h-screen items-center justify-center bg-[#05050A]">
-        <div className="flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-[#0D1020]/90 px-4 py-2 text-sm text-[#CBD5E1] backdrop-blur-xl">
-          <Loader2 className="h-4 w-4 animate-spin text-[#A78BFA]" />
+      <div className="flex h-screen items-center justify-center bg-[#08080A]">
+        <div className="flex items-center gap-2.5 rounded-[4px] border border-white/[0.12] bg-[#0F0F13] px-4 py-2 text-xs font-mono-tech uppercase tracking-[0.14em] text-[#CBD5E1]">
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D4FF00]" />
           <span>Loading form builder...</span>
         </div>
       </div>
@@ -651,12 +651,12 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
   if (loadError || !form) {
     return (
       <div className="flex h-screen flex-col items-center justify-center bg-cosmos p-6 text-center">
-        <p className="text-base font-semibold text-white">
+        <p className="font-display text-base font-semibold text-[#F4F3EE]">
           {loadError || "Form not found"}
         </p>
         <Link
           href="/dashboard"
-          className="mt-4 rounded-xl border border-white/[0.14] bg-white/[0.06] px-4 py-2 text-sm font-medium text-white transition hover:bg-white/[0.12]"
+          className="mt-4 rounded-[4px] border border-white/[0.16] bg-[#0F0F13] px-4 py-2 text-xs font-medium text-[#F4F3EE] transition hover:border-[#D4FF00] hover:text-[#D4FF00]"
         >
           Back to Workspace
         </Link>
@@ -682,15 +682,15 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
   };
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-cosmos text-[#F8FAFC]">
+    <div className="flex h-screen flex-col overflow-hidden bg-cosmos text-[#F4F3EE]">
       {/* Top Navigation Bar */}
-      <header className="glass-header flex h-14 shrink-0 items-center justify-between border-b border-white/[0.08] px-4">
+      <header className="glass-header flex h-14 shrink-0 items-center justify-between border-b border-white/[0.09] px-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <Link
             href="/dashboard"
             onClick={() => void flushPendingSaves()}
             aria-label="Back to workspace"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#94A3B8] transition hover:bg-white/[0.08] hover:text-white"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] text-[#8E9099] transition hover:bg-white/[0.08] hover:text-[#F4F3EE]"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
@@ -706,27 +706,27 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
               }
             }}
             aria-label="Form title"
-            className="min-w-[140px] max-w-[260px] truncate rounded-lg border border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-[#F8FAFC] outline-none transition hover:border-white/[0.15] focus:border-[#8B5CF6] focus:bg-[#0D1020]"
+            className="font-display min-w-[140px] max-w-[260px] truncate rounded-[4px] border border-transparent bg-transparent px-2 py-1 text-sm font-semibold tracking-tight text-[#F4F3EE] outline-none transition hover:border-white/[0.15] focus:border-[#D4FF00] focus:bg-[#0F0F13]"
           />
 
-          <span className="hidden items-center gap-1 text-xs text-[#94A3B8] lg:inline-flex">
+          <span className="font-mono-tech hidden items-center gap-1.5 text-[11px] text-[#8E9099] lg:inline-flex">
             {savingState === "saving" ? (
               <>
-                <Loader2 className="h-3 w-3 animate-spin text-[#38BDF8]" />
+                <Loader2 className="h-3 w-3 animate-spin text-[#2B59FF]" />
                 <span>Saving...</span>
               </>
             ) : savingState === "error" ? (
               <button
                 type="button"
                 onClick={() => void loadForm()}
-                className="inline-flex items-center gap-1 text-rose-400 hover:underline"
+                className="inline-flex items-center gap-1 text-[#FF6B47] hover:underline"
               >
                 <RefreshCw className="h-3 w-3" />
                 <span>Retry</span>
               </button>
             ) : (
               <>
-                <Check className="h-3 w-3 text-emerald-400" />
+                <Check className="h-3 w-3 text-[#00C47D]" />
                 <span>Saved</span>
               </>
             )}
@@ -746,31 +746,31 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`rounded-xl px-3 py-1.5 text-sm font-medium transition ${
+              className={`rounded-[4px] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] transition ${
                 activeTab === tab.id
-                  ? "bg-[#8B5CF6]/20 text-white ring-1 ring-[#8B5CF6]/40"
-                  : "text-[#94A3B8] hover:bg-white/[0.06] hover:text-white"
+                  ? "bg-[#F4F3EE] text-[#08080A]"
+                  : "text-[#8E9099] hover:bg-white/[0.06] hover:text-[#F4F3EE]"
               }`}
             >
               {tab.label}
               {tab.id === "workflow" && form.logic_rules.length > 0 && (
-                <span className="ml-1.5 rounded-full bg-[#8B5CF6] px-1.5 py-0.5 text-[10px] text-white">
+                <span className="font-mono-tech ml-1.5 rounded-[2px] bg-[#2B59FF] px-1.5 py-0.5 text-[10px] text-white">
                   {form.logic_rules.length}
                 </span>
               )}
             </button>
           ))}
 
-          <div className="mx-1 h-4 w-px bg-white/[0.1]" />
+          <div className="mx-1.5 h-4 w-px bg-white/[0.1]" />
 
           <Link
             href={`/forms/${form.id}/results`}
             onClick={() => void flushPendingSaves()}
-            className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-medium text-[#94A3B8] transition hover:bg-white/[0.06] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#8E9099] transition hover:bg-white/[0.06] hover:text-[#F4F3EE]"
           >
-            <BarChart3 className="h-3.5 w-3.5 text-[#38BDF8]" />
+            <BarChart3 className="h-3.5 w-3.5 text-[#2B59FF]" />
             <span>Results</span>
-            <span className="rounded-full border border-white/10 bg-white/[0.06] px-1.5 py-0.5 text-[11px] font-semibold text-[#CBD5E1]">
+            <span className="font-mono-tech rounded-[2px] border border-white/10 bg-[#0F0F13] px-1.5 py-0.5 text-[10px] font-semibold text-[#CBD5E1]">
               {form.response_count}
             </span>
           </Link>
@@ -784,7 +784,7 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
               setTargetPageId(undefined);
               setAddContentOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.05] px-2.5 py-1.5 text-xs font-medium text-[#E2E8F0] transition hover:bg-white/[0.1] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-[#D4FF00]/60 hover:text-[#D4FF00]"
           >
             <Plus className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Add content</span>
@@ -794,9 +794,9 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
             type="button"
             onClick={() => setDesignOpen(true)}
             title="Design & Theme"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.05] px-2.5 py-1.5 text-xs font-medium text-[#E2E8F0] transition hover:bg-white/[0.1] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30"
           >
-            <Palette className="h-3.5 w-3.5 text-[#C4B5FD]" />
+            <Palette className="h-3.5 w-3.5 text-[#2B59FF]" />
             <span className="hidden lg:inline">Design</span>
           </button>
 
@@ -807,9 +807,9 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
               setPreviewOpen(true);
             }}
             title="Live Preview"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.05] px-2.5 py-1.5 text-xs font-medium text-[#E2E8F0] transition hover:bg-white/[0.1] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30"
           >
-            <Eye className="h-3.5 w-3.5 text-[#38BDF8]" />
+            <Eye className="h-3.5 w-3.5 text-[#D4FF00]" />
             <span className="hidden sm:inline">Preview</span>
           </button>
 
@@ -818,7 +818,7 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
             onClick={() => setSettingsOpen(true)}
             title="Form settings"
             aria-label="Form settings"
-            className="inline-flex items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.05] p-1.5 text-[#E2E8F0] transition hover:bg-white/[0.1] hover:text-white"
+            className="inline-flex items-center justify-center rounded-[4px] border border-white/[0.14] bg-[#0F0F13] p-1.5 text-[#F4F3EE] transition hover:border-white/30"
           >
             <Settings2 className="h-3.5 w-3.5" />
           </button>
@@ -826,10 +826,10 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
           <button
             type="button"
             onClick={() => setShareOpen(true)}
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-white transition ${
+            className={`inline-flex items-center gap-1.5 rounded-[4px] px-3.5 py-1.5 text-xs font-semibold transition ${
               isPublished
-                ? "bg-emerald-600 hover:bg-emerald-500 shadow-[0_6px_18px_-4px_rgba(16,185,129,0.5)]"
-                : "bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] hover:brightness-110 shadow-[0_6px_18px_-4px_rgba(124,58,237,0.55)]"
+                ? "bg-[#00C47D] text-[#08080A] hover:brightness-110"
+                : "bg-[#F4F3EE] text-[#08080A] hover:bg-[#D4FF00]"
             }`}
           >
             {isPublished ? (
@@ -848,17 +848,17 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
       </header>
 
       {/* Mobile Section & Pane Switcher (< lg) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#080A16] px-3 py-1.5 lg:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#08080A] px-3 py-1.5 lg:hidden">
         <div className="flex items-center gap-1 md:hidden">
           {(["content", "workflow", "connect"] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setActiveTab(tab)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium capitalize ${
+              className={`rounded-[3px] px-2.5 py-1 text-xs font-medium capitalize ${
                 activeTab === tab
-                  ? "bg-[#8B5CF6]/25 text-white"
-                  : "text-[#94A3B8]"
+                  ? "bg-[#F4F3EE] text-[#08080A]"
+                  : "text-[#8E9099]"
               }`}
             >
               {tab}
@@ -866,14 +866,14 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
           ))}
           <Link
             href={`/forms/${form.id}/results`}
-            className="rounded-lg px-2.5 py-1 text-xs font-medium text-[#94A3B8]"
+            className="rounded-[3px] px-2.5 py-1 text-xs font-medium text-[#8E9099]"
           >
             Results
           </Link>
         </div>
 
         {activeTab === "content" && (
-          <div className="ml-auto flex items-center gap-1 rounded-lg border border-white/[0.08] bg-white/[0.04] p-0.5">
+          <div className="ml-auto flex items-center gap-1 rounded-[4px] border border-white/[0.08] bg-[#0F0F13] p-0.5">
             {(
               [
                 { id: "outline", label: "Outline" },
@@ -885,10 +885,10 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
                 key={pane.id}
                 type="button"
                 onClick={() => setMobilePane(pane.id)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
+                className={`rounded-[3px] px-2.5 py-1 text-xs font-medium transition ${
                   mobilePane === pane.id
-                    ? "bg-[#8B5CF6]/25 text-white"
-                    : "text-[#94A3B8]"
+                    ? "bg-[#F4F3EE] text-[#08080A]"
+                    : "text-[#8E9099]"
                 }`}
               >
                 {pane.label}
@@ -1005,19 +1005,19 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
         /* Connect Tab: Real Integrations status */
         <div className="flex-1 overflow-y-auto bg-cosmos p-6">
           <div className="mx-auto max-w-4xl space-y-5">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
               <div>
-                <h2 className="text-base font-semibold text-white">
+                <h2 className="font-display text-base font-semibold text-[#F4F3EE]">
                   Connected Integrations
                 </h2>
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[#8E9099]">
                   Form submissions dispatch automatically to enabled integrations
                   configured in your workspace.
                 </p>
               </div>
               <Link
                 href="/integrations"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] px-3.5 py-2 text-xs font-medium text-white hover:brightness-110"
+                className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#F4F3EE] px-3.5 py-2 text-xs font-semibold text-[#08080A] transition hover:bg-[#D4FF00]"
               >
                 <Plug className="h-3.5 w-3.5" />
                 <span>Manage integrations</span>
@@ -1028,13 +1028,13 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
               {integrations.map((integ) => (
                 <div
                   key={integ.id}
-                  className="flex items-center justify-between rounded-2xl border border-white/[0.1] bg-[#0D1020]/80 p-4 backdrop-blur-xl"
+                  className="flex items-center justify-between rounded-[6px] border border-white/[0.1] bg-[#0F0F13] p-4"
                 >
                   <div>
-                    <p className="text-sm font-semibold text-white">
+                    <p className="font-display text-sm font-semibold text-[#F4F3EE]">
                       {integ.name}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#94A3B8]">
+                    <p className="font-mono-tech mt-0.5 text-[11px] text-[#8E9099]">
                       Status:{" "}
                       <span className="capitalize font-medium text-[#CBD5E1]">
                         {integ.status}
@@ -1045,10 +1045,10 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
                     </p>
                   </div>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                    className={`font-mono-tech rounded-[3px] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
                       integ.enabled && integ.status === "configured"
-                        ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30"
-                        : "bg-white/[0.06] text-[#94A3B8] ring-1 ring-white/[0.1]"
+                        ? "border border-[#00C47D]/35 bg-[#00C47D]/15 text-[#00C47D]"
+                        : "border border-white/[0.1] bg-[#08080A] text-[#8E9099]"
                     }`}
                   >
                     {integ.enabled && integ.status === "configured"

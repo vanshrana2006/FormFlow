@@ -66,10 +66,10 @@ function SortableQuestionRow({
     <div
       ref={setNodeRef}
       style={style}
-      className={`group flex items-center gap-1.5 rounded-xl px-2 py-2 text-left transition ${
+      className={`group flex items-center gap-1.5 rounded-[4px] px-2 py-2 text-left transition ${
         selected
-          ? "bg-[#8B5CF6]/20 ring-1 ring-[#8B5CF6]/45"
-          : "hover:bg-white/[0.05]"
+          ? "bg-[#15151B] ring-1 ring-[#D4FF00]/60"
+          : "hover:bg-white/[0.04]"
       }`}
     >
       <button
@@ -77,7 +77,7 @@ function SortableQuestionRow({
         {...attributes}
         {...listeners}
         aria-label={`Reorder question ${index + 1}`}
-        className="cursor-grab rounded p-0.5 text-[#64748B] opacity-60 transition hover:bg-white/[0.08] hover:text-white group-hover:opacity-100 active:cursor-grabbing"
+        className="cursor-grab rounded p-0.5 text-[#64656F] opacity-60 transition hover:bg-white/[0.08] hover:text-[#F4F3EE] group-hover:opacity-100 active:cursor-grabbing"
       >
         <GripVertical className="h-3.5 w-3.5" />
       </button>
@@ -88,7 +88,7 @@ function SortableQuestionRow({
         className="flex min-w-0 flex-1 items-center gap-2 text-left"
       >
         <QuestionTypeBadge type={question.type} number={index + 1} />
-        <span className="truncate text-[13px] font-medium text-[#F8FAFC]">
+        <span className="truncate text-[13px] font-medium text-[#F4F3EE]">
           {question.title || "Untitled question"}
         </span>
       </button>
@@ -102,7 +102,7 @@ function SortableQuestionRow({
           }}
           title="Duplicate question"
           aria-label={`Duplicate question ${index + 1}`}
-          className="rounded p-1 text-[#94A3B8] hover:bg-white/[0.08] hover:text-white"
+          className="rounded p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
         >
           <Copy className="h-3 w-3" />
         </button>
@@ -114,7 +114,7 @@ function SortableQuestionRow({
           }}
           title="Delete question"
           aria-label={`Delete question ${index + 1}`}
-          className="rounded p-1 text-[#94A3B8] hover:bg-rose-500/20 hover:text-rose-400"
+          className="rounded p-1 text-[#8E9099] hover:bg-[#FF3D00]/20 hover:text-[#FF6B47]"
         >
           <Trash2 className="h-3 w-3" />
         </button>
@@ -183,10 +183,10 @@ export function BuilderLeftPanel({
   const globalIndexById = new Map(questions.map((q, i) => [q.id, i]));
 
   return (
-    <aside className="flex h-full w-68 shrink-0 flex-col border-r border-white/[0.08] bg-[#080A16]/95 backdrop-blur-xl">
+    <aside className="flex h-full w-68 shrink-0 flex-col border-r border-white/[0.09] bg-[#08080A]">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#94A3B8]">
+      <div className="flex items-center justify-between border-b border-white/[0.09] px-4 py-3">
+        <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[#8E9099]">
           Form Outline
         </span>
         <div className="flex items-center gap-1">
@@ -196,7 +196,7 @@ export function BuilderLeftPanel({
               onClick={onAddPage}
               aria-label="Add page"
               title="Add page"
-              className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.12] bg-white/[0.05] text-[#CBD5E1] transition hover:bg-white/[0.1] hover:text-white"
+              className="flex h-7 w-7 items-center justify-center rounded-[4px] border border-white/[0.12] bg-[#0F0F13] text-[#CBD5E1] transition hover:border-white/30 hover:text-[#F4F3EE]"
             >
               <FilePlus2 className="h-3.5 w-3.5" />
             </button>
@@ -206,7 +206,7 @@ export function BuilderLeftPanel({
             onClick={() => onOpenAddContent()}
             aria-label="Add content"
             title="Add content"
-            className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.12] bg-white/[0.05] text-white transition hover:bg-[#8B5CF6]/30"
+            className="flex h-7 w-7 items-center justify-center rounded-[4px] border border-transparent bg-[#F4F3EE] text-[#08080A] transition hover:bg-[#D4FF00]"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
@@ -215,27 +215,27 @@ export function BuilderLeftPanel({
 
       {/* Welcome Screen entry */}
       {onSelectWelcome && (
-        <div className="border-b border-white/[0.07] px-2.5 py-2">
+        <div className="border-b border-white/[0.08] px-2.5 py-2">
           <button
             type="button"
             onClick={onSelectWelcome}
-            className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-[13px] font-medium transition ${
+            className={`flex w-full items-center justify-between rounded-[4px] px-2.5 py-2 text-left text-[13px] font-medium transition ${
               selectedId === "welcome"
-                ? "bg-[#8B5CF6]/20 text-white ring-1 ring-[#8B5CF6]/45"
-                : "text-[#CBD5E1] hover:bg-white/[0.05] hover:text-white"
+                ? "bg-[#15151B] text-[#F4F3EE] ring-1 ring-[#D4FF00]/60"
+                : "text-[#CBD5E1] hover:bg-white/[0.04] hover:text-[#F4F3EE]"
             }`}
           >
             <span className="flex items-center gap-2 truncate">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#38BDF8]/15 text-[#38BDF8]">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] border border-[#2B59FF]/35 bg-[#2B59FF]/15 text-[#2B59FF]">
                 <Sparkles className="h-3.5 w-3.5" />
               </span>
               <span className="truncate">Welcome screen</span>
             </span>
             <span
-              className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
+              className={`font-mono-tech rounded-[2px] px-1.5 py-0.5 text-[10px] font-medium uppercase ${
                 welcomeEnabled
-                  ? "bg-emerald-500/20 text-emerald-300"
-                  : "bg-white/[0.06] text-[#94A3B8]"
+                  ? "bg-[#00C47D]/20 text-[#00C47D]"
+                  : "bg-[#15151B] text-[#7A7B86]"
               }`}
             >
               {welcomeEnabled ? "On" : "Off"}
@@ -247,12 +247,12 @@ export function BuilderLeftPanel({
       {/* Questions list (grouped by page when > 1 page) */}
       <div className="flex-1 overflow-y-auto p-2.5">
         {questions.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/[0.15] p-4 text-center">
-            <p className="text-xs text-[#94A3B8]">No questions yet.</p>
+          <div className="rounded-[4px] border border-dashed border-white/[0.15] p-4 text-center">
+            <p className="text-xs text-[#8E9099]">No questions yet.</p>
             <button
               type="button"
               onClick={() => onOpenAddContent()}
-              className="mt-2 text-xs font-medium text-[#38BDF8] hover:underline"
+              className="mt-2 text-xs font-medium text-[#D4FF00] hover:underline"
             >
               + Add first question
             </button>
@@ -300,7 +300,7 @@ export function BuilderLeftPanel({
                                   setEditingPageId(null);
                                 }
                               }}
-                              className="w-full rounded border border-[#8B5CF6] bg-[#0D1020] px-1.5 py-0.5 text-xs font-semibold text-white outline-none"
+                              className="w-full rounded-[3px] border border-[#D4FF00] bg-[#0F0F13] px-1.5 py-0.5 text-xs font-semibold text-[#F4F3EE] outline-none"
                             />
                           ) : (
                             <button
@@ -310,7 +310,7 @@ export function BuilderLeftPanel({
                                 setPageDraftTitle(page.title);
                               }}
                               title="Double-click to rename page"
-                              className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8] hover:text-white"
+                              className="font-mono-tech truncate text-[10px] font-medium uppercase tracking-[0.14em] text-[#8E9099] hover:text-[#F4F3EE]"
                             >
                               {page.title}
                             </button>
@@ -320,7 +320,7 @@ export function BuilderLeftPanel({
                               type="button"
                               onClick={() => onOpenAddContent(page.id)}
                               title={`Add question to ${page.title}`}
-                              className="rounded p-0.5 text-[#94A3B8] hover:bg-white/[0.08] hover:text-white"
+                              className="rounded p-0.5 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
                             >
                               <Plus className="h-3 w-3" />
                             </button>
@@ -329,7 +329,7 @@ export function BuilderLeftPanel({
                                 type="button"
                                 onClick={() => onDeletePage(page.id)}
                                 title={`Delete ${page.title}`}
-                                className="rounded p-0.5 text-[#94A3B8] hover:bg-rose-500/20 hover:text-rose-400"
+                                className="rounded p-0.5 text-[#8E9099] hover:bg-[#FF3D00]/20 hover:text-[#FF6B47]"
                               >
                                 <Trash2 className="h-3 w-3" />
                               </button>
@@ -379,7 +379,7 @@ export function BuilderLeftPanel({
         <button
           type="button"
           onClick={() => onOpenAddContent()}
-          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-white/[0.16] px-3 py-2 text-xs font-medium text-[#CBD5E1] transition hover:border-[#8B5CF6]/55 hover:bg-white/[0.05] hover:text-white"
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-[4px] border border-dashed border-white/[0.16] px-3 py-2 text-xs font-medium text-[#CBD5E1] transition hover:border-[#D4FF00]/60 hover:bg-white/[0.04] hover:text-[#D4FF00]"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Add content</span>
@@ -388,19 +388,19 @@ export function BuilderLeftPanel({
 
       {/* Endings section */}
       <div className="border-t border-white/[0.08] p-2.5">
-        <div className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+        <div className="font-mono-tech px-2 pb-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#64656F]">
           Endings
         </div>
         <button
           type="button"
           onClick={onSelectEnding}
-          className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13px] font-medium transition ${
+          className={`flex w-full items-center gap-2.5 rounded-[4px] px-2.5 py-2 text-left text-[13px] font-medium transition ${
             selectedId === "ending"
-              ? "bg-[#8B5CF6]/20 text-white ring-1 ring-[#8B5CF6]/45"
-              : "text-[#CBD5E1] hover:bg-white/[0.05] hover:text-white"
+              ? "bg-[#15151B] text-[#F4F3EE] ring-1 ring-[#D4FF00]/60"
+              : "text-[#CBD5E1] hover:bg-white/[0.04] hover:text-[#F4F3EE]"
           }`}
         >
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/15 text-emerald-300">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] border border-[#00C47D]/35 bg-[#00C47D]/15 text-[#00C47D]">
             <HeartHandshake className="h-3.5 w-3.5" />
           </span>
           <span className="truncate">Thank you screen</span>

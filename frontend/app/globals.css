@@ -1,25 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --bg-void: #05050a;
-  --bg-app: #070812;
-  --bg-surface: #0d1020;
-  --bg-elevated: #12162b;
-  --bg-subtle: #161b33;
-  --border-subtle: rgba(148, 163, 255, 0.14);
-  --border-strong: rgba(167, 139, 250, 0.36);
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --accent-primary: #8b5cf6;
-  --accent-violet: #a855f7;
-  --accent-blue: #38bdf8;
-  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
-  --font-jakarta: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont,
-    sans-serif;
-  --font-lora: "Lora", Georgia, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg-obsidian: #08080a;
+  --bg-surface: #0f0f13;
+  --bg-elevated: #15151b;
+  --bg-paper: #f4f3ee;
+  --border-hairline: rgba(244, 243, 238, 0.12);
+  --border-strong: rgba(244, 243, 238, 0.28);
+  --ink-primary: #f4f3ee;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
+  --signal-volt: #d4ff00;
+  --signal-cobalt: #2b59ff;
+  --signal-vermilion: #ff3d00;
+  --signal-mint: #00c47d;
 }
 
 * {
@@ -29,53 +23,62 @@
 html,
 body {
   min-height: 100%;
-  background-color: var(--bg-void);
-  color: var(--text-primary);
-  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, sans-serif;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background-color: var(--bg-obsidian);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+.font-display {
+  font-family: var(--font-display), "Space Grotesk", -apple-system, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
 .bg-cosmos {
-  background-color: #05050a;
+  background-color: #08080a;
   background-image:
-    radial-gradient(circle at 18% 15%, rgba(124, 58, 237, 0.18), transparent 42%),
-    radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.14), transparent 38%),
-    radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.12), transparent 45%);
+    linear-gradient(to right, rgba(244, 243, 238, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 243, 238, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 .bg-studio-dots {
-  background-color: #080a16;
+  background-color: #0b0b0e;
+  background-image: radial-gradient(rgba(244, 243, 238, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-paper-editorial {
+  background-color: #f4f3ee;
+  color: #111113;
   background-image:
-    radial-gradient(rgba(139, 92, 246, 0.16) 1px, transparent 1px),
-    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 55%);
-  background-size: 24px 24px, 100% 100%;
+    linear-gradient(to right, rgba(17, 17, 19, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 19, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .glass-header {
-  background-color: rgba(8, 10, 22, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background-color: rgba(8, 8, 10, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .glass-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(19, 24, 46, 0.78) 0%,
-    rgba(10, 12, 26, 0.88) 100%
-  );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(148, 163, 255, 0.14);
+  background-color: #0f0f13;
+  border: 1px solid rgba(244, 243, 238, 0.13);
 }
 
 .glass-panel-glow {
-  box-shadow:
-    0 20px 56px -18px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 0 36px -12px rgba(139, 92, 246, 0.25);
+  box-shadow: 0 24px 64px -24px rgba(0, 0, 0, 0.85);
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
 .tabular-nums {
@@ -83,27 +86,26 @@ body {
 }
 
 ::selection {
-  background-color: rgba(139, 92, 246, 0.38);
-  color: #f8fafc;
+  background-color: #d4ff00;
+  color: #08080a;
 }
 
-/* Custom sleek scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(8, 10, 22, 0.6);
+  background: #08080a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 255, 0.24);
-  border-radius: 9999px;
+  background: rgba(244, 243, 238, 0.22);
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(167, 139, 250, 0.45);
+  background: rgba(244, 243, 238, 0.42);
 }
 
 @media (prefers-reduced-motion: reduce) {

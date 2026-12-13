@@ -250,27 +250,29 @@ export function ResultsClient({ formId }: ResultsClientProps) {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-cosmos text-[#F8FAFC]">
+    <div className="flex min-h-screen flex-col bg-cosmos text-[#F4F3EE]">
       {/* Top Header */}
-      <header className="glass-header sticky top-0 z-20 flex h-14 items-center justify-between border-b border-white/[0.08] px-4 sm:px-6">
+      <header className="glass-header sticky top-0 z-20 flex h-14 items-center justify-between border-b border-white/[0.09] px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/dashboard"
             aria-label="Back to workspace"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#94A3B8] transition hover:bg-white/[0.08] hover:text-white"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] text-[#8E9099] transition hover:bg-white/[0.08] hover:text-[#F4F3EE]"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h1 className="truncate text-sm font-semibold text-[#F8FAFC]">
+              <h1 className="font-display truncate text-sm font-semibold text-[#F4F3EE]">
                 {form.title}
               </h1>
               <Badge tone={form.status === "published" ? "published" : "draft"} dot>
                 {form.status === "published" ? "Published" : "Draft"}
               </Badge>
             </div>
-            <p className="text-xs text-[#94A3B8]">Results &amp; Analytics</p>
+            <p className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#7A7B86]">
+              Results &amp; Analytics
+            </p>
           </div>
         </div>
 
@@ -279,7 +281,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
             type="button"
             onClick={() => void loadData(true)}
             title="Refresh responses"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.05] px-2.5 py-1.5 text-xs font-medium text-[#E2E8F0] transition hover:bg-white/[0.1] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2.5 py-1.5 text-xs font-medium text-[#CBD5E1] transition hover:border-white/30 hover:text-[#F4F3EE]"
           >
             <RefreshCw
               className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -289,7 +291,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
 
           <Link
             href={`/forms/${form.id}/edit`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-[#E2E8F0] transition hover:bg-white/[0.1] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] transition hover:border-white/30 hover:text-[#F4F3EE]"
           >
             <Pencil className="h-3.5 w-3.5" />
             <span>Edit form</span>
@@ -299,7 +301,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
             <Link
               href={`/form/${form.share_id}`}
               target="_blank"
-              className="hidden items-center gap-1.5 rounded-xl border border-white/[0.12] bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-[#E2E8F0] transition hover:bg-white/[0.1] hover:text-white sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] transition hover:border-white/30 hover:text-[#F4F3EE] sm:inline-flex"
             >
               <span>Live form</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -318,7 +320,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                 setError(extractErrorMessage(err, "Could not download CSV"))
               );
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] px-3.5 py-1.5 text-xs font-medium text-white shadow-[0_6px_18px_-4px_rgba(124,58,237,0.55)] transition hover:brightness-110"
+            className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#F4F3EE] px-3.5 py-1.5 text-xs font-semibold text-[#08080A] transition hover:bg-[#D4FF00]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Export CSV</span>
@@ -361,16 +363,16 @@ export function ResultsClient({ formId }: ResultsClientProps) {
 
         {/* Deterministic Insights Summary Trigger */}
         {analytics.total_responses > 0 && (
-          <div className="mt-4 rounded-2xl border border-white/[0.1] bg-[#0D1020]/80 p-4 backdrop-blur-xl">
+          <div className="mt-4 rounded-[6px] border border-white/[0.1] bg-[#0F0F13] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-medium text-[#F8FAFC]">
-                <Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />
-                <span>Automated Response Summary</span>
+              <div className="flex items-center gap-2 text-xs font-medium text-[#F4F3EE]">
+                <Sparkles className="h-3.5 w-3.5 text-[#D4FF00]" />
+                <span className="font-display">Automated Response Summary</span>
               </div>
               <button
                 type="button"
                 onClick={() => void handleRunSummary()}
-                className="rounded-xl border border-white/[0.12] bg-white/[0.06] px-3 py-1 text-xs font-medium text-[#E2E8F0] hover:bg-white/[0.12]"
+                className="rounded-[4px] border border-white/[0.14] bg-[#08080A] px-3 py-1 text-xs font-medium text-[#CBD5E1] transition hover:border-[#D4FF00]/60 hover:text-[#D4FF00]"
               >
                 Summarize database stats
               </button>
@@ -378,7 +380,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
             {summaryPoints && (
               <div className="mt-3 space-y-1.5 border-t border-white/[0.08] pt-3">
                 {summaryNote && (
-                  <p className="text-[11px] text-[#94A3B8]">{summaryNote}</p>
+                  <p className="font-mono-tech text-[11px] text-[#7A7B86]">{summaryNote}</p>
                 )}
                 <ul className="list-disc space-y-1 pl-4 text-xs text-[#E2E8F0]">
                   {summaryPoints.map((pt, i) => (
@@ -391,15 +393,15 @@ export function ResultsClient({ formId }: ResultsClientProps) {
         )}
 
         {/* View Tabs */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08]">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.09]">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setActiveTab("summary")}
               className={`inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium transition ${
                 activeTab === "summary"
-                  ? "border-[#8B5CF6] text-white"
-                  : "border-transparent text-[#94A3B8] hover:text-white"
+                  ? "border-[#D4FF00] text-[#F4F3EE]"
+                  : "border-transparent text-[#8E9099] hover:text-[#F4F3EE]"
               }`}
             >
               <BarChart3 className="h-4 w-4" />
@@ -411,8 +413,8 @@ export function ResultsClient({ formId }: ResultsClientProps) {
               onClick={() => setActiveTab("responses")}
               className={`inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium transition ${
                 activeTab === "responses"
-                  ? "border-[#8B5CF6] text-white"
-                  : "border-transparent text-[#94A3B8] hover:text-white"
+                  ? "border-[#D4FF00] text-[#F4F3EE]"
+                  : "border-transparent text-[#8E9099] hover:text-[#F4F3EE]"
               }`}
             >
               <Table2 className="h-4 w-4" />
@@ -422,13 +424,13 @@ export function ResultsClient({ formId }: ResultsClientProps) {
 
           {activeTab === "responses" && responses.length > 0 && (
             <div className="relative mb-1.5 w-60">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]" />
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64656F]" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Filter responses..."
-                className="w-full rounded-xl border border-white/[0.12] bg-[#0B0E1D] py-1.5 pl-8 pr-3 text-xs text-white outline-none placeholder:text-[#64748B] focus:border-[#8B5CF6]"
+                className="w-full rounded-[4px] border border-white/[0.12] bg-[#0F0F13] py-1.5 pl-8 pr-3 text-xs text-[#F4F3EE] outline-none placeholder:text-[#64656F] focus:border-[#D4FF00]"
               />
             </div>
           )}
@@ -448,12 +450,12 @@ export function ResultsClient({ formId }: ResultsClientProps) {
             {analytics.questions.map((stat, idx) => (
               <div
                 key={stat.question_id}
-                className="rounded-2xl border border-white/[0.1] bg-[#0D1020]/80 p-6 backdrop-blur-xl"
+                className="rounded-[6px] border border-white/[0.1] bg-[#0F0F13] p-6"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
                     <QuestionTypeBadge type={stat.type} number={idx + 1} />
-                    <h3 className="text-[15px] font-semibold text-[#F8FAFC]">
+                    <h3 className="font-display text-[15px] font-semibold text-[#F4F3EE]">
                       {stat.title}
                     </h3>
                   </div>
@@ -466,19 +468,21 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                 {/* Option bars */}
                 {stat.option_counts.length > 0 && (
                   <div className="mt-4 space-y-2.5">
-                    {stat.option_counts.map((opt) => (
+                    {stat.option_counts.map((opt, optIdx) => (
                       <div key={opt.value}>
                         <div className="mb-1 flex items-center justify-between text-xs">
                           <span className="font-medium text-[#E2E8F0]">
                             {opt.label}
                           </span>
-                          <span className="tabular-nums text-[#94A3B8]">
+                          <span className="font-mono-tech tabular-nums text-[#8E9099]">
                             {opt.count} ({opt.percentage}%)
                           </span>
                         </div>
-                        <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                        <div className="h-2 w-full overflow-hidden rounded-[2px] bg-[#08080A] ring-1 ring-white/[0.06]">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] transition-all duration-500"
+                            className={`h-full rounded-[1px] transition-all duration-500 ${
+                              optIdx === 0 ? "bg-[#D4FF00]" : "bg-[#2B59FF]"
+                            }`}
                             style={{ width: `${opt.percentage}%` }}
                           />
                         </div>
@@ -490,34 +494,34 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                 {/* NPS Summary */}
                 {stat.type === "nps" && (
                   <div className="mt-4 space-y-3">
-                    <div className="grid grid-cols-4 gap-3 rounded-xl border border-white/[0.08] bg-white/[0.04] p-3 text-center">
+                    <div className="grid grid-cols-4 gap-3 rounded-[4px] border border-white/[0.08] bg-[#08080A] p-3 text-center">
                       <div>
-                        <p className="text-[11px] uppercase text-[#94A3B8]">NPS</p>
-                        <p className="text-lg font-semibold text-white">
+                        <p className="font-mono-tech text-[10px] uppercase text-[#8E9099]">NPS</p>
+                        <p className="font-display text-lg font-semibold text-[#F4F3EE]">
                           {stat.nps_score ?? "—"}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[11px] uppercase text-emerald-300">
+                        <p className="font-mono-tech text-[10px] uppercase text-[#00C47D]">
                           Promoters
                         </p>
-                        <p className="text-lg font-semibold text-emerald-300">
+                        <p className="font-display text-lg font-semibold text-[#00C47D]">
                           {stat.promoters ?? 0}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[11px] uppercase text-amber-300">
+                        <p className="font-mono-tech text-[10px] uppercase text-amber-300">
                           Passives
                         </p>
-                        <p className="text-lg font-semibold text-amber-300">
+                        <p className="font-display text-lg font-semibold text-amber-300">
                           {stat.passives ?? 0}
                         </p>
                       </div>
                       <div>
-                        <p className="text-[11px] uppercase text-rose-300">
+                        <p className="font-mono-tech text-[10px] uppercase text-[#FF6B47]">
                           Detractors
                         </p>
-                        <p className="text-lg font-semibold text-rose-300">
+                        <p className="font-display text-lg font-semibold text-[#FF6B47]">
                           {stat.detractors ?? 0}
                         </p>
                       </div>
@@ -529,11 +533,11 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                 {(stat.type === "rating" || stat.type === "opinion_scale") && (
                   <div className="mt-4">
                     <div className="mb-4 flex items-center gap-2">
-                      <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
-                      <span className="text-2xl font-semibold text-white">
+                      <Star className="h-5 w-5 fill-[#D4FF00] text-[#D4FF00]" />
+                      <span className="font-display text-2xl font-semibold text-[#F4F3EE]">
                         {stat.average_rating ?? "—"}
                       </span>
-                      <span className="text-xs text-[#94A3B8]">
+                      <span className="font-mono-tech text-xs text-[#8E9099]">
                         average out of {stat.rating_scale ?? 5}
                       </span>
                     </div>
@@ -543,16 +547,16 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                           key={bucket.rating}
                           className="flex items-center gap-3 text-xs"
                         >
-                          <span className="w-8 font-medium text-[#CBD5E1]">
+                          <span className="font-mono-tech w-8 font-medium text-[#CBD5E1]">
                             {bucket.rating}
                           </span>
-                          <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.08]">
+                          <div className="h-2 flex-1 overflow-hidden rounded-[2px] bg-[#08080A] ring-1 ring-white/[0.06]">
                             <div
-                              className="h-full rounded-full bg-amber-400 transition-all duration-500"
+                              className="h-full rounded-[1px] bg-[#D4FF00] transition-all duration-500"
                               style={{ width: `${bucket.percentage}%` }}
                             />
                           </div>
-                          <span className="w-16 text-right text-[#94A3B8]">
+                          <span className="font-mono-tech w-16 text-right text-[#8E9099]">
                             {bucket.count} ({bucket.percentage}%)
                           </span>
                         </div>
@@ -563,28 +567,28 @@ export function ResultsClient({ formId }: ResultsClientProps) {
 
                 {/* Number Summary */}
                 {stat.type === "number" && (
-                  <div className="mt-4 grid grid-cols-3 gap-3 rounded-xl border border-white/[0.08] bg-white/[0.04] p-3.5 text-center">
+                  <div className="mt-4 grid grid-cols-3 gap-3 rounded-[4px] border border-white/[0.08] bg-[#08080A] p-3.5 text-center">
                     <div>
-                      <p className="text-[11px] font-medium uppercase text-[#94A3B8]">
+                      <p className="font-mono-tech text-[10px] font-medium uppercase text-[#8E9099]">
                         Min
                       </p>
-                      <p className="mt-0.5 text-base font-semibold text-white">
+                      <p className="font-display mt-0.5 text-base font-semibold text-[#F4F3EE]">
                         {stat.min_number ?? "—"}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[11px] font-medium uppercase text-[#94A3B8]">
+                      <p className="font-mono-tech text-[10px] font-medium uppercase text-[#8E9099]">
                         Average
                       </p>
-                      <p className="mt-0.5 text-base font-semibold text-white">
+                      <p className="font-display mt-0.5 text-base font-semibold text-[#F4F3EE]">
                         {stat.average_number ?? "—"}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[11px] font-medium uppercase text-[#94A3B8]">
+                      <p className="font-mono-tech text-[10px] font-medium uppercase text-[#8E9099]">
                         Max
                       </p>
-                      <p className="mt-0.5 text-base font-semibold text-white">
+                      <p className="font-display mt-0.5 text-base font-semibold text-[#F4F3EE]">
                         {stat.max_number ?? "—"}
                       </p>
                     </div>
@@ -594,7 +598,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                 {/* Sample values */}
                 {stat.sample_values.length > 0 &&
                   stat.type !== "number" && (
-                    <div className="mt-4 divide-y divide-white/[0.06] rounded-xl border border-white/[0.08] bg-[#080A16]/75">
+                    <div className="mt-4 divide-y divide-white/[0.06] rounded-[4px] border border-white/[0.08] bg-[#08080A]">
                       {stat.sample_values.map((val, vIdx) => (
                         <div
                           key={vIdx}
@@ -610,11 +614,11 @@ export function ResultsClient({ formId }: ResultsClientProps) {
           </div>
         ) : (
           /* Responses Table */
-          <div className="mt-6 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0D1020]/80 backdrop-blur-xl">
+          <div className="mt-6 overflow-hidden rounded-[6px] border border-white/[0.1] bg-[#0F0F13]">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-white/[0.08] bg-white/[0.03] text-xs font-semibold text-[#94A3B8]">
+                  <tr className="font-mono-tech border-b border-white/[0.08] bg-[#08080A] text-[10px] font-medium uppercase tracking-[0.12em] text-[#7A7B86]">
                     <th className="whitespace-nowrap px-4 py-3">Submitted</th>
                     {orderedQuestions.slice(0, 4).map((q) => (
                       <th
@@ -632,7 +636,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                     <tr>
                       <td
                         colSpan={Math.min(4, orderedQuestions.length) + 2}
-                        className="px-4 py-10 text-center text-sm text-[#94A3B8]"
+                        className="px-4 py-10 text-center text-sm text-[#8E9099]"
                       >
                         No responses match your current filter.
                       </td>
@@ -646,20 +650,20 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                       <tr
                         key={resp.id}
                         onClick={() => handleOpenResponseDetail(resp)}
-                        className="cursor-pointer transition hover:bg-white/[0.04]"
+                        className="cursor-pointer transition hover:bg-white/[0.03]"
                       >
-                        <td className="whitespace-nowrap px-4 py-3 text-xs text-[#94A3B8]">
+                        <td className="whitespace-nowrap px-4 py-3 text-xs text-[#8E9099]">
                           <span title={formatDateTime(resp.submitted_at)}>
                             {formatRelativeTime(resp.submitted_at)}
                           </span>{" "}
-                          <span className="text-[#64748B]">
+                          <span className="font-mono-tech text-[10px] text-[#64656F]">
                             ({formatDateTime(resp.submitted_at)})
                           </span>
                         </td>
                         {orderedQuestions.slice(0, 4).map((q) => (
                           <td
                             key={q.id}
-                            className="max-w-[200px] truncate px-4 py-3 text-sm text-[#F8FAFC]"
+                            className="max-w-[200px] truncate px-4 py-3 text-sm text-[#F4F3EE]"
                           >
                             {formatAnswerDisplay(
                               questionMap.get(q.id),
@@ -674,9 +678,9 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                               e.stopPropagation();
                               void handleOpenResponseDetail(resp);
                             }}
-                            className="text-xs font-medium text-[#38BDF8] hover:underline"
+                            className="font-mono-tech text-xs font-medium text-[#2B59FF] hover:text-[#D4FF00]"
                           >
-                            View
+                            View &rarr;
                           </button>
                         </td>
                       </tr>
@@ -700,15 +704,15 @@ export function ResultsClient({ formId }: ResultsClientProps) {
         >
           <div
             onClick={() => setSelectedResponse(null)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
-          <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/[0.12] bg-[#0D1020]/95 shadow-2xl backdrop-blur-2xl">
-            <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4">
+          <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/[0.14] bg-[#0F0F13] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-white/[0.09] px-5 py-4">
               <div>
-                <h2 className="text-sm font-semibold text-white">
+                <h2 className="font-display text-sm font-semibold text-[#F4F3EE]">
                   Submission details
                 </h2>
-                <p className="text-xs text-[#94A3B8]">
+                <p className="font-mono-tech text-[11px] text-[#7A7B86]">
                   {formatDateTime(selectedResponse.submitted_at)} ·{" "}
                   {formatRelativeTime(selectedResponse.submitted_at)}
                 </p>
@@ -723,7 +727,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                     )
                   }
                   aria-label="Previous submission"
-                  className="rounded-lg p-1.5 text-[#CBD5E1] hover:bg-white/[0.08] disabled:opacity-30"
+                  className="rounded-[3px] p-1.5 text-[#CBD5E1] hover:bg-white/[0.08] disabled:opacity-30"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -739,7 +743,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                     )
                   }
                   aria-label="Next submission"
-                  className="rounded-lg p-1.5 text-[#CBD5E1] hover:bg-white/[0.08] disabled:opacity-30"
+                  className="rounded-[3px] p-1.5 text-[#CBD5E1] hover:bg-white/[0.08] disabled:opacity-30"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -747,7 +751,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                   type="button"
                   onClick={() => setSelectedResponse(null)}
                   aria-label="Close response details"
-                  className="rounded-lg p-1.5 text-[#94A3B8] hover:bg-white/[0.08] hover:text-white"
+                  className="rounded-[3px] p-1.5 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -756,8 +760,8 @@ export function ResultsClient({ formId }: ResultsClientProps) {
 
             <div className="flex-1 space-y-4 overflow-y-auto p-5">
               {loadingDetail ? (
-                <div className="flex items-center gap-2 text-xs text-[#94A3B8]">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#8B5CF6]" />
+                <div className="flex items-center gap-2 text-xs text-[#8E9099]">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#D4FF00]" />
                   <span>Refreshing...</span>
                 </div>
               ) : null}
@@ -772,7 +776,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                 return (
                   <div
                     key={q.id}
-                    className="rounded-xl border border-white/[0.08] bg-white/[0.04] p-4"
+                    className="rounded-[4px] border border-white/[0.08] bg-[#08080A] p-4"
                   >
                     <div className="flex items-center gap-2">
                       <QuestionTypeBadge type={q.type} number={idx + 1} />
@@ -785,13 +789,13 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                         href={resolveBackendUrl(val.download_url)}
                         target="_blank"
                         rel="noreferrer"
-                        className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-[#38BDF8] hover:underline"
+                        className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-[#2B59FF] hover:text-[#D4FF00]"
                       >
                         <Download className="h-3.5 w-3.5" />
                         <span>{val.filename || "Download uploaded file"}</span>
                       </a>
                     ) : (
-                      <p className="mt-2 whitespace-pre-wrap text-sm font-medium text-white">
+                      <p className="mt-2 whitespace-pre-wrap text-sm font-medium text-[#F4F3EE]">
                         {formatAnswerDisplay(q, match?.answer_value)}
                       </p>
                     )}

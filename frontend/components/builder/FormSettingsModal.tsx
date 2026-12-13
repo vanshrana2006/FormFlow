@@ -69,29 +69,29 @@ export function FormSettingsModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.16 }}
-            className="relative z-10 max-h-[85vh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/[0.1] bg-[#0D1020] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.14)]"
+            className="relative z-10 max-h-[85vh] w-full max-w-md overflow-y-auto rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-[0_24px_64px_rgba(0,0,0,0.85)]"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close settings modal"
-              className="absolute right-4 top-4 rounded-lg p-1 text-[#94A3B8] transition hover:bg-white/[0.08] hover:text-[#F8FAFC]"
+              className="absolute right-4 top-4 rounded-[3px] p-1 text-[#8E9099] transition hover:bg-white/[0.08] hover:text-[#F4F3EE]"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.08] text-[#F8FAFC]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/[0.12] bg-[#15151B] text-[#F4F3EE]">
                 <Settings2 className="h-4 w-4" />
               </div>
               <div>
                 <h2
                   id="form-settings-title"
-                  className="text-base font-semibold text-[#F8FAFC]"
+                  className="font-display text-base font-semibold tracking-tight text-[#F4F3EE]"
                 >
                   Form settings
                 </h2>
-                <p className="text-xs text-[#94A3B8]">
+                <p className="text-xs text-[#8E9099]">
                   Behavior, contacts sync, and completion experience
                 </p>
               </div>
@@ -101,7 +101,7 @@ export function FormSettingsModal({
               <div>
                 <label
                   htmlFor="settings-form-description"
-                  className="mb-1.5 block text-xs font-medium text-[#CBD5E1]"
+                  className="font-mono-tech mb-1.5 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]"
                 >
                   Form description
                 </label>
@@ -113,14 +113,14 @@ export function FormSettingsModal({
                     onUpdateFields({ description: e.target.value || null })
                   }
                   placeholder="Optional intro shown at the top..."
-                  className="w-full resize-none rounded-lg border border-white/[0.1] px-3 py-2 text-sm text-[#F8FAFC] outline-none focus:border-[#8B5CF6]"
+                  className="w-full resize-none rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="settings-thank-you"
-                  className="mb-1.5 block text-xs font-medium text-[#CBD5E1]"
+                  className="font-mono-tech mb-1.5 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]"
                 >
                   Thank-you message
                 </label>
@@ -131,14 +131,14 @@ export function FormSettingsModal({
                   onChange={(e) =>
                     onUpdateFields({ thank_you_message: e.target.value })
                   }
-                  className="w-full resize-none rounded-lg border border-white/[0.1] px-3 py-2 text-sm text-[#F8FAFC] outline-none focus:border-[#8B5CF6]"
+                  className="w-full resize-none rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="settings-redirect-url"
-                  className="mb-1.5 block text-xs font-medium text-[#CBD5E1]"
+                  className="font-mono-tech mb-1.5 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]"
                 >
                   Redirect URL after submission (optional)
                 </label>
@@ -152,11 +152,11 @@ export function FormSettingsModal({
                     })
                   }
                   placeholder="https://example.com/thank-you"
-                  className="w-full rounded-lg border border-white/[0.1] px-3 py-1.5 text-sm outline-none focus:border-[#8B5CF6]"
+                  className="w-full rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-1.5 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                 />
               </div>
 
-              <div className="space-y-3 border-t border-white/[0.07] pt-3">
+              <div className="space-y-3 border-t border-white/[0.08] pt-3">
                 {[
                   {
                     key: "show_progress_bar" as const,
@@ -177,7 +177,7 @@ export function FormSettingsModal({
                 ].map((item) => (
                   <label
                     key={item.key}
-                    className="flex cursor-pointer items-center justify-between text-xs font-medium text-[#F8FAFC]"
+                    className="flex cursor-pointer items-center justify-between text-xs font-medium text-[#F4F3EE]"
                   >
                     <span>{item.label}</span>
                     <input
@@ -186,7 +186,7 @@ export function FormSettingsModal({
                       onChange={(e) =>
                         updateSetting({ [item.key]: e.target.checked })
                       }
-                      className="h-4 w-4 accent-[#191919]"
+                      className="h-4 w-4 accent-[#D4FF00]"
                     />
                   </label>
                 ))}
@@ -197,7 +197,7 @@ export function FormSettingsModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white transition hover:brightness-110"
+                className="rounded-[4px] bg-[#F4F3EE] px-4 py-2 text-xs font-semibold text-[#08080A] transition hover:bg-[#D4FF00]"
               >
                 Done
               </button>

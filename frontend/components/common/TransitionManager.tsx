@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Layers } from "lucide-react";
 
 export function CustomCursor() {
   const reduced = useReducedMotion();
@@ -35,22 +34,23 @@ export function CustomCursor() {
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[70] hidden -translate-x-1/2 -translate-y-1/2 rounded-full border transition-[width,height,border-color,background-color] duration-150 md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[70] hidden -translate-x-1/2 -translate-y-1/2 border transition-[width,height,border-color,background-color] duration-150 md:block"
         style={{
           transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,
-          width: hoveringInteractive ? 42 : 26,
-          height: hoveringInteractive ? 42 : 26,
+          width: hoveringInteractive ? 36 : 22,
+          height: hoveringInteractive ? 36 : 22,
+          borderRadius: hoveringInteractive ? "4px" : "9999px",
           borderColor: hoveringInteractive
-            ? "rgba(56, 189, 248, 0.75)"
-            : "rgba(167, 139, 250, 0.45)",
+            ? "#D4FF00"
+            : "rgba(244, 243, 238, 0.45)",
           backgroundColor: hoveringInteractive
-            ? "rgba(139, 92, 246, 0.1)"
+            ? "rgba(212, 255, 0, 0.08)"
             : "transparent",
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[71] hidden h-1.5 w-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_10px_#38BDF8] md:block"
+        className="pointer-events-none fixed left-0 top-0 z-[71] hidden h-1.5 w-1.5 rounded-full bg-[#D4FF00] md:block"
         style={{
           transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,
         }}
@@ -75,7 +75,7 @@ export function TransitionManager({
       return;
     }
     if (!ready) return;
-    const t = setTimeout(() => setIntroDone(true), 450);
+    const t = setTimeout(() => setIntroDone(true), 420);
     return () => clearTimeout(t);
   }, [ready, reduced]);
 
@@ -84,17 +84,32 @@ export function TransitionManager({
       <AnimatePresence>
         {!introDone && (
           <motion.div
-            key="universe-loader"
+            key="editorial-calibration"
             initial={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.45, ease: "easeOut" } }}
-            className="pointer-events-none fixed inset-0 z-[65] flex flex-col items-center justify-center bg-[#05050A]"
+            exit={{ opacity: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } }}
+            className="pointer-events-none fixed inset-0 z-[65] flex flex-col justify-between bg-[#08080A] p-8"
           >
-            <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[#8B5CF6]/40 bg-[#0D1020] shadow-[0_0_48px_rgba(124,58,237,0.5)]">
-              <Layers className="h-6 w-6 animate-pulse text-[#C4B5FD]" />
+            <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#71717A]">
+              <span>FF — 001 / 2026</span>
+              <span>Calibration</span>
             </div>
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#94A3B8]">
-              Initializing FormFlow Universe
-            </p>
+            <div className="mx-auto flex flex-col items-center">
+              <div className="h-px w-32 overflow-hidden bg-white/15">
+                <motion.div
+                  initial={{ x: "-100%" }}
+                  animate={{ x: "0%" }}
+                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  className="h-full w-full bg-[#D4FF00]"
+                />
+              </div>
+              <p className="font-display mt-4 text-sm font-medium tracking-tight text-[#F4F3EE]">
+                FormFlow Architectural Studio
+              </p>
+            </div>
+            <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#71717A]">
+              <span>WebGL + Shader Telemetry</span>
+              <span className="text-[#D4FF00]">READY</span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
