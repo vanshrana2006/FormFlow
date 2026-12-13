@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-13  
 **Repository:** `D:\TypeForm`  
-**Status:** **DEPLOYED & LIVE-VERIFIED ON VERCEL + RENDER (POSTGRESQL)**
+**Status:** **3D EXPERIENCE DEPLOYED & LIVE-VERIFIED ON VERCEL + RENDER (POSTGRESQL)**
 
 ---
 
@@ -10,88 +10,73 @@
 
 | Item | Status | URL / Details |
 |---|---|---|
-| GitHub Repository URL | **Live & Pushed (`main`)** | `https://github.com/vanshrana2006/FormFlow` (previous push commit `74da905ab0a2d28f639ba57e12de08b0cf3afce8`, updated with deployment report & `.gitignore`/`.vercelignore`) |
-| Frontend URL (Vercel Production) | **Live (`HTTP 200 OK`)** | `https://formflow-studio-tau.vercel.app` (Project: `formflow-studio`, `prj_LCfpynmMW1nnyNxJW9MqAVgVlDgP`, deployment `dpl_BZu87HoNiDfG1px9FxNrKfFkVQhb`) |
+| GitHub Repository URL | **Live & Pushed (`main`)** | `https://github.com/vanshrana2006/FormFlow` (`0402e5ac68474b84e2aa2056e180c79c3172ac75`, plus report doc commit) |
+| Frontend URL (Vercel Production) | **Live (`HTTP 200 OK`)** | `https://formflow-studio-tau.vercel.app` (Project: `formflow-studio`, `prj_LCfpynmMW1nnyNxJW9MqAVgVlDgP`, deployment `dpl_CsEgJHPxDbu6aJePr7vaxjf1Jn3U`) |
 | Backend URL (Render Web Service) | **Live (`HTTP 200 OK`)** | `https://formflow-api-mtd9.onrender.com` |
 | Backend Health Endpoint | **Live (`HTTP 200 OK`)** | `https://formflow-api-mtd9.onrender.com/api/health` → `{"status":"ok","app":"FormFlow"}` |
 | Public Form Demo URL | **Live (`HTTP 200 OK`)** | `https://formflow-studio-tau.vercel.app/form/custfeed` (Seeded *Customer Feedback Survey*) |
 
 ---
 
-## 2. Hosting Provider & Free-Tier Infrastructure
+## 2. Hosting & Deployment Architecture
 
 - **Frontend — Vercel Hobby (`formflow-studio`):**
-  - Linked `D:\TypeForm\frontend` via Vercel CLI (`npx vercel link --yes --scope vanshrana2006s-projects --project formflow-studio`) and deployed via CLI fallback (`npx vercel deploy --prod`) because Vercel GitHub integration hit `no_github_account_connected` / `GitHub API rate limit exceeded`.
-  - Next.js `15.5.29` on Node `22.x`; root directory set to `null` (CLI deploys directly from `frontend/`), `.vercel/` and `.env*` excluded via `.gitignore` and `frontend/.vercelignore`.
+  - Linked `D:\TypeForm\frontend` to `vanshrana2006s-projects/formflow-studio` (`prj_LCfpynmMW1nnyNxJW9MqAVgVlDgP`) via Vercel CLI (`npx vercel link` + `npx vercel deploy --prod`).
+  - Next.js `15.5.29` / React `19.1.0` / Node `22.x`; `rootDirectory: null`; `.vercel/` and `.env*` excluded via `.gitignore` and `frontend/.vercelignore`.
 - **Backend — Render Free Web Service + Managed PostgreSQL (`render.yaml`):**
-  - FastAPI (`uvicorn main:app`) backed by Render managed PostgreSQL with Alembic migrations (`alembic upgrade head`) and idempotent seeding (`python -m app.seed`).
-  - `NEXT_PUBLIC_API_URL` configured on Vercel (`production` & `preview`) as `https://formflow-api-mtd9.onrender.com/api` (including `/api` suffix expected by `frontend/lib/api.ts`).
+  - FastAPI (`uvicorn main:app`) backed by Render PostgreSQL with Alembic migrations (`d4e8b2c1a9f0 (head)`) and idempotent demo seeding.
+  - `NEXT_PUBLIC_API_URL` verified on Vercel (`production` & `preview`) as `https://formflow-api-mtd9.onrender.com/api`.
 
 ---
 
 ## 3. Database & Migration Status
 
-- **Production PostgreSQL (Render):** Running live with migrated schema and seeded demo workspace/forms (`custfeed` Customer Feedback Survey verified live via `GET /api/public/forms/custfeed`).
-- **Local Database (`backend/formflow.db`):** Preserved completely untouched (`PRAGMA integrity_check` = `ok`, Alembic revision `d4e8b2c1a9f0 (head)`, ignored in `.gitignore`).
+- **Production PostgreSQL (Render):** Live and serving migrated schema + seeded demo workspace (`custfeed` Customer Feedback Survey verified live).
+- **Local SQLite (`backend/formflow.db`):** Preserved completely untouched (`PRAGMA integrity_check` = `ok`, Alembic revision `d4e8b2c1a9f0 (head)`, ignored in `.gitignore`).
 
 ---
 
-## 4. Environment Configuration Status
+## 4. Build & Local Verification Results
 
-- **Vercel Project Environment (`formflow-studio`):** `NEXT_PUBLIC_API_URL=https://formflow-api-mtd9.onrender.com/api` (`Config` / `plain`, targets `production` and `preview`).
-- **Render Environment:** Managed PostgreSQL `DATABASE_URL`, auto-generated secret key, `FRONTEND_URL` & `CORS_ALLOWED_ORIGINS` (`https://formflow-studio-tau.vercel.app`), `TRUSTED_HOSTS` (`*.onrender.com,localhost,127.0.0.1`), and production cross-origin cookie flags (`Secure=True, SameSite=None`) configured cleanly without exposing secrets in the repository.
-
----
-
-## 5. Deployment Build Results
-
-- **Local Production Build (`npm run build` with live `NEXT_PUBLIC_API_URL`):** Passed (12 routes built cleanly).
-- **Vercel Cloud Production Build (`npx vercel deploy --prod`):**
-  - Uploaded 74 source files (`.env.local`, `.vercel`, `node_modules` excluded via `.vercelignore`).
-  - `next build` completed cleanly in ~1m (12 static/dynamic routes generated, 0 TypeScript/lint/build errors).
-  - Deployment `dpl_BZu87HoNiDfG1px9FxNrKfFkVQhb` reached `READY` and aliased to `https://formflow-studio-tau.vercel.app`.
-- **Pre-push Local Test Suites (`74da905` baseline):** Backend `pytest` 21/21 passed, Vitest 18/18 passed, ESLint 0 warnings/errors, `tsc --noEmit` passed, Playwright E2E 6/6 passed.
+- **Backend `pytest`:** **21 passed, 0 failed** (`28.07s`).
+- **Alembic Current Revision:** `d4e8b2c1a9f0 (head)`.
+- **Frontend `tsc --noEmit`:** Passed (`0` errors).
+- **Frontend ESLint (`npm run lint`):** Passed (`0` warnings, `0` errors).
+- **Frontend Vitest (`npm test`):** **20 passed, 0 failed** (`15.78s`).
+- **Local Playwright E2E (`npm run test:e2e`):** **7 passed, 0 failed** (`1.3m`) across viewports `1920x1080` through `360x800`.
+- **Vercel Cloud Build (`npx vercel deploy --prod`):** Deployment `dpl_CsEgJHPxDbu6aJePr7vaxjf1Jn3U` completed cleanly (`next build` 13 routes, `readyState: READY`, aliased to `https://formflow-studio-tau.vercel.app`).
 
 ---
 
-## 6. Live End-to-End Acceptance Verification (`https://formflow-studio-tau.vercel.app`)
+## 5. Live Production Acceptance Results (`https://formflow-studio-tau.vercel.app`)
 
-Verified via HTTP probes (`curl.exe`) and headless Playwright (Microsoft Edge) directly against the live production URLs:
+Executed headless Microsoft Edge Playwright verification (`durationMs: 58615`, `0` console errors, `0` page errors, `0` failed requests, `0` non-favicon 404s, `0` HTTP 5xx responses):
 
-1. **Cross-Origin API & Health Check:** `GET https://formflow-api-mtd9.onrender.com/api/health` returned `200 OK`; `GET /api/public/forms/custfeed` with `Origin: https://formflow-studio-tau.vercel.app` returned `200 OK` with `access-control-allow-origin: https://formflow-studio-tau.vercel.app` and `access-control-allow-credentials: true`.
-2. **Seeded Public Form (`/form/custfeed`):** Loaded on desktop (`1440×900`) and mobile (`390×844`) with zero horizontal overflow; Welcome screen `Start` button transitioned cleanly to Question 1 (`"What is your name?"`).
-3. **Registration & Workspace Isolation:** Registered disposable QA user (`liveqa.<timestamp>@example.com`) in `"Live QA Workspace"` and logged directly into `/`.
-4. **Form Builder & Persistence:** Created `"Live Deployment QA Form"`, added Short Text and Email required questions, enabled Welcome Screen, waited for autosave (`Saved`), reloaded the page, and verified persistence across reload.
-5. **Live Preview & Publishing:** Verified Welcome Screen → `Start` → Q1 transition inside Live Preview modal, published the form, and obtained live share URL (`/form/as1deu4l`).
-6. **Unauthenticated Mobile Public Submission:** Opened the published `/form/as1deu4l` link in a separate unauthenticated `390×844` mobile browser context, clicked `Start`, answered both questions, submitted, verified the Thank You screen, and confirmed `mobileOverflow: false`.
-7. **Results Analytics & CSV Export:** Opened `/forms/<id>/results`, verified `100%` completion and submitted respondent data, opened Response Details modal, clicked `Export CSV`, and verified the downloaded CSV file (`formflow-<id>-responses.csv`, `182` bytes) contained exact question headers and answers.
-8. **All Workspace Navigation Routes:** Verified `/overview`, `/insights`, `/contacts`, `/automations`, `/integrations`, `/pages`, and `/team` all loaded without errors.
-9. **Cleanup & Browser Telemetry:** Deleted the disposable QA form from the dashboard (`cleanup: PASSED`); recorded **0 console errors**, **0 page errors**, **0 failed requests**, **0 non-favicon 404s**, and **0 HTTP 5xx responses**.
-
----
-
-## 7. Remaining Limitations
-
-1. Render Free Web Services sleep after ~15 minutes of inactivity (~30–60s cold-start delay on the first request).
-2. Render Free ephemeral disk storage (`UPLOAD_DIR=/tmp/formflow-uploads`) resets uploaded files across container restarts.
-3. Render Free PostgreSQL instances expire after 90 days unless upgraded or pointed to external PostgreSQL.
-4. HubSpot CRM, Salesforce, and SMTP email delivery remain `Unconfigured` unless real third-party credentials are supplied.
-5. Redis distributed rate limiting defaults to `RATE_LIMIT_BACKEND=auto` (falls back safely to in-memory per-process limiting when `REDIS_URL` is not configured).
-6. Vercel deploys currently use the CLI (`npx vercel deploy --prod`) rather than automated Git push hooks due to GitHub OAuth / API rate limit on Vercel's GitHub App integration.
+1. **Backend Health (`GET /api/health`):** `200 OK` → `{"status":"ok","app":"FormFlow"}`.
+2. **3D Landing Universe (`/`):** Rendered all **3 live WebGL `<canvas>` stages** (Hero, 5-Destination World, Scroll Scene), verified all **5 destinations** (`CREATE`, `EXPERIENCE`, `CONNECT`, `ANALYZE`, `AUTOMATE`), verified embedded `InteractiveFormDemo`, and confirmed `desktopOverflow: false` (`1440×900`) and `mobileOverflow: false` (`390×844`).
+3. **Seeded Public Form (`/form/custfeed`):** Verified Welcome Screen → `Start` → Question 1 on desktop & mobile with zero overflow.
+4. **Auth & Workspace Isolation:** Confirmed `/dashboard` redirects unauthenticated visitors to `/login`, registered isolated QA user in `"Live QA Workspace"`, and verified redirect to `/dashboard`.
+5. **Builder, Reload Persistence & Preview:** Created `"Live 3D Deployment QA Form"`, added Short Text + Email required questions, enabled Welcome Screen, waited for `Saved`, reloaded page to confirm database persistence, and verified `Start` inside Live Preview modal.
+6. **Publishing & Mobile Submission (`/form/ylz4i4aw`):** Published form, completed submission on an unauthenticated `390×844` mobile browser (`mobileOverflow: false`), and verified Thank You screen.
+7. **Results Analytics & CSV Export:** Opened `/forms/<id>/results`, verified `100%` completion, inspected Response Details modal, and downloaded verified CSV (`182` bytes).
+8. **All Workspace Routes & Cleanup:** Verified `/overview`, `/insights`, `/contacts`, `/automations`, `/integrations`, `/pages`, and `/team`; deleted the disposable QA form cleanly (`cleanup: PASSED`).
 
 ---
 
-## 8. Prepared Assignment Submission Details (`https://forms.gle/YoM47ogDanmgDJaW8`)
+## 6. Remaining Limitations
+
+1. Render Free Web Services sleep after ~15 minutes of inactivity (~30–60s cold-start delay on the first API request; observed once during idle window before subsequent fast responses).
+2. Render Free ephemeral disk storage (`UPLOAD_DIR=/tmp/formflow-uploads`) resets uploaded respondent files across container restarts unless external object storage is configured.
+3. Render Free PostgreSQL expires after 90 days unless upgraded or migrated.
+4. HubSpot CRM, Salesforce, and SMTP email delivery remain `Unconfigured` without external credentials.
+5. Redis distributed rate limiting uses `RATE_LIMIT_BACKEND=auto` (falls back safely to in-memory per-process limiting when `REDIS_URL` is absent).
+6. Vercel deploys currently run through the authenticated Vercel CLI (`npx vercel deploy --prod`) because Vercel's GitHub App integration hit `no_github_account_connected` / `GitHub API rate limit exceeded`.
+
+---
+
+## 7. Prepared Assignment Submission Fields (`https://forms.gle/YoM47ogDanmgDJaW8`)
 
 - **GitHub Repository URL:** `https://github.com/vanshrana2006/FormFlow`
-- **Live Application URL:** `https://formflow-studio-tau.vercel.app`
-- **Backend API Health URL:** `https://formflow-api-mtd9.onrender.com/api/health`
+- **Live Frontend URL:** `https://formflow-studio-tau.vercel.app`
+- **Backend Health URL:** `https://formflow-api-mtd9.onrender.com/api/health`
 - **Public Respondent Form Demo URL:** `https://formflow-studio-tau.vercel.app/form/custfeed`
-
-*(Pending explicit user review/approval before submitting the Google Form.)*
-
----
-
-## 9. Final Submission Readiness
-
-- **Status:** **READY FOR SUBMISSION** — public frontend, public backend API, PostgreSQL persistence, CORS/auth, builder/results/CSV flows, and public respondent demonstration URL are all deployed and verified live.
