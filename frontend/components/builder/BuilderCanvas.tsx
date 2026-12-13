@@ -106,10 +106,10 @@ export function BuilderCanvas({
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
-        className={`relative flex min-h-[460px] w-full flex-col justify-center rounded-[6px] border border-white/[0.16] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)] transition-all ${
+        className={`relative flex min-h-[340px] sm:min-h-[460px] w-full flex-col justify-center rounded-[6px] border border-white/[0.16] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.85)] transition-all ${
           viewport === "mobile"
-            ? "max-w-[390px] px-6 py-10"
-            : "max-w-3xl px-8 py-12 sm:px-14"
+            ? "max-w-[390px] px-5 py-8 sm:px-6 sm:py-10"
+            : "max-w-3xl px-5 py-8 sm:px-12 sm:py-12"
         } ${fontClass}`}
       >
         {resolvedLogo && (
@@ -239,7 +239,7 @@ export function BuilderCanvas({
                     placeholder="Your question here..."
                     aria-label="Question title"
                     style={{ color: ink }}
-                    className={`w-full rounded-md border border-transparent bg-transparent px-1 py-0.5 text-2xl font-medium leading-snug outline-none transition placeholder:opacity-40 hover:border-[#E5E5E3]/70 focus:border-[#D4D4D1] ${
+                    className={`w-full rounded-md border border-transparent bg-transparent px-1 py-0.5 text-lg sm:text-2xl font-medium leading-snug outline-none transition placeholder:opacity-40 hover:border-[#E5E5E3]/70 focus:border-[#D4D4D1] ${
                       alignCenter ? "text-center" : ""
                     }`}
                   />
@@ -271,7 +271,7 @@ export function BuilderCanvas({
               </div>
             </div>
 
-            <div className="mt-7 pl-7">
+            <div className="mt-5 sm:mt-7 pl-0 sm:pl-7">
               <QuestionAnswerInput
                 question={selectedQuestion}
                 value={null}

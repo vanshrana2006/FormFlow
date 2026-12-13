@@ -377,7 +377,7 @@ export default function AutomationsPage() {
           />
           <form
             onSubmit={handleCreate}
-            className="relative z-10 w-full max-w-md space-y-4 rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl"
+            className="relative z-10 max-h-[90dvh] w-full max-w-md space-y-4 overflow-y-auto rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-5 sm:p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <h2 className="font-display text-base font-semibold text-[#F4F3EE]">
@@ -539,7 +539,7 @@ export default function AutomationsPage() {
             onClick={() => setRunTarget(null)}
             className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
-          <div className="relative z-10 w-full max-w-md space-y-4 rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl">
+          <div className="relative z-10 max-h-[90dvh] w-full max-w-md space-y-4 overflow-y-auto rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-5 sm:p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-base font-semibold text-[#F4F3EE]">
                 Run &ldquo;{runTarget.name}&rdquo;

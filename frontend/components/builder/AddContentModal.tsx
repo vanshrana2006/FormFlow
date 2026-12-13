@@ -81,7 +81,7 @@ export function AddContentModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 10 }}
             transition={{ duration: 0.16 }}
-            className="relative z-10 flex max-h-[80vh] w-full max-w-2xl flex-col overflow-hidden rounded-[6px] border border-white/[0.16] bg-[#0F0F13] shadow-[0_24px_64px_rgba(0,0,0,0.85)]"
+            className="relative z-10 flex max-h-[85dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[6px] border border-white/[0.16] bg-[#0F0F13] shadow-[0_24px_64px_rgba(0,0,0,0.85)]"
           >
             {/* Header + Search */}
             <div className="border-b border-white/[0.09] px-5 py-4">

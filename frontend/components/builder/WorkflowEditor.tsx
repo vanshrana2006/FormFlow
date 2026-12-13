@@ -99,7 +99,7 @@ export function WorkflowEditor({
   const questionMap = new Map(ordered.map((q, i) => [q.id, { q, idx: i }]));
 
   return (
-    <div className="bg-cosmos flex-1 overflow-y-auto p-6">
+    <div className="bg-cosmos flex-1 overflow-y-auto p-4 sm:p-6">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Connected Architectural Flow Map */}
         <div className="space-y-4 lg:col-span-7">
@@ -225,7 +225,7 @@ export function WorkflowEditor({
         <div className="lg:col-span-5">
           <form
             onSubmit={handleCreate}
-            className="sticky top-4 space-y-4 rounded-[6px] border border-white/[0.12] bg-[#0F0F13] p-5"
+            className="lg:sticky lg:top-4 space-y-4 rounded-[6px] border border-white/[0.12] bg-[#0F0F13] p-4 sm:p-5"
           >
             <div className="flex items-center gap-2 border-b border-white/[0.08] pb-3">
               <GitBranch className="h-4 w-4 text-[#D4FF00]" />

@@ -56,7 +56,7 @@ export default function InsightsPage() {
       }
     >
       <div className="flex-1 overflow-y-auto p-4 sm:p-8">
-        <div className="mx-auto max-w-6xl space-y-6">
+        <div className="mx-auto max-w-7xl 2xl:max-w-[1400px] space-y-6">
           {loading || !data ? (
             <div className="flex items-center gap-2 py-12 text-sm text-[#8E9099]">
               <Loader2 className="h-4 w-4 animate-spin text-[#D4FF00]" />
@@ -66,7 +66,7 @@ export default function InsightsPage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
                 <MetricCard
                   label="Total forms"
                   value={data.total_forms}
@@ -111,7 +111,8 @@ export default function InsightsPage() {
                     />
                   </div>
                 ) : (
-                  <div className="mt-5 flex h-44 items-end gap-2 border-b border-white/[0.1] pb-2">
+                  <div className="mt-5 overflow-x-auto pb-1">
+                    <div className="flex h-44 min-w-[280px] items-end gap-2 border-b border-white/[0.1] pb-2">
                     {data.daily_trend.map((pt, i) => {
                       const heightPct = Math.max(
                         8,
@@ -142,6 +143,7 @@ export default function InsightsPage() {
                         </div>
                       );
                     })}
+                    </div>
                   </div>
                 )}
               </Card>

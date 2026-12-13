@@ -361,7 +361,7 @@ export function WorkspaceSidebar({
             onClick={() => setAccountOpen(false)}
             className="fixed inset-0 bg-black/80 backdrop-blur-sm"
           />
-          <div className="relative z-10 w-full max-w-md space-y-5 rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl">
+          <div className="relative z-10 max-h-[90dvh] w-full max-w-md space-y-5 overflow-y-auto rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-5 sm:p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="font-display text-base font-semibold tracking-tight text-[#F4F3EE]">

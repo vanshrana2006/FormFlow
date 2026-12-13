@@ -132,14 +132,14 @@ export default function TeamPage() {
                   <h2 className="font-display text-sm font-semibold text-[#F4F3EE]">
                     Workspace Profile
                   </h2>
-                  <div className="mt-3 flex gap-2">
+                  <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                     <input
                       type="text"
                       required
                       disabled={!isAdmin}
                       value={wsName}
                       onChange={(e) => setWsName(e.target.value)}
-                      className="flex-1 rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00] disabled:text-[#7A7B86]"
+                      className="min-w-0 flex-1 rounded-[4px] border border-white/[0.12] bg-[#08080A] px-3 py-2 text-sm text-[#F4F3EE] outline-none focus:border-[#D4FF00] disabled:text-[#7A7B86]"
                     />
                     <button
                       type="submit"
@@ -211,13 +211,13 @@ export default function TeamPage() {
                     {members.map((m) => (
                       <div
                         key={m.id}
-                        className="flex items-center justify-between px-5 py-3.5"
+                        className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5"
                       >
-                        <div>
-                          <p className="text-sm font-medium text-[#F4F3EE]">
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-medium text-[#F4F3EE]">
                             {m.name}
                           </p>
-                          <p className="font-mono-tech text-[11px] text-[#7A7B86]">{m.email}</p>
+                          <p className="font-mono-tech truncate text-[11px] text-[#7A7B86]">{m.email}</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <select

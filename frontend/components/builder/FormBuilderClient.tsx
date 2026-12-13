@@ -683,10 +683,10 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
   };
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-cosmos text-[#F4F3EE]">
+    <div className="flex h-[100dvh] flex-col overflow-hidden bg-cosmos text-[#F4F3EE]">
       {/* Top Navigation Bar */}
-      <header className="glass-header flex h-14 shrink-0 items-center justify-between border-b border-white/[0.09] px-4">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <header className="glass-header flex h-14 shrink-0 items-center justify-between gap-2 border-b border-white/[0.09] px-2.5 sm:px-4">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2.5 lg:flex-initial">
           <Link
             href="/dashboard"
             onClick={() => void flushPendingSaves()}
@@ -700,7 +700,7 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
             href="/dashboard"
             onClick={() => void flushPendingSaves()}
             aria-label="FormFlow Studio"
-            className="group hidden shrink-0 sm:inline-flex"
+            className="group hidden shrink-0 xl:inline-flex"
           >
             <FormFlowMark size="sm" surface="dark" />
           </Link>
@@ -716,10 +716,10 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
               }
             }}
             aria-label="Form title"
-            className="font-display min-w-[140px] max-w-[260px] truncate rounded-[4px] border border-transparent bg-transparent px-2 py-1 text-sm font-semibold tracking-tight text-[#F4F3EE] outline-none transition hover:border-white/[0.15] focus:border-[#D4FF00] focus:bg-[#0F0F13]"
+            className="font-display min-w-0 w-full flex-1 lg:w-40 xl:w-56 max-w-[260px] truncate rounded-[4px] border border-transparent bg-transparent px-1.5 sm:px-2 py-1 text-sm font-semibold tracking-tight text-[#F4F3EE] outline-none transition hover:border-white/[0.15] focus:border-[#D4FF00] focus:bg-[#0F0F13]"
           />
 
-          <span className="font-mono-tech hidden items-center gap-1.5 text-[11px] text-[#8E9099] lg:inline-flex">
+          <span className="font-mono-tech hidden items-center gap-1.5 text-[11px] text-[#8E9099] xl:inline-flex">
             {savingState === "saving" ? (
               <>
                 <Loader2 className="h-3 w-3 animate-spin text-[#2B59FF]" />
@@ -744,7 +744,7 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
         </div>
 
         {/* Center: Content / Workflow / Connect / Results */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Builder sections">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Builder sections">
           {(
             [
               { id: "content", label: "Content" },
@@ -756,7 +756,7 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`rounded-[4px] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] transition ${
+              className={`rounded-[4px] px-2.5 xl:px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] transition ${
                 activeTab === tab.id
                   ? "bg-[#F4F3EE] text-[#08080A]"
                   : "text-[#8E9099] hover:bg-white/[0.06] hover:text-[#F4F3EE]"
@@ -771,12 +771,12 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
             </button>
           ))}
 
-          <div className="mx-1.5 h-4 w-px bg-white/[0.1]" />
+          <div className="mx-1 xl:mx-1.5 h-4 w-px bg-white/[0.1]" />
 
           <Link
             href={`/forms/${form.id}/results`}
             onClick={() => void flushPendingSaves()}
-            className="inline-flex items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#8E9099] transition hover:bg-white/[0.06] hover:text-[#F4F3EE]"
+            className="inline-flex items-center gap-1.5 rounded-[4px] px-2.5 xl:px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-[#8E9099] transition hover:bg-white/[0.06] hover:text-[#F4F3EE]"
           >
             <BarChart3 className="h-3.5 w-3.5 text-[#2B59FF]" />
             <span>Results</span>
@@ -787,27 +787,29 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
         </nav>
 
         {/* Right: Toolbar Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <button
             type="button"
             onClick={() => {
               setTargetPageId(undefined);
               setAddContentOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-[#D4FF00]/60 hover:text-[#D4FF00]"
+            aria-label="Add content"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2 sm:px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-[#D4FF00]/60 hover:text-[#D4FF00]"
           >
             <Plus className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Add content</span>
+            <span className="hidden xl:inline">Add content</span>
           </button>
 
           <button
             type="button"
             onClick={() => setDesignOpen(true)}
             title="Design & Theme"
-            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30"
+            aria-label="Design & Theme"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2 sm:px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30"
           >
             <Palette className="h-3.5 w-3.5 text-[#2B59FF]" />
-            <span className="hidden lg:inline">Design</span>
+            <span className="hidden xl:inline">Design</span>
           </button>
 
           <button
@@ -817,10 +819,11 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
               setPreviewOpen(true);
             }}
             title="Live Preview"
-            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30"
+            aria-label="Live Preview"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2 sm:px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:border-white/30"
           >
             <Eye className="h-3.5 w-3.5 text-[#D4FF00]" />
-            <span className="hidden sm:inline">Preview</span>
+            <span className="hidden md:inline lg:hidden xl:inline">Preview</span>
           </button>
 
           <button
@@ -836,7 +839,7 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
           <button
             type="button"
             onClick={() => setShareOpen(true)}
-            className={`inline-flex items-center gap-1.5 rounded-[4px] px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex items-center gap-1.5 rounded-[4px] px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold transition ${
               isPublished
                 ? "bg-[#00C47D] text-[#08080A] hover:brightness-110"
                 : "bg-[#F4F3EE] text-[#08080A] hover:bg-[#D4FF00]"
@@ -859,7 +862,7 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
 
       {/* Mobile Section & Pane Switcher (< lg) */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#08080A] px-3 py-1.5 lg:hidden">
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1">
           {(["content", "workflow", "connect"] as const).map((tab) => (
             <button
               key={tab}
@@ -914,7 +917,7 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
           <div
             className={`${
               mobilePane === "outline" ? "flex w-full" : "hidden"
-            } lg:flex lg:w-auto`}
+            } min-h-0 lg:flex lg:w-auto`}
           >
             <BuilderLeftPanel
               pages={form.pages}
@@ -972,7 +975,7 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
           <div
             className={`${
               mobilePane === "inspector" ? "flex w-full" : "hidden"
-            } lg:flex lg:w-auto`}
+            } min-h-0 lg:flex lg:w-auto`}
           >
             <BuilderRightPanel
               form={form}
@@ -1013,9 +1016,9 @@ export function FormBuilderClient({ formId }: FormBuilderClientProps) {
         />
       ) : (
         /* Connect Tab: Real Integrations status */
-        <div className="flex-1 overflow-y-auto bg-cosmos p-6">
+        <div className="flex-1 overflow-y-auto bg-cosmos p-4 sm:p-6">
           <div className="mx-auto max-w-4xl space-y-5">
-            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
               <div>
                 <h2 className="font-display text-base font-semibold text-[#F4F3EE]">
                   Connected Integrations

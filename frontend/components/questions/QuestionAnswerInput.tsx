@@ -305,7 +305,7 @@ export function QuestionAnswerInput({
   if (question.type === "picture_choice") {
     return (
       <div
-        className="grid w-full max-w-xl grid-cols-2 gap-3 sm:grid-cols-3"
+        className="grid w-full max-w-xl grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3"
         role="radiogroup"
         aria-label={question.title}
       >
@@ -329,7 +329,7 @@ export function QuestionAnswerInput({
                 borderColor: selected ? accent : borderColor,
                 color: inkColor,
               }}
-              className="flex flex-col items-start justify-between rounded-xl border p-3.5 text-left transition hover:border-current"
+              className="flex min-w-0 flex-col items-start justify-between rounded-xl border p-2.5 sm:p-3.5 text-left transition hover:border-current"
             >
               <div
                 className="mb-3 flex h-16 w-full items-center justify-center rounded-lg text-lg font-bold"
@@ -463,7 +463,7 @@ export function QuestionAnswerInput({
                 borderColor: selected ? accent : borderColor,
                 color: inkColor,
               }}
-              className="flex min-w-[140px] items-center justify-between gap-3 rounded-lg border px-4 py-3 text-base font-medium transition hover:border-current"
+              className="flex flex-1 min-w-[116px] items-center justify-between gap-3 rounded-lg border px-3.5 sm:px-4 py-3 text-base font-medium transition hover:border-current"
             >
               <span className="flex items-center gap-2.5">
                 <span
@@ -570,8 +570,8 @@ export function QuestionAnswerInput({
               }}
               className={`flex flex-col items-center justify-center rounded-lg border transition hover:scale-105 ${
                 shape === "star"
-                  ? "h-12 w-12"
-                  : "h-11 w-11 text-sm font-semibold"
+                  ? "h-10 w-10 sm:h-12 sm:w-12"
+                  : "h-10 w-10 sm:h-11 sm:w-11 text-sm font-semibold"
               }`}
             >
               {shape === "star" ? (
@@ -634,7 +634,7 @@ export function QuestionAnswerInput({
                   borderColor: selected ? accent : borderColor,
                   color: selected ? "#FFFFFF" : inkColor,
                 }}
-                className="flex h-11 min-w-[40px] flex-1 items-center justify-center rounded-lg border text-sm font-semibold transition hover:border-current"
+                className="flex h-10 sm:h-11 min-w-[36px] sm:min-w-[40px] flex-1 items-center justify-center rounded-lg border text-sm font-semibold transition hover:border-current"
               >
                 {score}
               </button>
@@ -675,23 +675,23 @@ export function QuestionAnswerInput({
             style={{ backgroundColor: cardBg, borderColor, color: inkColor }}
             className="flex items-center justify-between rounded-lg border px-3.5 py-2.5"
           >
-            <span className="flex items-center gap-3 text-sm font-medium">
+            <span className="flex min-w-0 flex-1 items-center gap-3 text-sm font-medium">
               <span
                 style={{ backgroundColor: accent, color: "#FFFFFF" }}
-                className="flex h-6 w-6 items-center justify-center rounded text-xs font-semibold"
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-xs font-semibold"
               >
                 {idx + 1}
               </span>
-              <span>{optionMap.get(val) || val}</span>
+              <span className="min-w-0 break-words">{optionMap.get(val) || val}</span>
             </span>
             {!readOnlyPreview && (
-              <div className="flex items-center gap-1">
+              <div className="flex shrink-0 items-center gap-1">
                 <button
                   type="button"
                   onClick={() => moveItem(idx, -1)}
                   disabled={idx === 0}
                   aria-label="Move up"
-                  className="rounded p-1 hover:bg-black/5 disabled:opacity-30"
+                  className="rounded p-2 sm:p-1.5 hover:bg-black/5 disabled:opacity-30"
                 >
                   <ArrowUp className="h-3.5 w-3.5" />
                 </button>
@@ -700,7 +700,7 @@ export function QuestionAnswerInput({
                   onClick={() => moveItem(idx, 1)}
                   disabled={idx === currentOrder.length - 1}
                   aria-label="Move down"
-                  className="rounded p-1 hover:bg-black/5 disabled:opacity-30"
+                  className="rounded p-2 sm:p-1.5 hover:bg-black/5 disabled:opacity-30"
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>

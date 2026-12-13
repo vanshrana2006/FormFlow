@@ -68,7 +68,7 @@ export function DesignModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.16 }}
-            className="relative z-10 max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-[0_24px_64px_rgba(0,0,0,0.85)]"
+            className="relative z-10 max-h-[88dvh] w-full max-w-lg overflow-y-auto rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-5 sm:p-6 shadow-[0_24px_64px_rgba(0,0,0,0.85)]"
           >
             <button
               type="button"

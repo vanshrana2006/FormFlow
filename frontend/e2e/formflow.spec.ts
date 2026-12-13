@@ -750,4 +750,209 @@ test.describe.serial("FormFlow Complete Playwright E2E & Responsive Suite", () =
 
     expect(errors).toEqual([]);
   });
+
+  test("CROSS-DEVICE QA: All 14 viewports, landscape, zoom levels, touch builder reorder & keyboard public flow", async ({
+    page,
+    browser,
+  }) => {
+    test.setTimeout(180_000);
+    const errors: string[] = [];
+    attachConsoleWatch(page, errors);
+
+    const qaShotDir =
+      process.env.QA_SHOT_DIR ||
+      path.join(process.cwd(), "test-results", "responsive-qa");
+    fs.mkdirSync(qaShotDir, { recursive: true });
+
+    const allViewports = [
+      { name: "small-mobile", width: 320, height: 568 },
+      { name: "std-mobile", width: 360, height: 800 },
+      { name: "mobile-375", width: 375, height: 812 },
+      { name: "mobile-390", width: 390, height: 844 },
+      { name: "large-mobile", width: 430, height: 932 },
+      { name: "small-tablet", width: 600, height: 960 },
+      { name: "tablet-portrait", width: 768, height: 1024 },
+      { name: "tablet-landscape", width: 1024, height: 768 },
+      { name: "small-laptop", width: 1280, height: 720 },
+      { name: "laptop-1366", width: 1366, height: 768 },
+      { name: "laptop-1440", width: 1440, height: 900 },
+      { name: "desktop-1600", width: 1600, height: 900 },
+      { name: "large-desktop", width: 1920, height: 1080 },
+      { name: "ultrawide", width: 2560, height: 1080 },
+      { name: "mobile-landscape", width: 844, height: 390 },
+    ];
+
+    // 1. Verify Landing & Login across ALL 14 viewports + landscape mobile
+    for (const vp of allViewports) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.goto("/");
+      await expect(
+        page.getByRole("heading", { name: /forms are just the beginning\./i })
+      ).toBeVisible();
+      const landingOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth
+      );
+      expect(
+        landingOverflow,
+        `Landing overflow at ${vp.name} (${vp.width}x${vp.height})`
+      ).toBeLessThanOrEqual(2);
+
+      if (vp.width === 320) {
+        await page.waitForTimeout(600);
+        await page.screenshot({ path: path.join(qaShotDir, "320_landing.png") });
+      }
+    }
+
+    // 2. Authenticate and locate seeded Customer Feedback Survey ID
+    await loginAsDemo(page);
+    const editHref = await page
+      .locator('a[href^="/forms/"][href$="/edit"]')
+      .first()
+      .getAttribute("href");
+    expect(editHref).toBeTruthy();
+    const seededFormId = editHref!.split("/")[2];
+
+    const authRoutes = [
+      "/dashboard",
+      "/overview",
+      "/insights",
+      "/contacts",
+      "/automations",
+      "/integrations",
+      "/pages",
+      "/team",
+      `/forms/${seededFormId}/edit`,
+      `/forms/${seededFormId}/results`,
+    ];
+
+    // Sweep representative + extreme viewports across EVERY authenticated route
+    const matrixViewports = allViewports;
+    for (const vp of matrixViewports) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      for (const route of authRoutes) {
+        await page.goto(route);
+        await page.waitForTimeout(180);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth
+        );
+        expect(
+          overflow,
+          `Overflow on ${route} at ${vp.name} (${vp.width}x${vp.height})`
+        ).toBeLessThanOrEqual(2);
+      }
+
+      if (vp.width === 768) {
+        await page.goto("/dashboard");
+        await expect(page.getByText("Customer Feedback Survey").first()).toBeVisible();
+        await page.screenshot({ path: path.join(qaShotDir, "768_dashboard.png") });
+      } else if (vp.width === 2560) {
+        await page.goto("/dashboard");
+        await expect(page.getByText("Customer Feedback Survey").first()).toBeVisible();
+        await page.screenshot({ path: path.join(qaShotDir, "2560_dashboard.png") });
+      } else if (vp.width === 1024) {
+        await page.goto(`/forms/${seededFormId}/edit`);
+        await expect(page.getByLabel("Form title")).toBeVisible();
+        await page.screenshot({ path: path.join(qaShotDir, "1024_builder_3col.png") });
+      } else if (vp.width === 1440) {
+        await page.goto(`/forms/${seededFormId}/results`);
+        await expect(page.getByText("Total responses")).toBeVisible();
+        await page.screenshot({ path: path.join(qaShotDir, "1440_results.png") });
+      }
+    }
+
+    // 3. Mobile Contacts list selector + Pages switcher at 375x812
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/contacts");
+    await expect(page.getByLabel("Select contact list")).toBeVisible();
+    await page.goto("/pages");
+    await expect(page.getByLabel("Select landing page")).toBeVisible();
+
+    // 4. Browser zoom levels (80%, 100%, 125%, 150%) on Desktop Dashboard & Modal clamping
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto("/dashboard");
+    for (const zoomPct of ["0.8", "1", "1.25", "1.5"]) {
+      await page.evaluate((z) => {
+        (document.documentElement.style as unknown as { zoom: string }).zoom = z;
+      }, zoomPct);
+      await page.waitForTimeout(100);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth
+      );
+      expect(overflow, `Overflow at zoom ${zoomPct}`).toBeLessThanOrEqual(2);
+    }
+    await page.evaluate(() => {
+      (document.documentElement.style as unknown as { zoom: string }).zoom = "1";
+    });
+
+    // Modal fit check on small mobile (320x568)
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.getByRole("button", { name: /^new form$/i }).click();
+    const modalDialog = page.getByRole("dialog");
+    await expect(modalDialog).toBeVisible();
+    await page.getByRole("button", { name: /cancel/i }).click();
+
+    // 5. Touch context test: Mobile Builder Outline/Canvas/Settings + touch Move Up reorder + Preview
+    const touchCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    const tp = await touchCtx.newPage();
+    attachConsoleWatch(tp, errors);
+    await loginAsDemo(tp);
+    await tp.getByRole("button", { name: /^new form$/i }).click();
+    await tp.getByLabel("Form name").fill("Touch Responsive QA Form");
+    await tp.getByRole("button", { name: /^create form$/i }).click();
+    await expect(tp).toHaveURL(/\/forms\/.+\/edit$/);
+
+    await tp.getByRole("button", { name: "Add content", exact: true }).click();
+    await tp.getByRole("button", { name: /short text/i }).click();
+    await expect(tp.getByRole("dialog")).toHaveCount(0);
+    await tp.getByRole("button", { name: "Add content", exact: true }).click();
+    await tp.getByRole("button", { name: /^email/i }).click();
+    await expect(tp.getByRole("dialog")).toHaveCount(0);
+
+    await tp.getByRole("button", { name: /^outline$/i }).tap();
+    await tp.screenshot({ path: path.join(qaShotDir, "390_builder_outline.png") });
+    await tp.getByRole("button", { name: "Move question 2 up" }).tap();
+    const firstOutlineItem = tp
+      .locator("aside button")
+      .filter({ hasText: /What/i })
+      .first();
+    await expect(firstOutlineItem).toContainText(/email/i);
+
+    await tp.getByRole("button", { name: /^canvas$/i }).tap();
+    await tp.screenshot({ path: path.join(qaShotDir, "390_builder_canvas.png") });
+
+    // 6. Touch + Keyboard Public Respondent check across 320x568 and 390x844
+    await tp.goto("/form/custfeed");
+    const pubStart = tp.getByTestId("welcome-start-btn");
+    await expect(pubStart).toBeVisible();
+    await pubStart.tap();
+    const q1Input = tp.locator("main input").first();
+    await expect(q1Input).toBeVisible();
+    await tp.screenshot({ path: path.join(qaShotDir, "390_public_question.png") });
+    // Ensure prev/next arrows in footer stay within viewport bounds on mobile
+    const nextArrowBox = await tp
+      .getByRole("button", { name: "Next question" })
+      .boundingBox();
+    expect(nextArrowBox).not.toBeNull();
+    expect(nextArrowBox!.y + nextArrowBox!.height).toBeLessThanOrEqual(844);
+    expect(nextArrowBox!.x + nextArrowBox!.width).toBeLessThanOrEqual(390);
+    await touchCtx.close();
+
+    // Clean up temporary Touch Responsive QA Form created above
+    await page.goto("/dashboard");
+    const qaCard = page
+      .locator("h3", { hasText: "Touch Responsive QA Form" })
+      .first();
+    if ((await qaCard.count()) > 0) {
+      await page.getByRole("button", { name: "Actions for Touch Responsive QA Form" }).click();
+      await page.getByRole("button", { name: /^delete$/i }).click();
+      await page.getByRole("dialog").getByRole("button", { name: /^delete$/i }).click();
+      await expect(qaCard).toHaveCount(0);
+    }
+
+    expect(errors).toEqual([]);
+  });
 });

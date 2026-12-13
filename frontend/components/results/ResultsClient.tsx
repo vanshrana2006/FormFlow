@@ -251,10 +251,10 @@ export function ResultsClient({ formId }: ResultsClientProps) {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-cosmos text-[#F4F3EE]">
+    <div className="flex min-h-[100dvh] flex-col bg-cosmos text-[#F4F3EE]">
       {/* Top Header */}
-      <header className="glass-header sticky top-0 z-20 flex h-14 items-center justify-between border-b border-white/[0.09] px-4 sm:px-6">
-        <div className="flex min-w-0 items-center gap-3">
+      <header className="glass-header sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-white/[0.09] px-3 sm:px-6">
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
           <Link
             href="/dashboard"
             aria-label="Back to workspace"
@@ -284,12 +284,13 @@ export function ResultsClient({ formId }: ResultsClientProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => void loadData(true)}
             title="Refresh responses"
-            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2.5 py-1.5 text-xs font-medium text-[#CBD5E1] transition hover:border-white/30 hover:text-[#F4F3EE]"
+            aria-label="Refresh responses"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2 sm:px-2.5 py-1.5 text-xs font-medium text-[#CBD5E1] transition hover:border-white/30 hover:text-[#F4F3EE]"
           >
             <RefreshCw
               className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -299,10 +300,11 @@ export function ResultsClient({ formId }: ResultsClientProps) {
 
           <Link
             href={`/forms/${form.id}/edit`}
-            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] transition hover:border-white/30 hover:text-[#F4F3EE]"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.14] bg-[#0F0F13] px-2.5 sm:px-3 py-1.5 text-xs font-medium text-[#CBD5E1] transition hover:border-white/30 hover:text-[#F4F3EE]"
           >
             <Pencil className="h-3.5 w-3.5" />
-            <span>Edit form</span>
+            <span className="sm:hidden">Edit</span>
+            <span className="hidden sm:inline">Edit form</span>
           </Link>
 
           {form.status === "published" && form.share_id && (
@@ -328,15 +330,16 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                 setError(extractErrorMessage(err, "Could not download CSV"))
               );
             }}
-            className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#F4F3EE] px-3.5 py-1.5 text-xs font-semibold text-[#08080A] transition hover:bg-[#D4FF00]"
+            className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#F4F3EE] px-2.5 sm:px-3.5 py-1.5 text-xs font-semibold text-[#08080A] transition hover:bg-[#D4FF00]"
           >
             <Download className="h-3.5 w-3.5" />
-            <span>Export CSV</span>
+            <span className="sm:hidden">CSV</span>
+            <span className="hidden sm:inline">Export CSV</span>
           </a>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
+      <main className="mx-auto w-full max-w-6xl 2xl:max-w-7xl flex-1 p-4 sm:p-6">
         {/* Top Metrics Strip */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <MetricCard
@@ -575,7 +578,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
 
                 {/* Number Summary */}
                 {stat.type === "number" && (
-                  <div className="mt-4 grid grid-cols-3 gap-3 rounded-[4px] border border-white/[0.08] bg-[#08080A] p-3.5 text-center">
+                  <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3 rounded-[4px] border border-white/[0.08] bg-[#08080A] p-2.5 sm:p-3.5 text-center">
                     <div>
                       <p className="font-mono-tech text-[10px] font-medium uppercase text-[#8E9099]">
                         Min
@@ -664,7 +667,7 @@ export function ResultsClient({ formId }: ResultsClientProps) {
                           <span title={formatDateTime(resp.submitted_at)}>
                             {formatRelativeTime(resp.submitted_at)}
                           </span>{" "}
-                          <span className="font-mono-tech text-[10px] text-[#64656F]">
+                          <span className="font-mono-tech hidden text-[10px] text-[#64656F] sm:inline">
                             ({formatDateTime(resp.submitted_at)})
                           </span>
                         </td>

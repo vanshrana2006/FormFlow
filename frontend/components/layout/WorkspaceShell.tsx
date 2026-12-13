@@ -68,7 +68,7 @@ export function WorkspaceShell({
     workspaceName || session?.workspace_name || "Workspace";
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#08080A] text-[#F4F3EE]">
+    <div className="flex h-[100dvh] overflow-hidden bg-[#08080A] text-[#F4F3EE]">
       {/* Desktop Collapsible Sidebar */}
       <div className="hidden md:block">
         <WorkspaceSidebar
@@ -116,8 +116,8 @@ export function WorkspaceShell({
 
       {/* Main Column */}
       <main className="flex min-w-0 flex-1 flex-col overflow-hidden bg-cosmos">
-        <header className="glass-header flex h-15 shrink-0 items-center justify-between gap-3 border-b border-white/[0.09] px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
+        <header className="glass-header flex h-14 sm:h-15 shrink-0 items-center justify-between gap-2 border-b border-white/[0.09] px-3 sm:px-6">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}

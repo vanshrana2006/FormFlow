@@ -244,7 +244,7 @@ export function DashboardClient() {
       title="Forms"
       subtitle="Create conversational forms, customize branding, and track live responses"
       badge={
-        <Badge tone="info" className="tabular-nums">
+        <Badge tone="info" className="hidden tabular-nums sm:inline-flex">
           {forms.length} {forms.length === 1 ? "form" : "forms"}
         </Badge>
       }
@@ -272,8 +272,8 @@ export function DashboardClient() {
         </>
       }
     >
-      <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8">
-        <div className="mx-auto max-w-6xl space-y-6">
+      <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-8 sm:py-6">
+        <div className="mx-auto max-w-7xl 2xl:max-w-[1400px] space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
             <div>
               <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[#D4FF00]">
@@ -345,11 +345,11 @@ export function DashboardClient() {
                           )
                         : 4;
                     return (
-                      <div key={f.id} className="flex items-center gap-3 text-xs">
+                      <div key={f.id} className="flex items-center gap-2.5 sm:gap-3 text-xs">
                         <span className="font-mono-tech w-5 shrink-0 text-[10px] text-[#64656F]">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <span className="w-44 shrink-0 truncate font-medium text-[#CBD5E1] sm:w-56">
+                        <span className="w-24 shrink-0 truncate font-medium text-[#CBD5E1] sm:w-56">
                           {f.title}
                         </span>
                         <div className="h-2 flex-1 overflow-hidden rounded-[2px] bg-[#08080A] ring-1 ring-white/[0.06]">
@@ -492,7 +492,7 @@ export function DashboardClient() {
           )}
 
           {loading ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {[1, 2, 3].map((n) => (
                 <CardSkeleton key={n} />
               ))}
@@ -545,7 +545,7 @@ export function DashboardClient() {
               />
             </div>
           ) : viewMode === "grid" ? (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {forms.map((form) => (
                 <FormCard
                   key={form.id}

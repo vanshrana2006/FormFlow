@@ -216,7 +216,7 @@ export default function IntegrationsPage() {
                         </Badge>
                       </div>
 
-                      <p className="mt-3 text-xs text-[#A4A6B0]">
+                      <p className="mt-3 break-all text-xs text-[#A4A6B0]">
                         {integ.requires_external_credentials &&
                         !integ.has_credentials
                           ? "External API credentials are required before live syncing can run."
@@ -226,7 +226,7 @@ export default function IntegrationsPage() {
                       </p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-3.5">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-white/[0.08] pt-3.5">
                       <span className="font-mono-tech text-[11px] text-[#7A7B86]">
                         {integ.enabled ? "Auto-dispatch ON" : "Auto-dispatch OFF"}
                       </span>
@@ -277,7 +277,7 @@ export default function IntegrationsPage() {
           <form
             noValidate
             onSubmit={handleSave}
-            className="relative z-10 w-full max-w-md space-y-4 rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl"
+            className="relative z-10 max-h-[90dvh] w-full max-w-md space-y-4 overflow-y-auto rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-5 sm:p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <h2 className="font-display text-base font-semibold text-[#F4F3EE]">

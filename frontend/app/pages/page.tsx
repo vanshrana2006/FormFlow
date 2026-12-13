@@ -175,9 +175,43 @@ export default function LandingPagesBuilderPage() {
         </button>
       }
     >
-      <div className="flex min-h-0 flex-1 overflow-hidden">
-          {/* Pages List */}
-          <aside className="w-60 shrink-0 overflow-y-auto border-r border-white/[0.09] bg-[#08080A] p-3">
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
+          {/* Mobile & Tablet Page Switcher (< lg) */}
+          <div className="flex items-center gap-2 border-b border-white/[0.09] bg-[#08080A] px-3 py-2 lg:hidden">
+            {loading ? (
+              <Loader2 className="h-4 w-4 animate-spin text-[#D4FF00]" />
+            ) : pages.length === 0 ? (
+              <span className="text-xs text-[#8E9099]">No pages yet.</span>
+            ) : (
+              <>
+                <select
+                  aria-label="Select landing page"
+                  value={selectedId || ""}
+                  onChange={(e) => setSelectedId(e.target.value)}
+                  className="min-w-0 flex-1 rounded-[4px] border border-white/[0.12] bg-[#0F0F13] px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
+                >
+                  {pages.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.title}
+                    </option>
+                  ))}
+                </select>
+                {selectedPage && (
+                  <button
+                    type="button"
+                    onClick={() => void handleDeletePage(selectedPage.id)}
+                    aria-label={`Delete ${selectedPage.title}`}
+                    className="rounded-[4px] border border-white/[0.12] bg-[#0F0F13] p-1.5 text-[#8E9099] hover:border-[#FF3D00]/40 hover:text-[#FF6B47]"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Desktop Pages List */}
+          <aside className="hidden w-60 shrink-0 flex-col overflow-y-auto border-r border-white/[0.09] bg-[#08080A] p-3 lg:flex">
             <p className="font-mono-tech px-2 pb-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[#7A7B86]">
               Your Pages
             </p>
@@ -207,7 +241,7 @@ export default function LandingPagesBuilderPage() {
                       type="button"
                       onClick={() => void handleDeletePage(p.id)}
                       aria-label={`Delete ${p.title}`}
-                      className="opacity-0 group-hover:opacity-100 rounded p-0.5 text-[#8E9099] hover:text-[#FF6B47]"
+                      className="opacity-100 lg:opacity-0 lg:group-hover:opacity-100 rounded p-0.5 text-[#8E9099] hover:text-[#FF6B47]"
                     >
                       <Trash2 className="h-3 w-3" />
                     </button>
@@ -228,10 +262,10 @@ export default function LandingPagesBuilderPage() {
               </div>
             </div>
           ) : (
-            <div className="flex flex-1 flex-col overflow-hidden">
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:overflow-hidden">
               {/* Editor toolbar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.09] bg-[#08080A] px-5 py-2.5">
-                <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.09] bg-[#08080A] px-4 py-2.5 sm:px-5">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <input
                     type="text"
                     value={selectedPage.title}
@@ -248,7 +282,7 @@ export default function LandingPagesBuilderPage() {
                         title: selectedPage.title,
                       })
                     }
-                    className="rounded-[4px] border border-white/[0.12] bg-[#0F0F13] px-2.5 py-1 text-xs font-semibold text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
+                    className="min-w-0 max-w-full rounded-[4px] border border-white/[0.12] bg-[#0F0F13] px-2.5 py-1 text-xs font-semibold text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
                   />
                   <span className="font-mono-tech text-[11px] text-[#7A7B86]">
                     /p/{selectedPage.slug}
@@ -318,7 +352,7 @@ export default function LandingPagesBuilderPage() {
 
               <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-12">
                 {/* Block controls */}
-                <div className="space-y-4 overflow-y-auto border-r border-white/[0.09] bg-[#08080A] p-4 lg:col-span-5">
+                <div className="space-y-4 overflow-y-auto border-b border-white/[0.09] bg-[#08080A] p-4 lg:col-span-5 lg:border-b-0 lg:border-r">
                   <div>
                     <p className="font-mono-tech mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-[#7A7B86]">
                       Add Block
@@ -499,9 +533,9 @@ export default function LandingPagesBuilderPage() {
                 </div>
 
                 {/* Live Canvas Preview */}
-                <div className="bg-studio-dots flex justify-center overflow-y-auto p-6 lg:col-span-7">
+                <div className="bg-studio-dots flex justify-center overflow-y-auto p-4 sm:p-6 lg:col-span-7">
                   <div
-                    className={`w-full rounded-[6px] border border-white/[0.14] bg-[#0F0F13] p-8 transition-all ${
+                    className={`w-full rounded-[6px] border border-white/[0.14] bg-[#0F0F13] p-5 sm:p-8 transition-all ${
                       previewMobile ? "max-w-sm" : "max-w-2xl"
                     }`}
                   >

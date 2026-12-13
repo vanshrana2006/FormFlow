@@ -113,7 +113,7 @@ export function LandingUniverseClient() {
       <div className="min-h-screen overflow-x-hidden bg-[#08080A] text-[#F4F3EE]">
         {/* TOP ARCHITECTURAL HEADER */}
         <header className="glass-header fixed inset-x-0 top-0 z-50 border-b border-white/[0.12]">
-          <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8">
+          <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8">
             <Link href="/" className="group flex items-center" aria-label="FormFlow Home">
               <FormFlowLogo size="sm" surface="dark" uppercaseWordmark />
             </Link>
@@ -139,18 +139,19 @@ export function LandingUniverseClient() {
               </Link>
             </nav>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-1.5 sm:gap-2.5">
               <Link
                 href={session ? "/dashboard" : "/login"}
-                className="rounded-[3px] border border-white/[0.16] px-3.5 py-1.5 font-mono-tech text-[11px] font-medium uppercase tracking-[0.1em] text-[#F4F3EE] transition hover:border-white/[0.45]"
+                className="rounded-[3px] border border-white/[0.16] px-2.5 py-1.5 font-mono-tech text-[10px] font-medium uppercase tracking-[0.08em] text-[#F4F3EE] transition hover:border-white/[0.45] sm:px-3.5 sm:text-[11px] sm:tracking-[0.1em]"
               >
                 {session ? "Open Studio" : "Sign in"}
               </Link>
               <Link
                 href={primaryCtaHref}
-                className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#F4F3EE] px-3.5 py-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.1em] text-[#08080A] transition hover:bg-[#D4FF00]"
+                className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#F4F3EE] px-2.5 py-1.5 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.08em] text-[#08080A] transition hover:bg-[#D4FF00] sm:px-3.5 sm:text-[11px] sm:tracking-[0.1em]"
               >
-                <span>Start Creating</span>
+                <span className="sm:hidden">Create</span>
+                <span className="hidden sm:inline">Start Creating</span>
                 <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
@@ -160,7 +161,7 @@ export function LandingUniverseClient() {
         {/* SECTION 1 — EDITORIAL WEBGL HERO */}
         <section
           id="hero"
-          className="relative flex min-h-screen flex-col justify-between border-b border-white/[0.12] pt-14"
+          className="relative flex min-h-[100dvh] flex-col justify-between border-b border-white/[0.12] pt-14"
         >
           {/* Full-bleed GLSL Contour Shader + Spline Field */}
           <div className="absolute inset-0 z-0">
@@ -183,8 +184,8 @@ export function LandingUniverseClient() {
             </span>
           </div>
 
-          <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 py-12 sm:px-8 sm:py-16">
-            <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#8E8E98]">
+          <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-4 py-8 sm:px-8 sm:py-14">
+            <div className="flex items-center justify-between font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#8E8E98]">
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 bg-[#D4FF00]" />
                 <span>FF-001 / RESPONSE ARCHITECTURE</span>
@@ -192,10 +193,10 @@ export function LandingUniverseClient() {
               <span className="hidden sm:inline">21 FIELDS · LOGIC · LIVE ANALYTICS</span>
             </div>
 
-            <div className="my-auto py-10">
+            <div className="my-auto py-6 sm:py-10">
               <MotionText
                 as="h1"
-                className="font-display max-w-5xl text-[clamp(3.1rem,8vw,7.3rem)] font-medium leading-[0.94] tracking-[-0.045em] text-[#F4F3EE]"
+                className="font-display max-w-5xl text-[clamp(2.2rem,7.6vw,7.2rem)] font-medium leading-[0.95] tracking-[-0.045em] text-[#F4F3EE]"
               >
                 Forms are just
                 <br />
@@ -221,28 +222,28 @@ export function LandingUniverseClient() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 border-t border-white/[0.1] pt-4 font-mono-tech lg:col-span-6 lg:border-t-0 lg:pt-0">
+              <div className="grid grid-cols-3 gap-2.5 border-t border-white/[0.1] pt-4 font-mono-tech sm:gap-4 lg:col-span-6 lg:border-t-0 lg:pt-0">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#71717A]">
+                  <p className="text-[10px] uppercase tracking-[0.12em] text-[#71717A] sm:tracking-[0.14em]">
                     01 / Blocks
                   </p>
-                  <p className="font-display mt-1 text-2xl font-semibold text-[#F4F3EE] tabular-nums">
+                  <p className="font-display mt-1 text-lg font-semibold text-[#F4F3EE] tabular-nums sm:text-2xl">
                     21
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#71717A]">
+                  <p className="text-[10px] uppercase tracking-[0.12em] text-[#71717A] sm:tracking-[0.14em]">
                     02 / Atlas
                   </p>
-                  <p className="font-display mt-1 text-2xl font-semibold text-[#D4FF00] tabular-nums">
+                  <p className="font-display mt-1 text-lg font-semibold text-[#D4FF00] tabular-nums sm:text-2xl">
                     4 Stages
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[#71717A]">
+                  <p className="text-[10px] uppercase tracking-[0.12em] text-[#71717A] sm:tracking-[0.14em]">
                     03 / Engine
                   </p>
-                  <p className="font-display mt-1 text-2xl font-semibold text-[#2B59FF] tabular-nums">
+                  <p className="font-display mt-1 text-lg font-semibold text-[#2B59FF] tabular-nums sm:text-2xl">
                     Live SQL
                   </p>
                 </div>
@@ -334,7 +335,7 @@ export function LandingUniverseClient() {
                 </p>
                 <MotionText
                   as="h2"
-                  className="font-display mt-3 text-3xl font-medium tracking-[-0.03em] text-[#F4F3EE] sm:text-5xl"
+                  className="font-display mt-3 text-2xl font-medium tracking-[-0.03em] text-[#F4F3EE] sm:text-5xl"
                 >
                   CREATE → EXPERIENCE → CONNECT → UNDERSTAND
                 </MotionText>
@@ -349,7 +350,7 @@ export function LandingUniverseClient() {
             <div
               role="tablist"
               aria-label="FormFlow 3D Destinations"
-              className="mt-8 grid grid-cols-2 border border-white/[0.14] bg-[#08080A] sm:grid-cols-4"
+              className="mt-8 grid grid-cols-2 gap-px border border-white/[0.14] bg-white/[0.14] sm:grid-cols-4"
             >
               {WORLD_DESTINATIONS.map((dest) => {
                 const isSelected = dest.id === selectedDest;
@@ -360,10 +361,10 @@ export function LandingUniverseClient() {
                     aria-selected={isSelected}
                     type="button"
                     onClick={() => setSelectedDest(dest.id)}
-                    className={`flex items-center justify-between border-b border-r border-white/[0.12] px-4 py-3.5 text-left font-mono-tech text-xs transition last:border-r-0 sm:border-b-0 ${
+                    className={`flex items-center justify-between px-3 py-3 text-left font-mono-tech text-[11px] transition sm:px-4 sm:py-3.5 sm:text-xs ${
                       isSelected
                         ? "bg-[#F4F3EE] font-semibold text-[#08080A]"
-                        : "text-[#A1A1AA] hover:bg-white/[0.04] hover:text-[#F4F3EE]"
+                        : "bg-[#08080A] text-[#A1A1AA] hover:bg-[#111116] hover:text-[#F4F3EE]"
                     }`}
                   >
                     <span>

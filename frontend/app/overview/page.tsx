@@ -150,7 +150,7 @@ export default function OverviewPage() {
       }
     >
       <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8">
-        <div className="mx-auto max-w-6xl space-y-6">
+        <div className="mx-auto max-w-7xl 2xl:max-w-[1400px] space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4 rounded-[6px] border border-white/[0.12] bg-[#0F0F13] px-6 py-5">
             <div>
               <p className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.18em] text-[#D4FF00]">
@@ -268,7 +268,7 @@ export default function OverviewPage() {
                     {forms.slice(0, 5).map((form) => (
                       <div
                         key={form.id}
-                        className="flex items-center justify-between gap-3 px-5 py-3.5 transition hover:bg-white/[0.03]"
+                        className="flex flex-col items-start justify-between gap-2.5 px-4 sm:px-5 py-3.5 transition hover:bg-white/[0.03] sm:flex-row sm:items-center"
                       >
                         <div className="min-w-0 flex-1">
                           <Link
@@ -324,7 +324,8 @@ export default function OverviewPage() {
                         No submissions recorded in the past 30 days.
                       </div>
                     ) : (
-                      <div className="mt-5 flex h-32 items-end gap-2 border-b border-white/[0.08] pb-2">
+                      <div className="mt-5 overflow-x-auto pb-1">
+                        <div className="flex h-32 min-w-[260px] items-end gap-2 border-b border-white/[0.08] pb-2">
                         {insights.daily_trend.map((pt, i) => {
                           const h = Math.max(
                             10,
@@ -355,6 +356,7 @@ export default function OverviewPage() {
                             </div>
                           );
                         })}
+                        </div>
                       </div>
                     )}
                   </Card>

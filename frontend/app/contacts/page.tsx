@@ -295,7 +295,41 @@ export default function ContactsPage() {
           </aside>
 
           {/* Contacts Table */}
-          <div className="flex-1 overflow-y-auto p-6">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+            {/* Mobile & Tablet Contact List Switcher */}
+            <div className="mb-4 flex flex-wrap items-center gap-2 rounded-[6px] border border-white/[0.09] bg-[#0F0F13] p-3 lg:hidden">
+              <select
+                value={selectedListId}
+                onChange={(e) => setSelectedListId(e.target.value)}
+                aria-label="Select contact list"
+                className="min-w-0 flex-1 rounded-[4px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1.5 text-xs font-medium text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
+              >
+                <option value="">All Contacts</option>
+                {lists.map((lst) => (
+                  <option key={lst.id} value={lst.id}>
+                    {lst.name} ({lst.member_count})
+                  </option>
+                ))}
+              </select>
+              <form onSubmit={handleCreateList} className="flex flex-1 min-w-[180px] gap-1.5">
+                <input
+                  type="text"
+                  value={newListName}
+                  onChange={(e) => setNewListName(e.target.value)}
+                  placeholder="New list name..."
+                  aria-label="New mobile contact list name"
+                  className="min-w-0 flex-1 rounded-[4px] border border-white/[0.12] bg-[#08080A] px-2.5 py-1.5 text-xs text-[#F4F3EE] outline-none focus:border-[#D4FF00]"
+                />
+                <button
+                  type="submit"
+                  aria-label="Create mobile contact list"
+                  className="rounded-[4px] bg-[#F4F3EE] px-2.5 py-1.5 text-[#08080A] hover:bg-[#D4FF00]"
+                >
+                  <FolderPlus className="h-3.5 w-3.5" />
+                </button>
+              </form>
+            </div>
+
             <div className="mb-4 flex flex-wrap items-center gap-3">
               <div className="relative w-full max-w-xs">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64656F]" />
@@ -417,7 +451,7 @@ export default function ContactsPage() {
           />
           <form
             onSubmit={handleSaveContact}
-            className="relative z-10 w-full max-w-md space-y-4 rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl"
+            className="relative z-10 max-h-[90dvh] w-full max-w-md space-y-4 overflow-y-auto rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-5 sm:p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <h2 className="font-display text-base font-semibold text-[#F4F3EE]">
@@ -445,7 +479,7 @@ export default function ContactsPage() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                   First name
@@ -470,7 +504,7 @@ export default function ContactsPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className="font-mono-tech mb-1 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A4A6B0]">
                   Phone

@@ -413,7 +413,7 @@ export function ConversationalFormPlayer({
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
-      className={`relative flex min-h-screen w-full flex-col justify-between overflow-hidden ${fontClass}`}
+      className={`relative flex min-h-[100dvh] w-full flex-col justify-between overflow-x-hidden pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] ${fontClass}`}
     >
       {/* Top Progress Bar */}
       {showProgressBar && (
@@ -431,7 +431,7 @@ export function ConversationalFormPlayer({
       )}
 
       {/* Top Bar */}
-      <header className="relative z-20 flex items-center justify-between px-6 py-4">
+      <header className="relative z-20 flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4">
         <div className="flex min-w-0 items-center gap-3">
           {theme?.logo_url && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -456,24 +456,24 @@ export function ConversationalFormPlayer({
         <div className="flex items-center gap-2">
           {mode === "preview" && (
             <>
-              <span className="font-mono-tech rounded-[3px] border border-[#111113]/20 bg-[#F4F3EE] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#111113]">
+              <span className="font-mono-tech hidden rounded-[3px] border border-[#111113]/20 bg-[#F4F3EE] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#111113] sm:inline-flex">
                 Live Preview
               </span>
               <button
                 type="button"
                 onClick={handleResetPreview}
                 title="Restart preview"
-                className="inline-flex items-center gap-1 rounded-[4px] border border-[#111113]/20 bg-[#F4F3EE] px-2.5 py-1 text-xs font-medium text-[#111113] transition hover:bg-white"
+                className="inline-flex items-center gap-1 rounded-[4px] border border-[#111113]/20 bg-[#F4F3EE] px-2.5 py-1.5 text-xs font-medium text-[#111113] transition hover:bg-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                <span>Restart</span>
+                <span className="hidden xs:inline sm:inline">Restart</span>
               </button>
               {onClosePreview && (
                 <button
                   type="button"
                   onClick={onClosePreview}
                   aria-label="Close preview"
-                  className="inline-flex items-center gap-1 rounded-[4px] bg-[#111113] px-3 py-1 text-xs font-medium text-[#F4F3EE] transition hover:bg-black"
+                  className="inline-flex items-center gap-1 rounded-[4px] bg-[#111113] px-2.5 sm:px-3 py-1.5 text-xs font-medium text-[#F4F3EE] transition hover:bg-black"
                 >
                   <X className="h-3.5 w-3.5" />
                   <span>Exit preview</span>
@@ -491,7 +491,7 @@ export function ConversationalFormPlayer({
 
       {/* Main Conversational Stage */}
       <main
-        className={`mx-auto flex w-full ${widthClass} flex-1 flex-col justify-center px-6 py-12 ${alignClass}`}
+        className={`mx-auto flex w-full ${widthClass} flex-1 flex-col justify-center px-4 py-6 sm:px-6 sm:py-12 ${alignClass}`}
       >
         {totalQuestions === 0 ? (
           <div className="text-center">
@@ -575,7 +575,7 @@ export function ConversationalFormPlayer({
                 {totalQuestions === 1 ? "QUESTION" : "QUESTIONS"} · INTERACTIVE FLOW
               </span>
             </div>
-            <h1 className="font-display text-3xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
+            <h1 className="font-display break-words text-2xl font-semibold leading-tight tracking-[-0.025em] sm:text-4xl">
               {form.welcome_screen?.title || form.title}
             </h1>
             {(form.welcome_screen?.description || form.description) && (
@@ -633,7 +633,7 @@ export function ConversationalFormPlayer({
                 )}
 
                 <div className="min-w-0 flex-1">
-                  <h2 className={`${titleSizeClass} font-medium leading-snug`}>
+                  <h2 className={`${titleSizeClass} break-words font-medium leading-snug`}>
                     {currentQuestion.title}
                     {currentQuestion.required && (
                       <span className="ml-1 text-rose-500" aria-label="required">
@@ -644,7 +644,7 @@ export function ConversationalFormPlayer({
 
                   {currentQuestion.description && (
                     <p
-                      className="mt-2 text-base leading-relaxed sm:text-lg"
+                      className="mt-2 break-words text-sm leading-relaxed sm:text-lg"
                       style={{ color: mutedInk }}
                     >
                       {currentQuestion.description}
@@ -654,7 +654,7 @@ export function ConversationalFormPlayer({
               </div>
 
               {/* Answer Input */}
-              <div className={`mt-7 ${showQuestionNumbers ? "pl-7" : ""}`}>
+              <div className={`mt-5 sm:mt-7 ${showQuestionNumbers ? "pl-0 sm:pl-7" : ""}`}>
                 <QuestionAnswerInput
                   question={currentQuestion}
                   value={answers[currentQuestion.id]}
@@ -723,7 +723,7 @@ export function ConversationalFormPlayer({
       </main>
 
       {/* Bottom Navigation Controls */}
-      <footer className="relative z-20 flex items-center justify-between px-6 py-4">
+      <footer className="relative z-20 flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4">
         <div className="inline-flex items-center gap-1.5 text-xs" style={{ color: mutedInk }}>
           <FormFlowMark
             size="xs"
@@ -745,7 +745,7 @@ export function ConversationalFormPlayer({
               aria-label="Previous question"
               title="Previous question (Arrow Up)"
               style={{ color: ink }}
-              className="flex h-8 w-8 items-center justify-center border-r border-current/15 transition hover:bg-black/10 disabled:opacity-35"
+              className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center border-r border-current/15 transition hover:bg-black/10 disabled:opacity-35"
             >
               <ArrowUp className="h-4 w-4" />
             </button>
@@ -756,7 +756,7 @@ export function ConversationalFormPlayer({
               aria-label="Next question"
               title="Next question (Arrow Down)"
               style={{ color: ink }}
-              className="flex h-8 w-8 items-center justify-center transition hover:bg-black/10 disabled:opacity-35"
+              className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center transition hover:bg-black/10 disabled:opacity-35"
             >
               <ArrowDown className="h-4 w-4" />
             </button>

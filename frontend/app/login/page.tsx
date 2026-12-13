@@ -207,7 +207,7 @@ export default function LoginPage() {
   const strength = getPasswordStrength(password);
 
   return (
-    <div className="grid min-h-screen bg-[#08080A] text-[#F4F3EE] lg:grid-cols-12">
+    <div className="grid min-h-[100dvh] bg-[#08080A] text-[#F4F3EE] lg:grid-cols-12">
       {/* Left Architectural Studio Showcase */}
       <div className="bg-studio-dots relative hidden flex-col justify-between overflow-hidden border-r border-white/[0.09] bg-[#08080A] p-12 text-[#F4F3EE] lg:col-span-5 lg:flex">
         <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-6">
@@ -286,8 +286,8 @@ export default function LoginPage() {
       </div>
 
       {/* Right Interactive Auth Surface */}
-      <div className="bg-cosmos flex flex-col items-center justify-center px-4 py-10 sm:px-8 lg:col-span-7">
-        <GlassPanel glow className="w-full max-w-md border-white/[0.14] bg-[#0F0F13] p-7 sm:p-8">
+      <div className="bg-cosmos flex flex-col items-center justify-center px-3 py-8 sm:px-8 sm:py-10 lg:col-span-7">
+        <GlassPanel glow className="w-full max-w-md border-white/[0.14] bg-[#0F0F13] p-5 sm:p-8">
           <div className="mb-6 flex items-center justify-between lg:hidden">
             <Link href="/" className="group flex items-center" aria-label="FormFlow Home">
               <FormFlowLogo size="md" surface="dark" />

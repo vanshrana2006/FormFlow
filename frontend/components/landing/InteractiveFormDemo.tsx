@@ -59,9 +59,9 @@ export function InteractiveFormDemo() {
   };
 
   return (
-    <div className="border border-[#111113] bg-white text-[#111113] shadow-[12px_12px_0px_#111113]">
+    <div className="border border-[#111113] bg-white text-[#111113] shadow-[6px_6px_0px_#111113] sm:shadow-[12px_12px_0px_#111113]">
       {/* Instrument Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#111113]/15 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#111113]/15 px-4 py-3 sm:gap-3 sm:px-6 sm:py-4">
         <div className="flex items-center gap-2.5 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#52525B]">
           <span className="inline-block h-2 w-2 bg-[#2B59FF]" />
           <span>Interactive Instrument Sandbox</span>
@@ -90,7 +90,7 @@ export function InteractiveFormDemo() {
         />
       </div>
 
-      <div className="p-6 sm:p-10">
+      <div className="p-4 sm:p-10">
         <AnimatePresence mode="wait">
           {done ? (
             <motion.div

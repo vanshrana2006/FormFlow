@@ -59,7 +59,7 @@ export function ConfirmDialog({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.14 }}
-            className="relative z-10 w-full max-w-md rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-6 shadow-2xl"
+            className="relative z-10 max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-[6px] border border-white/[0.16] bg-[#0F0F13] p-5 sm:p-6 shadow-2xl"
           >
             <button
               type="button"

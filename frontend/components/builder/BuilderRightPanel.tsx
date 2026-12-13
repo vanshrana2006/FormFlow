@@ -68,7 +68,7 @@ export function BuilderRightPanel({
 
   if (selectedWelcome) {
     return (
-      <aside className="flex h-full w-72 shrink-0 flex-col border-l border-white/[0.09] bg-[#08080A]">
+      <aside className="flex h-full w-full lg:w-68 xl:w-80 shrink-0 flex-col border-l border-white/[0.09] bg-[#08080A]">
         <div className="border-b border-white/[0.09] px-4 py-3">
           <h2 className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[#8E9099]">
             Welcome screen
@@ -124,7 +124,7 @@ export function BuilderRightPanel({
 
   if (selectedEnding) {
     return (
-      <aside className="flex h-full w-72 shrink-0 flex-col border-l border-white/[0.09] bg-[#08080A]">
+      <aside className="flex h-full w-full lg:w-68 xl:w-80 shrink-0 flex-col border-l border-white/[0.09] bg-[#08080A]">
         <div className="border-b border-white/[0.09] px-4 py-3">
           <h2 className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[#8E9099]">
             Ending settings
@@ -173,7 +173,7 @@ export function BuilderRightPanel({
 
   if (!selectedQuestion) {
     return (
-      <aside className="flex h-full w-72 shrink-0 flex-col border-l border-white/[0.09] bg-[#08080A] p-4">
+      <aside className="flex h-full w-full lg:w-68 xl:w-80 shrink-0 flex-col border-l border-white/[0.09] bg-[#08080A] p-4">
         <p className="text-xs text-[#8E9099]">
           Select a question on the left to configure its type, validation, and
           options.
@@ -242,7 +242,7 @@ export function BuilderRightPanel({
   );
 
   return (
-    <aside className="flex h-full w-72 shrink-0 flex-col border-l border-white/[0.09] bg-[#08080A]">
+    <aside className="flex h-full w-full lg:w-68 xl:w-80 shrink-0 flex-col border-l border-white/[0.09] bg-[#08080A]">
       <div className="border-b border-white/[0.09] px-4 py-3">
         <h2 className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[#8E9099]">
           Inspector

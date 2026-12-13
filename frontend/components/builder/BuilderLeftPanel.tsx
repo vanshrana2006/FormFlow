@@ -19,6 +19,8 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import {
+  ArrowDown,
+  ArrowUp,
   Copy,
   FilePlus2,
   GripVertical,
@@ -33,8 +35,11 @@ import type { FormPage, Question } from "@/types/form";
 interface SortableQuestionRowProps {
   question: Question;
   index: number;
+  totalCount: number;
   selected: boolean;
   onSelect: () => void;
+  onMoveUp: () => void;
+  onMoveDown: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
 }
@@ -42,8 +47,11 @@ interface SortableQuestionRowProps {
 function SortableQuestionRow({
   question,
   index,
+  totalCount,
   selected,
   onSelect,
+  onMoveUp,
+  onMoveDown,
   onDuplicate,
   onDelete,
 }: SortableQuestionRowProps) {
@@ -77,7 +85,7 @@ function SortableQuestionRow({
         {...attributes}
         {...listeners}
         aria-label={`Reorder question ${index + 1}`}
-        className="cursor-grab rounded p-0.5 text-[#64656F] opacity-60 transition hover:bg-white/[0.08] hover:text-[#F4F3EE] group-hover:opacity-100 active:cursor-grabbing"
+        className="touch-none cursor-grab rounded p-1 text-[#64656F] opacity-75 transition hover:bg-white/[0.08] hover:text-[#F4F3EE] group-hover:opacity-100 active:cursor-grabbing"
       >
         <GripVertical className="h-3.5 w-3.5" />
       </button>
@@ -93,7 +101,33 @@ function SortableQuestionRow({
         </span>
       </button>
 
-      <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
+      <div className="flex shrink-0 items-center gap-0.5 opacity-100 transition lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onMoveUp();
+          }}
+          disabled={index === 0}
+          title="Move question up"
+          aria-label={`Move question ${index + 1} up`}
+          className="rounded p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE] disabled:opacity-25 lg:hidden"
+        >
+          <ArrowUp className="h-3.5 w-3.5" />
+        </button>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onMoveDown();
+          }}
+          disabled={index >= totalCount - 1}
+          title="Move question down"
+          aria-label={`Move question ${index + 1} down`}
+          className="rounded p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE] disabled:opacity-25 lg:hidden"
+        >
+          <ArrowDown className="h-3.5 w-3.5" />
+        </button>
         <button
           type="button"
           onClick={(e) => {
@@ -102,7 +136,7 @@ function SortableQuestionRow({
           }}
           title="Duplicate question"
           aria-label={`Duplicate question ${index + 1}`}
-          className="rounded p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
+          className="rounded p-1.5 sm:p-1 text-[#8E9099] hover:bg-white/[0.08] hover:text-[#F4F3EE]"
         >
           <Copy className="h-3 w-3" />
         </button>
@@ -114,7 +148,7 @@ function SortableQuestionRow({
           }}
           title="Delete question"
           aria-label={`Delete question ${index + 1}`}
-          className="rounded p-1 text-[#8E9099] hover:bg-[#FF3D00]/20 hover:text-[#FF6B47]"
+          className="rounded p-1.5 sm:p-1 text-[#8E9099] hover:bg-[#FF3D00]/20 hover:text-[#FF6B47]"
         >
           <Trash2 className="h-3 w-3" />
         </button>
@@ -178,12 +212,19 @@ export function BuilderLeftPanel({
     onReorder(reordered.map((q) => q.id));
   };
 
+  const handleStepMove = (index: number, delta: -1 | 1) => {
+    const targetIdx = index + delta;
+    if (targetIdx < 0 || targetIdx >= questions.length) return;
+    const reordered = arrayMove(questions, index, targetIdx);
+    onReorder(reordered.map((q) => q.id));
+  };
+
   const sortedPages = [...pages].sort((a, b) => a.position - b.position);
   const hasMultiplePages = sortedPages.length > 1;
   const globalIndexById = new Map(questions.map((q, i) => [q.id, i]));
 
   return (
-    <aside className="flex h-full w-68 shrink-0 flex-col border-r border-white/[0.09] bg-[#08080A]">
+    <aside className="flex h-full w-full lg:w-60 xl:w-68 shrink-0 flex-col border-r border-white/[0.09] bg-[#08080A]">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-white/[0.09] px-4 py-3">
         <span className="font-mono-tech text-[10px] font-medium uppercase tracking-[0.16em] text-[#8E9099]">
@@ -341,17 +382,23 @@ export function BuilderLeftPanel({
                             Empty page
                           </p>
                         ) : (
-                          pageQuestions.map((question) => (
-                            <SortableQuestionRow
-                              key={question.id}
-                              question={question}
-                              index={globalIndexById.get(question.id) ?? 0}
-                              selected={selectedId === question.id}
-                              onSelect={() => onSelectQuestion(question.id)}
-                              onDuplicate={() => onDuplicateQuestion(question)}
-                              onDelete={() => onDeleteQuestion(question)}
-                            />
-                          ))
+                          pageQuestions.map((question) => {
+                            const gIdx = globalIndexById.get(question.id) ?? 0;
+                            return (
+                              <SortableQuestionRow
+                                key={question.id}
+                                question={question}
+                                index={gIdx}
+                                totalCount={questions.length}
+                                selected={selectedId === question.id}
+                                onSelect={() => onSelectQuestion(question.id)}
+                                onMoveUp={() => handleStepMove(gIdx, -1)}
+                                onMoveDown={() => handleStepMove(gIdx, 1)}
+                                onDuplicate={() => onDuplicateQuestion(question)}
+                                onDelete={() => onDeleteQuestion(question)}
+                              />
+                            );
+                          })
                         )}
                       </div>
                     );
@@ -364,8 +411,11 @@ export function BuilderLeftPanel({
                       key={question.id}
                       question={question}
                       index={idx}
+                      totalCount={questions.length}
                       selected={selectedId === question.id}
                       onSelect={() => onSelectQuestion(question.id)}
+                      onMoveUp={() => handleStepMove(idx, -1)}
+                      onMoveDown={() => handleStepMove(idx, 1)}
                       onDuplicate={() => onDuplicateQuestion(question)}
                       onDelete={() => onDeleteQuestion(question)}
                     />
