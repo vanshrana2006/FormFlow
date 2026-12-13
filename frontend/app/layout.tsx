@@ -5,9 +5,9 @@ import { MotionAccessibilityProvider } from "@/components/common/MotionAccessibi
 import { ToastProvider } from "@/components/common/ToastProvider";
 
 export const metadata: Metadata = {
-  title: "FormFlow — Conversational Form Builder",
+  title: "FormFlow — Immersive 3D Conversational Form Platform",
   description:
-    "Create conversational forms, collect responses, and analyze results with FormFlow.",
+    "Create extraordinary conversational experiences, collect meaningful responses, and visualize real-time analytics in FormFlow.",
 };
 
 export default function RootLayout({
@@ -16,8 +16,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-[#F5F6FA] text-[#171923] antialiased">
+    <html lang="en" className="dark">
+      <body className="min-h-screen bg-[#05050A] text-[#F8FAFC] antialiased">
         <MotionAccessibilityProvider>
           <ToastProvider>
             <AuthProvider>{children}</AuthProvider>

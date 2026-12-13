@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
@@ -17,6 +18,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { GlassPanel } from "@/components/common/GlassPanel";
 import { useToast } from "@/components/common/ToastProvider";
 import { extractErrorMessage } from "@/lib/api";
 import { authService } from "@/services/authService";
@@ -33,16 +35,16 @@ function getPasswordStrength(pw: string): {
   label: string;
   color: string;
 } {
-  if (!pw) return { score: 0, label: "", color: "bg-[#E6E4DE]" };
+  if (!pw) return { score: 0, label: "", color: "bg-white/15" };
   let score = 0;
   if (pw.length >= 6) score += 1;
   if (pw.length >= 10) score += 1;
   if (/[A-Z]/.test(pw) && /[0-9]/.test(pw)) score += 1;
   if (/[^A-Za-z0-9]/.test(pw)) score += 1;
   if (score <= 1) return { score: 1, label: "Weak", color: "bg-rose-500" };
-  if (score === 2) return { score: 2, label: "Fair", color: "bg-amber-500" };
-  if (score === 3) return { score: 3, label: "Good", color: "bg-[#0445AF]" };
-  return { score: 4, label: "Strong", color: "bg-emerald-600" };
+  if (score === 2) return { score: 2, label: "Fair", color: "bg-amber-400" };
+  if (score === 3) return { score: 3, label: "Good", color: "bg-[#38BDF8]" };
+  return { score: 4, label: "Strong", color: "bg-emerald-400" };
 }
 
 export default function LoginPage() {
@@ -58,7 +60,6 @@ export default function LoginPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  // OTP Forgot-Password state
   const [otp, setOtp] = useState("");
   const [devOtpPreview, setDevOtpPreview] = useState<string | null>(null);
   const [deliveryMode, setDeliveryMode] = useState<string | null>(null);
@@ -114,7 +115,7 @@ export default function LoginPage() {
         mode === "login" ? "Welcome back!" : "Workspace ready",
         "success"
       );
-      router.push("/");
+      router.push("/dashboard");
     } catch (err) {
       setError(extractErrorMessage(err, "Authentication failed"));
     } finally {
@@ -177,7 +178,7 @@ export default function LoginPage() {
       });
       setSession(sess);
       showToast("Password reset & signed in", "success");
-      router.push("/");
+      router.push("/dashboard");
     } catch (err) {
       setError(extractErrorMessage(err, "Could not reset password"));
     } finally {
@@ -195,7 +196,7 @@ export default function LoginPage() {
       );
       setSession(sess);
       showToast("Signed in as Creator Admin", "success");
-      router.push("/");
+      router.push("/dashboard");
     } catch (err) {
       setError(extractErrorMessage(err, "Demo sign in failed"));
     } finally {
@@ -206,38 +207,46 @@ export default function LoginPage() {
   const strength = getPasswordStrength(password);
 
   return (
-    <div className="grid min-h-screen bg-[#F6F6F4] lg:grid-cols-12">
-      {/* Editorial Brand Showcase Panel */}
-      <div className="relative hidden flex-col justify-between overflow-hidden bg-[#141413] p-12 text-white lg:col-span-5 lg:flex">
+    <div className="grid min-h-screen bg-cosmos text-[#F8FAFC] lg:grid-cols-12">
+      {/* Left Cosmic Showcase */}
+      <div className="relative hidden flex-col justify-between overflow-hidden border-r border-white/[0.08] bg-[#060711] p-12 text-white lg:col-span-5 lg:flex">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
+          className="pointer-events-none absolute -left-24 top-12 h-80 w-80 rounded-full bg-[#7C3AED]/25 blur-[110px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-0 h-80 w-80 rounded-full bg-[#38BDF8]/20 blur-[110px]"
         />
 
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#141413]">
-            <Layers className="h-5 w-5" />
-          </div>
-          <div>
-            <span className="text-lg font-semibold tracking-tight">
-              FormFlow
-            </span>
-            <p className="text-xs text-white/60">Conversational Forms &amp; Workflows</p>
-          </div>
+        <div className="relative z-10 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-gradient-to-br from-[#7C3AED] to-[#3B82F6] text-white shadow-[0_0_24px_-4px_rgba(124,58,237,0.75)]">
+              <Layers className="h-5 w-5" />
+            </div>
+            <div>
+              <span className="text-lg font-semibold tracking-tight">
+                FormFlow
+              </span>
+              <p className="text-xs text-[#94A3B8]">
+                3D Conversational Studio
+              </p>
+            </div>
+          </Link>
+          <Link
+            href="/"
+            className="text-xs font-medium text-[#94A3B8] transition hover:text-white"
+          >
+            Back to Universe
+          </Link>
         </div>
 
-        {/* Live Conversational Card Illustration */}
         <div className="relative z-10 my-10">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-white/50">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#38BDF8]">
             Respondent Experience
           </p>
-          <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-6 backdrop-blur-md">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#93C5FD]">
+          <GlassPanel glow tone="violet" className="p-6">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#C4B5FD]">
               <span>1</span>
               <ArrowRight className="h-3 w-3" />
               <span>Customer Pulse</span>
@@ -246,63 +255,67 @@ export default function LoginPage() {
               How effortless was setting up your workflow today?
             </h2>
             <div className="mt-4 space-y-2">
-              {["Effortless — shipped in minutes", "Smooth with minor tweaks"].map(
-                (choice, i) => (
-                  <div
-                    key={choice}
-                    className={`flex items-center gap-3 rounded-lg border px-3 py-2 text-xs ${
-                      i === 0
-                        ? "border-white/50 bg-white/15 text-white"
-                        : "border-white/10 bg-white/[0.03] text-white/70"
-                    }`}
-                  >
-                    <span className="flex h-5 w-5 items-center justify-center rounded border border-white/25 text-[10px] font-bold">
-                      {i === 0 ? "A" : "B"}
-                    </span>
-                    <span>{choice}</span>
-                  </div>
-                )
-              )}
+              {[
+                "Effortless — shipped in minutes",
+                "Smooth with minor tweaks",
+              ].map((choice, i) => (
+                <div
+                  key={choice}
+                  className={`flex items-center gap-3 rounded-xl border px-3 py-2 text-xs ${
+                    i === 0
+                      ? "border-[#8B5CF6]/60 bg-[#8B5CF6]/20 text-white"
+                      : "border-white/10 bg-white/[0.03] text-[#CBD5E1]"
+                  }`}
+                >
+                  <span className="flex h-5 w-5 items-center justify-center rounded border border-white/25 text-[10px] font-bold">
+                    {i === 0 ? "A" : "B"}
+                  </span>
+                  <span>{choice}</span>
+                </div>
+              ))}
             </div>
-          </div>
+          </GlassPanel>
         </div>
 
-        <div className="relative z-10 space-y-3 border-t border-white/10 pt-6 text-xs text-white/70">
-          <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+        <div className="relative z-10 space-y-2 text-xs text-[#94A3B8]">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
             <span>Multi-page conversational builder with live logic jumps</span>
           </div>
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck className="h-4 w-4 text-[#93C5FD]" />
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="h-3.5 w-3.5 text-[#38BDF8]" />
             <span>Isolated workspaces with role-based permissions &amp; OTP recovery</span>
           </div>
         </div>
       </div>
 
-      {/* Interactive Authentication Workspace */}
+      {/* Right Interactive Auth Surface */}
       <div className="flex flex-col items-center justify-center px-4 py-10 sm:px-8 lg:col-span-7">
-        <div className="w-full max-w-md rounded-2xl border border-[#E6E4DE] bg-white p-7 shadow-[0_12px_40px_-16px_rgba(20,20,19,0.12)] sm:p-8">
-          {/* Mobile Brand Header */}
-          <div className="mb-6 flex items-center gap-2.5 lg:hidden">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#141413] text-white">
-              <Layers className="h-4 w-4" />
-            </div>
-            <span className="text-base font-semibold tracking-tight text-[#141413]">
-              FormFlow
-            </span>
+        <GlassPanel glow className="w-full max-w-md p-7 sm:p-8">
+          <div className="mb-6 flex items-center justify-between lg:hidden">
+            <Link href="/" className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C3AED] to-[#3B82F6] text-white">
+                <Layers className="h-4 w-4" />
+              </div>
+              <span className="text-base font-semibold tracking-tight text-white">
+                FormFlow
+              </span>
+            </Link>
+            <Link href="/" className="text-xs text-[#94A3B8] hover:text-white">
+              3D Home
+            </Link>
           </div>
 
-          {/* Login / Register Segmented Tabs */}
           {(mode === "login" || mode === "register") && (
             <>
-              <div className="mb-6 grid grid-cols-2 rounded-xl bg-[#F1F0EC] p-1">
+              <div className="mb-6 grid grid-cols-2 rounded-xl border border-white/[0.08] bg-white/[0.04] p-1">
                 <button
                   type="button"
                   onClick={() => switchMode("login")}
                   className={`rounded-lg py-2 text-xs font-semibold transition ${
                     mode === "login"
-                      ? "bg-white text-[#141413] shadow-2xs"
-                      : "text-[#585852] hover:text-[#141413]"
+                      ? "bg-[#8B5CF6]/25 text-white ring-1 ring-[#8B5CF6]/45"
+                      : "text-[#94A3B8] hover:text-white"
                   }`}
                 >
                   Sign in
@@ -312,8 +325,8 @@ export default function LoginPage() {
                   onClick={() => switchMode("register")}
                   className={`rounded-lg py-2 text-xs font-semibold transition ${
                     mode === "register"
-                      ? "bg-white text-[#141413] shadow-2xs"
-                      : "text-[#585852] hover:text-[#141413]"
+                      ? "bg-[#8B5CF6]/25 text-white ring-1 ring-[#8B5CF6]/45"
+                      : "text-[#94A3B8] hover:text-white"
                   }`}
                 >
                   Create account
@@ -321,12 +334,12 @@ export default function LoginPage() {
               </div>
 
               <div className="mb-5">
-                <h1 className="text-xl font-semibold tracking-tight text-[#141413]">
+                <h1 className="text-xl font-semibold tracking-tight text-white">
                   {mode === "login"
                     ? "Sign in to your studio"
                     : "Create your workspace"}
                 </h1>
-                <p className="mt-1 text-xs text-[#86867F]">
+                <p className="mt-1 text-xs text-[#94A3B8]">
                   {mode === "login"
                     ? "Access your forms, response analytics, contacts, and automations."
                     : "Register a private workspace or auto-join a team invitation."}
@@ -337,7 +350,7 @@ export default function LoginPage() {
                 {mode === "register" && (
                   <>
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-[#585852]">
+                      <label className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
                         Full name *
                       </label>
                       <input
@@ -346,13 +359,13 @@ export default function LoginPage() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Alex Morgan"
-                        className="w-full rounded-xl border border-[#E6E4DE] bg-white px-3.5 py-2.5 text-sm text-[#141413] outline-none transition placeholder:text-[#A3A39C] focus:border-[#141413]"
+                        className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] px-3.5 py-2.5 text-sm text-white outline-none transition placeholder:text-[#64748B] focus:border-[#8B5CF6]"
                       />
                     </div>
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-[#585852]">
+                      <label className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
                         Workspace name{" "}
-                        <span className="font-normal text-[#86867F]">
+                        <span className="font-normal text-[#64748B]">
                           (optional if invited)
                         </span>
                       </label>
@@ -361,14 +374,14 @@ export default function LoginPage() {
                         value={workspaceName}
                         onChange={(e) => setWorkspaceName(e.target.value)}
                         placeholder="Acme Research"
-                        className="w-full rounded-xl border border-[#E6E4DE] bg-white px-3.5 py-2.5 text-sm text-[#141413] outline-none transition placeholder:text-[#A3A39C] focus:border-[#141413]"
+                        className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] px-3.5 py-2.5 text-sm text-white outline-none transition placeholder:text-[#64748B] focus:border-[#8B5CF6]"
                       />
                     </div>
                   </>
                 )}
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#585852]">
+                  <label className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
                     Email address *
                   </label>
                   <input
@@ -377,20 +390,20 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full rounded-xl border border-[#E6E4DE] bg-white px-3.5 py-2.5 text-sm text-[#141413] outline-none transition placeholder:text-[#A3A39C] focus:border-[#141413]"
+                    className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] px-3.5 py-2.5 text-sm text-white outline-none transition placeholder:text-[#64748B] focus:border-[#8B5CF6]"
                   />
                 </div>
 
                 <div>
                   <div className="mb-1.5 flex items-center justify-between">
-                    <label className="text-xs font-medium text-[#585852]">
+                    <label className="text-xs font-medium text-[#CBD5E1]">
                       Password *
                     </label>
                     {mode === "login" && (
                       <button
                         type="button"
                         onClick={() => switchMode("forgot_email")}
-                        className="text-xs font-medium text-[#0445AF] hover:underline"
+                        className="text-xs font-medium text-[#38BDF8] hover:underline"
                       >
                         Forgot password?
                       </button>
@@ -404,7 +417,7 @@ export default function LoginPage() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full rounded-xl border border-[#E6E4DE] bg-white px-3.5 py-2.5 pr-10 text-sm text-[#141413] outline-none transition placeholder:text-[#A3A39C] focus:border-[#141413]"
+                      className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] px-3.5 py-2.5 pr-10 text-sm text-white outline-none transition placeholder:text-[#64748B] focus:border-[#8B5CF6]"
                     />
                     <button
                       type="button"
@@ -412,7 +425,7 @@ export default function LoginPage() {
                       aria-label={
                         showPassword ? "Hide password" : "Show password"
                       }
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#86867F] hover:text-[#141413]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-white"
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" />
@@ -431,12 +444,12 @@ export default function LoginPage() {
                             className={`h-1 flex-1 rounded-full ${
                               strength.score >= lvl
                                 ? strength.color
-                                : "bg-[#E6E4DE]"
+                                : "bg-white/10"
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] font-medium text-[#585852]">
+                      <span className="text-[11px] font-medium text-[#CBD5E1]">
                         {strength.label}
                       </span>
                     </div>
@@ -445,7 +458,7 @@ export default function LoginPage() {
 
                 {mode === "register" && (
                   <div>
-                    <label className="mb-1.5 block text-xs font-medium text-[#585852]">
+                    <label className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
                       Confirm password *
                     </label>
                     <input
@@ -455,7 +468,7 @@ export default function LoginPage() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full rounded-xl border border-[#E6E4DE] bg-white px-3.5 py-2.5 text-sm text-[#141413] outline-none transition placeholder:text-[#A3A39C] focus:border-[#141413]"
+                      className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] px-3.5 py-2.5 text-sm text-white outline-none transition placeholder:text-[#64748B] focus:border-[#8B5CF6]"
                     />
                   </div>
                 )}
@@ -463,7 +476,7 @@ export default function LoginPage() {
                 {error && (
                   <div
                     role="alert"
-                    className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"
+                    className="rounded-xl border border-rose-500/35 bg-rose-500/15 px-3.5 py-2.5 text-xs font-medium text-rose-200"
                   >
                     {error}
                   </div>
@@ -472,7 +485,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#141413] px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-[#2A2A27] disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_10px_28px_-6px_rgba(124,58,237,0.55)] transition hover:brightness-110 disabled:opacity-50"
                 >
                   {submitting ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -486,12 +499,12 @@ export default function LoginPage() {
               </form>
 
               {mode === "login" && (
-                <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-[#E6E4DE] bg-[#F9F9F7] px-3.5 py-3">
+                <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#141413]">
+                    <p className="text-xs font-semibold text-white">
                       Seeded Demo Account
                     </p>
-                    <p className="truncate text-[11px] text-[#86867F]">
+                    <p className="truncate text-[11px] text-[#94A3B8]">
                       Explore pre-loaded forms &amp; submissions
                     </p>
                   </div>
@@ -499,7 +512,7 @@ export default function LoginPage() {
                     type="button"
                     onClick={() => void handleDemoFill()}
                     disabled={submitting}
-                    className="shrink-0 rounded-lg border border-[#D0CEC6] bg-white px-3 py-1.5 text-xs font-semibold text-[#141413] transition hover:bg-[#F1F0EC]"
+                    className="shrink-0 rounded-lg border border-white/15 bg-white/[0.08] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/[0.15]"
                   >
                     Use Demo
                   </button>
@@ -508,32 +521,31 @@ export default function LoginPage() {
             </>
           )}
 
-          {/* Forgot Password Step 1: Enter Email -> Send OTP */}
           {mode === "forgot_email" && (
             <div>
               <button
                 type="button"
                 onClick={() => switchMode("login")}
-                className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#585852] hover:text-[#141413]"
+                className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-white"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to sign in</span>
               </button>
               <div className="mb-5">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#0445AF]">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#38BDF8]/15 text-[#38BDF8] ring-1 ring-[#38BDF8]/30">
                   <Mail className="h-5 w-5" />
                 </div>
-                <h1 className="text-xl font-semibold tracking-tight text-[#141413]">
+                <h1 className="text-xl font-semibold tracking-tight text-white">
                   Forgot your password?
                 </h1>
-                <p className="mt-1 text-xs text-[#86867F]">
+                <p className="mt-1 text-xs text-[#94A3B8]">
                   Enter your account email and we will generate a 6-digit one-time verification code (OTP).
                 </p>
               </div>
 
               <form onSubmit={handleSendOtp} className="space-y-4">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#585852]">
+                  <label className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
                     Account email *
                   </label>
                   <input
@@ -542,14 +554,14 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full rounded-xl border border-[#E6E4DE] px-3.5 py-2.5 text-sm outline-none focus:border-[#141413]"
+                    className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#8B5CF6]"
                   />
                 </div>
 
                 {error && (
                   <div
                     role="alert"
-                    className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"
+                    className="rounded-xl border border-rose-500/35 bg-rose-500/15 px-3.5 py-2.5 text-xs font-medium text-rose-200"
                   >
                     {error}
                   </div>
@@ -558,7 +570,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#141413] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2A2A27] disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] px-4 py-2.5 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-50"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>Send OTP code</span>
@@ -567,43 +579,42 @@ export default function LoginPage() {
             </div>
           )}
 
-          {/* Forgot Password Step 2: Enter & Verify 6-digit OTP */}
           {mode === "forgot_otp" && (
             <div>
               <button
                 type="button"
                 onClick={() => switchMode("forgot_email")}
-                className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#585852] hover:text-[#141413]"
+                className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#94A3B8] hover:text-white"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Change email</span>
               </button>
               <div className="mb-4">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#0445AF]">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#38BDF8]/15 text-[#38BDF8] ring-1 ring-[#38BDF8]/30">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
-                <h1 className="text-xl font-semibold tracking-tight text-[#141413]">
+                <h1 className="text-xl font-semibold tracking-tight text-white">
                   Enter verification code
                 </h1>
-                <p className="mt-1 text-xs text-[#86867F]">
+                <p className="mt-1 text-xs text-[#94A3B8]">
                   {otpMessage || `Enter the 6-digit code for ${email}.`}
                 </p>
               </div>
 
               {deliveryMode === "dev_preview" && devOtpPreview && (
-                <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                <div className="mb-4 rounded-xl border border-amber-400/30 bg-amber-500/15 p-3 text-xs text-amber-200">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 font-semibold">
                       <Sparkles className="h-3.5 w-3.5" />
                       <span>Local Dev OTP Preview:</span>
-                      <code className="rounded bg-white px-2 py-0.5 font-mono text-sm font-bold tracking-widest text-[#141413] ring-1 ring-amber-300">
+                      <code className="rounded bg-[#080A16] px-2 py-0.5 font-mono text-sm font-bold tracking-widest text-white ring-1 ring-amber-400/40">
                         {devOtpPreview}
                       </code>
                     </div>
                     <button
                       type="button"
                       onClick={() => setOtp(devOtpPreview)}
-                      className="rounded-lg bg-amber-900 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-amber-950"
+                      className="rounded-lg bg-amber-500/30 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-amber-500/45"
                     >
                       Fill code
                     </button>
@@ -614,10 +625,10 @@ export default function LoginPage() {
               <form onSubmit={handleVerifyOtp} className="space-y-4">
                 <div>
                   <div className="mb-1.5 flex items-center justify-between text-xs">
-                    <span className="font-medium text-[#585852]">
+                    <span className="font-medium text-[#CBD5E1]">
                       6-digit OTP *
                     </span>
-                    <span className="tabular-nums text-[#86867F]">
+                    <span className="tabular-nums text-[#94A3B8]">
                       {expiresCountdown > 0
                         ? `Expires in ${formatTimer(expiresCountdown)}`
                         : "Code expired"}
@@ -635,14 +646,14 @@ export default function LoginPage() {
                     }
                     placeholder="000000"
                     aria-label="6-digit OTP"
-                    className="w-full rounded-xl border border-[#E6E4DE] px-3.5 py-3 text-center font-mono text-xl font-semibold tracking-[0.45em] text-[#141413] outline-none focus:border-[#141413]"
+                    className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] px-3.5 py-3 text-center font-mono text-xl font-semibold tracking-[0.45em] text-white outline-none focus:border-[#8B5CF6]"
                   />
                 </div>
 
                 {error && (
                   <div
                     role="alert"
-                    className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"
+                    className="rounded-xl border border-rose-500/35 bg-rose-500/15 px-3.5 py-2.5 text-xs font-medium text-rose-200"
                   >
                     {error}
                   </div>
@@ -651,7 +662,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={submitting || otp.length !== 6}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#141413] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2A2A27] disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] px-4 py-2.5 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-50"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>Verify code</span>
@@ -662,7 +673,7 @@ export default function LoginPage() {
                     type="button"
                     disabled={submitting}
                     onClick={() => void handleSendOtp()}
-                    className="text-xs font-medium text-[#0445AF] hover:underline disabled:opacity-50"
+                    className="text-xs font-medium text-[#38BDF8] hover:underline disabled:opacity-50"
                   >
                     Resend verification code
                   </button>
@@ -671,24 +682,23 @@ export default function LoginPage() {
             </div>
           )}
 
-          {/* Forgot Password Step 3: Set New Password */}
           {mode === "forgot_reset" && (
             <div>
               <div className="mb-5">
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30">
                   <KeyRound className="h-5 w-5" />
                 </div>
-                <h1 className="text-xl font-semibold tracking-tight text-[#141413]">
+                <h1 className="text-xl font-semibold tracking-tight text-white">
                   Set a new password
                 </h1>
-                <p className="mt-1 text-xs text-[#86867F]">
-                  Choose a strong password for <strong>{email}</strong>. Previous sessions will be signed out.
+                <p className="mt-1 text-xs text-[#94A3B8]">
+                  Choose a strong password for <strong className="text-white">{email}</strong>. Previous sessions will be signed out.
                 </p>
               </div>
 
               <form onSubmit={handleResetPassword} className="space-y-4">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#585852]">
+                  <label className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
                     New password *
                   </label>
                   <input
@@ -698,7 +708,7 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min 6 characters"
-                    className="w-full rounded-xl border border-[#E6E4DE] px-3.5 py-2.5 text-sm outline-none focus:border-[#141413]"
+                    className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#8B5CF6]"
                   />
                   {password && (
                     <div className="mt-2 flex items-center gap-2">
@@ -709,12 +719,12 @@ export default function LoginPage() {
                             className={`h-1 flex-1 rounded-full ${
                               strength.score >= lvl
                                 ? strength.color
-                                : "bg-[#E6E4DE]"
+                                : "bg-white/10"
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-[11px] font-medium text-[#585852]">
+                      <span className="text-[11px] font-medium text-[#CBD5E1]">
                         {strength.label}
                       </span>
                     </div>
@@ -722,7 +732,7 @@ export default function LoginPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#585852]">
+                  <label className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
                     Confirm new password *
                   </label>
                   <input
@@ -732,14 +742,14 @@ export default function LoginPage() {
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat new password"
-                    className="w-full rounded-xl border border-[#E6E4DE] px-3.5 py-2.5 text-sm outline-none focus:border-[#141413]"
+                    className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#8B5CF6]"
                   />
                 </div>
 
                 {error && (
                   <div
                     role="alert"
-                    className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"
+                    className="rounded-xl border border-rose-500/35 bg-rose-500/15 px-3.5 py-2.5 text-xs font-medium text-rose-200"
                   >
                     {error}
                   </div>
@@ -748,7 +758,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#141413] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#2A2A27] disabled:opacity-50"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] px-4 py-2.5 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-50"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>Reset password &amp; sign in</span>
@@ -756,7 +766,7 @@ export default function LoginPage() {
               </form>
             </div>
           )}
-        </div>
+        </GlassPanel>
       </div>
     </div>
   );

@@ -23,7 +23,14 @@ import { CreateFormModal } from "@/components/dashboard/CreateFormModal";
 import { FormCard } from "@/components/dashboard/FormCard";
 import { RenameFormModal } from "@/components/dashboard/RenameFormModal";
 import { WorkspaceShell } from "@/components/layout/WorkspaceShell";
-import { Badge, Button, CardSkeleton, EmptyState, MetricCard } from "@/components/ui";
+import {
+  Badge,
+  Button,
+  Card,
+  CardSkeleton,
+  EmptyState,
+  MetricCard,
+} from "@/components/ui";
 import { extractErrorMessage } from "@/lib/api";
 import { formsService } from "@/services/formsService";
 import type { FormSummary, QuestionType } from "@/types/form";
@@ -227,13 +234,17 @@ export function DashboardClient() {
   const draftCount = forms.length - publishedCount;
   const totalResponses = forms.reduce((acc, f) => acc + (f.response_count || 0), 0);
   const totalQuestions = forms.reduce((acc, f) => acc + (f.question_count || 0), 0);
+  const maxFormResponses = Math.max(
+    1,
+    ...forms.map((f) => f.response_count || 0)
+  );
 
   return (
     <WorkspaceShell
       title="Forms"
       subtitle="Create conversational forms, customize branding, and track live responses"
       badge={
-        <Badge tone="neutral" className="tabular-nums">
+        <Badge tone="info" className="tabular-nums">
           {forms.length} {forms.length === 1 ? "form" : "forms"}
         </Badge>
       }
@@ -246,7 +257,7 @@ export function DashboardClient() {
             variant="outline"
             size="sm"
             onClick={() => setAiOpen(true)}
-            icon={<Sparkles className="h-3.5 w-3.5 text-[#0445AF]" />}
+            icon={<Sparkles className="h-3.5 w-3.5 text-[#38BDF8]" />}
           >
             <span className="hidden sm:inline">Form Assistant</span>
           </Button>
@@ -261,84 +272,122 @@ export function DashboardClient() {
         </>
       }
     >
-      {/* Main Content */}
       <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-8">
         <div className="mx-auto max-w-6xl space-y-6">
-          {/* Welcome Context & Analytics Summary */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#86867F]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#38BDF8]">
                 {workspaceTitle}
               </p>
-              <h2 className="mt-0.5 text-xl font-semibold tracking-tight text-[#141413]">
+              <h2 className="mt-0.5 text-2xl font-semibold tracking-tight text-[#F8FAFC]">
                 Your Forms
               </h2>
             </div>
-            <div className="hidden items-center gap-2 text-xs text-[#86867F] sm:flex">
-              <span>{publishedCount} live</span>
+            <div className="hidden items-center gap-2 text-xs text-[#94A3B8] sm:flex">
+              <span className="text-emerald-300">{publishedCount} live</span>
               <span>·</span>
               <span>{draftCount} draft</span>
             </div>
           </div>
 
           {!loading && forms.length > 0 && (
-            <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-              <MetricCard
-                label="Total forms"
-                value={forms.length}
-                hint={`${draftCount} in draft`}
-                icon={<Layers className="h-3.5 w-3.5" />}
-              />
-              <MetricCard
-                label="Published forms"
-                value={publishedCount}
-                hint="Live share links"
-                accent="emerald"
-                icon={<CheckCircle2 className="h-3.5 w-3.5" />}
-              />
-              <MetricCard
-                label="Total responses"
-                value={totalResponses}
-                hint="Collected across workspace"
-                accent="cobalt"
-                icon={<BarChart3 className="h-3.5 w-3.5" />}
-              />
-              <MetricCard
-                label="Questions authored"
-                value={totalQuestions}
-                hint={`Avg ${(totalQuestions / forms.length).toFixed(1)} per form`}
-                icon={<MessageSquareText className="h-3.5 w-3.5" />}
-              />
-            </div>
+            <>
+              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+                <MetricCard
+                  label="Total forms"
+                  value={forms.length}
+                  hint={`${draftCount} in draft`}
+                  icon={<Layers className="h-3.5 w-3.5" />}
+                />
+                <MetricCard
+                  label="Published forms"
+                  value={publishedCount}
+                  hint="Live share links"
+                  accent="emerald"
+                  icon={<CheckCircle2 className="h-3.5 w-3.5" />}
+                />
+                <MetricCard
+                  label="Total responses"
+                  value={totalResponses}
+                  hint="Collected across workspace"
+                  accent="cobalt"
+                  icon={<BarChart3 className="h-3.5 w-3.5" />}
+                />
+                <MetricCard
+                  label="Questions authored"
+                  value={totalQuestions}
+                  hint={`Avg ${(totalQuestions / forms.length).toFixed(1)} per form`}
+                  icon={<MessageSquareText className="h-3.5 w-3.5" />}
+                />
+              </div>
+
+              {/* Real Data Response Visualization Strip */}
+              <Card className="p-4">
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#94A3B8]">
+                    Response Activity by Form
+                  </span>
+                  <span className="tabular-nums text-xs text-[#CBD5E1]">
+                    {totalResponses} total submissions
+                  </span>
+                </div>
+                <div className="space-y-2">
+                  {forms.slice(0, 4).map((f) => {
+                    const widthPct =
+                      totalResponses > 0
+                        ? Math.max(
+                            4,
+                            Math.round((f.response_count / maxFormResponses) * 100)
+                          )
+                        : 4;
+                    return (
+                      <div key={f.id} className="flex items-center gap-3 text-xs">
+                        <span className="w-40 truncate text-[#CBD5E1]">
+                          {f.title}
+                        </span>
+                        <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#38BDF8] transition-all duration-500"
+                            style={{ width: `${widthPct}%` }}
+                          />
+                        </div>
+                        <span className="tabular-nums w-10 text-right font-medium text-[#94A3B8]">
+                          {f.response_count}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </Card>
+            </>
           )}
 
           {/* Controls Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2E6F0] bg-white/95 px-3.5 py-2.5 shadow-[0_1px_2px_rgba(23,25,35,0.03)] backdrop-blur-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.1] bg-[#0D1020]/80 px-3.5 py-2.5 backdrop-blur-xl">
             <div className="flex flex-1 flex-wrap items-center gap-2.5">
               <div className="relative w-full max-w-xs">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#86867F]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search forms..."
                   aria-label="Search forms"
-                  className="w-full rounded-xl border border-[#E6E4DE] bg-[#FAF9F7] py-1.5 pl-9 pr-8 text-sm text-[#141413] outline-none transition placeholder:text-[#A3A39C] focus:border-[#141413] focus:bg-white"
+                  className="w-full rounded-xl border border-white/[0.12] bg-[#080A16] py-1.5 pl-9 pr-8 text-sm text-white outline-none transition placeholder:text-[#64748B] focus:border-[#8B5CF6]"
                 />
                 {search && (
                   <button
                     type="button"
                     onClick={() => setSearch("")}
                     aria-label="Clear search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-[#86867F] hover:bg-[#F1F0EC] hover:text-[#141413]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-[#94A3B8] hover:bg-white/[0.08] hover:text-white"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
                 )}
               </div>
 
-              {/* Status segmented filter + keep accessible select */}
-              <div className="hidden items-center rounded-xl bg-[#F1F0EC] p-0.5 sm:inline-flex">
+              <div className="hidden items-center rounded-xl border border-white/[0.08] bg-white/[0.04] p-0.5 sm:inline-flex">
                 {(
                   [
                     { id: "all", label: "All" },
@@ -352,8 +401,8 @@ export function DashboardClient() {
                     onClick={() => setStatusFilter(st.id)}
                     className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                       statusFilter === st.id
-                        ? "bg-white text-[#141413] shadow-2xs"
-                        : "text-[#585852] hover:text-[#141413]"
+                        ? "bg-[#8B5CF6]/25 text-white"
+                        : "text-[#94A3B8] hover:text-white"
                     }`}
                   >
                     {st.label}
@@ -369,7 +418,7 @@ export function DashboardClient() {
                     e.target.value as "all" | "published" | "draft"
                   )
                 }
-                className="rounded-xl border border-[#E6E4DE] bg-white px-2.5 py-1.5 text-xs font-medium text-[#141413] outline-none focus:border-[#141413] sm:hidden"
+                className="rounded-xl border border-white/[0.12] bg-[#080A16] px-2.5 py-1.5 text-xs font-medium text-white outline-none focus:border-[#8B5CF6] sm:hidden"
               >
                 <option value="all">All statuses</option>
                 <option value="published">Published</option>
@@ -384,7 +433,7 @@ export function DashboardClient() {
                     e.target.value as "updated_at" | "created_at" | "title"
                   )
                 }
-                className="rounded-xl border border-[#E6E4DE] bg-white px-3 py-1.5 text-xs font-medium text-[#141413] outline-none focus:border-[#141413]"
+                className="rounded-xl border border-white/[0.12] bg-[#080A16] px-3 py-1.5 text-xs font-medium text-white outline-none focus:border-[#8B5CF6]"
               >
                 <option value="updated_at">Last updated</option>
                 <option value="created_at">Date created</option>
@@ -392,15 +441,15 @@ export function DashboardClient() {
               </select>
             </div>
 
-            <div className="flex items-center gap-1 rounded-xl bg-[#F1F0EC] p-0.5">
+            <div className="flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.04] p-0.5">
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
                 aria-label="Grid view"
                 className={`rounded-lg p-1.5 transition ${
                   viewMode === "grid"
-                    ? "bg-white text-[#141413] shadow-2xs"
-                    : "text-[#86867F] hover:text-[#141413]"
+                    ? "bg-[#8B5CF6]/25 text-white"
+                    : "text-[#94A3B8] hover:text-white"
                 }`}
               >
                 <LayoutGrid className="h-4 w-4" />
@@ -411,8 +460,8 @@ export function DashboardClient() {
                 aria-label="List view"
                 className={`rounded-lg p-1.5 transition ${
                   viewMode === "list"
-                    ? "bg-white text-[#141413] shadow-2xs"
-                    : "text-[#86867F] hover:text-[#141413]"
+                    ? "bg-[#8B5CF6]/25 text-white"
+                    : "text-[#94A3B8] hover:text-white"
                 }`}
               >
                 <List className="h-4 w-4" />
@@ -421,7 +470,7 @@ export function DashboardClient() {
           </div>
 
           {error && (
-            <div className="flex items-center justify-between rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+            <div className="flex items-center justify-between rounded-2xl border border-rose-500/35 bg-rose-500/15 px-4 py-3 text-sm text-rose-200">
               <span>{error}</span>
               <button
                 type="button"
@@ -451,7 +500,7 @@ export function DashboardClient() {
                 description={
                   search || statusFilter !== "all"
                     ? "Try adjusting your search query or status filter to locate your form."
-                    : "Design a conversational Typeform-style flow, apply custom branding, and publish a shareable link in minutes."
+                    : "Design a conversational flow, apply custom branding, and publish a shareable link in minutes."
                 }
                 primaryAction={
                   search || statusFilter !== "all" ? (
@@ -478,7 +527,7 @@ export function DashboardClient() {
                     <Button
                       variant="outline"
                       onClick={() => setAiOpen(true)}
-                      icon={<Sparkles className="h-4 w-4 text-[#0445AF]" />}
+                      icon={<Sparkles className="h-4 w-4 text-[#38BDF8]" />}
                     >
                       Draft with Form Assistant
                     </Button>
@@ -502,7 +551,7 @@ export function DashboardClient() {
               ))}
             </div>
           ) : (
-            <div className="overflow-visible rounded-2xl border border-[#E6E4DE] bg-white shadow-[0_1px_2px_rgba(20,20,19,0.03)]">
+            <div className="overflow-visible rounded-2xl border border-white/[0.1] bg-[#0D1020]/80 backdrop-blur-xl">
               {forms.map((form) => (
                 <FormCard
                   key={form.id}

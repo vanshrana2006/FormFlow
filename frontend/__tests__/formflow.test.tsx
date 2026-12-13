@@ -11,6 +11,8 @@ import { BuilderLeftPanel } from "@/components/builder/BuilderLeftPanel";
 import { WorkflowEditor } from "@/components/builder/WorkflowEditor";
 import { ConversationalFormPlayer } from "@/components/respondent/ConversationalFormPlayer";
 import { ResultsClient } from "@/components/results/ResultsClient";
+import { InteractiveFormDemo } from "@/components/landing/InteractiveFormDemo";
+import { LandingUniverseClient } from "@/components/landing/LandingUniverseClient";
 import LoginPage from "@/app/login/page";
 import { formatRelativeTime } from "@/lib/formatters";
 import { isSafeAssetUrl, isSafeHttpUrl } from "@/lib/validation";
@@ -186,7 +188,7 @@ describe("Dashboard operations", () => {
     );
 
     expect(
-      await screen.findByText("Customer Feedback Survey")
+      await screen.findByRole("heading", { name: "Customer Feedback Survey" })
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /create new form/i }));
@@ -208,7 +210,9 @@ describe("Dashboard operations", () => {
     await user.click(screen.getByRole("button", { name: /duplicate/i }));
     await waitFor(() => expect(dupSpy).toHaveBeenCalledWith("f-1"));
     expect(
-      await screen.findByText("Customer Feedback Survey (Copy)")
+      await screen.findByRole("heading", {
+        name: "Customer Feedback Survey (Copy)",
+      })
     ).toBeInTheDocument();
 
     await user.click(
@@ -512,7 +516,7 @@ describe("Results & Analytics Display", () => {
     render(<ResultsClient formId="f-1" />);
 
     expect(
-      await screen.findByText("Customer Feedback Survey")
+      await screen.findByRole("heading", { name: "Customer Feedback Survey" })
     ).toBeInTheDocument();
     expect(screen.getByText("100%")).toBeInTheDocument();
     expect(screen.getByText("Elena")).toBeInTheDocument();
@@ -641,7 +645,7 @@ describe("Login & Authentication", () => {
         "creator@formflow.local",
         "formflow123"
       );
-      expect(pushMock).toHaveBeenCalledWith("/");
+      expect(pushMock).toHaveBeenCalledWith("/dashboard");
     });
   });
 
@@ -711,7 +715,7 @@ describe("Login & Authentication", () => {
         otp: "482910",
         new_password: "newsecret123",
       });
-      expect(pushMock).toHaveBeenCalledWith("/");
+      expect(pushMock).toHaveBeenCalledWith("/dashboard");
     });
   });
 });
@@ -884,5 +888,54 @@ describe("Deep Audit Regression Tests", () => {
     expect(document.activeElement).toBe(descField);
     await new Promise((r) => setTimeout(r, 45));
     expect(document.activeElement).toBe(descField);
+  });
+});
+
+describe("3D Landing Universe & Interactive Demo", () => {
+  it("walks through InteractiveFormDemo steps and finishes cleanly", async () => {
+    const user = userEvent.setup();
+    render(<InteractiveFormDemo />);
+
+    expect(
+      screen.getByText("What are you building first with FormFlow?")
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /continue/i }));
+
+    expect(
+      await screen.findByText(/how important is spatial motion/i)
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /continue/i }));
+
+    const input = await screen.findByPlaceholderText(/type anything or leave blank/i);
+    await user.type(input, "Amazing 3D UX");
+    await user.click(screen.getByRole("button", { name: /finish demo/i }));
+
+    expect(await screen.findByText(/signal captured cleanly/i)).toBeInTheDocument();
+    expect(screen.getByText(/Amazing 3D UX/)).toBeInTheDocument();
+  });
+
+  it("renders LandingUniverseClient with WebGL fallback and 5 destination switcher", async () => {
+    const user = userEvent.setup();
+    render(<LandingUniverseClient />);
+
+    expect(
+      screen.getByRole("heading", { name: /forms are just the beginning\./i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("link", { name: /start creating/i }).length
+    ).toBeGreaterThanOrEqual(2);
+
+    await user.click(screen.getByRole("tab", { name: /analyze/i }));
+    expect(screen.getByText("Live Response Telemetry")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /view insights/i })).toHaveAttribute(
+      "href",
+      "/insights"
+    );
+
+    await user.click(screen.getByRole("tab", { name: /automate/i }));
+    expect(screen.getByText("Idempotent Workflows")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /inspect automations/i })
+    ).toHaveAttribute("href", "/automations");
   });
 });

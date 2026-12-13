@@ -52,39 +52,39 @@ export function ConfirmDialog({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={loading ? undefined : onCancel}
-            className="fixed inset-0 bg-black/30 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.16 }}
-            className="relative z-10 w-full max-w-md rounded-xl border border-[#E5E5E3] bg-white p-6 shadow-[0_16px_48px_rgba(0,0,0,0.12)]"
+            className="relative z-10 w-full max-w-md rounded-2xl border border-white/[0.14] bg-[#0D1020]/95 p-6 shadow-[0_24px_70px_-16px_rgba(0,0,0,0.9)] backdrop-blur-2xl"
           >
             <button
               type="button"
               onClick={onCancel}
               disabled={loading}
               aria-label="Close dialog"
-              className="absolute right-4 top-4 rounded-md p-1 text-[#8C8C8C] transition hover:bg-[#F3F3F2] hover:text-[#191919]"
+              className="absolute right-4 top-4 rounded-lg p-1 text-[#94A3B8] transition hover:bg-white/[0.08] hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="flex items-start gap-3.5">
               {destructive && (
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-500/15 text-rose-400 ring-1 ring-rose-500/30">
                   <AlertTriangle className="h-5 w-5" />
                 </div>
               )}
               <div>
                 <h3
                   id="confirm-dialog-title"
-                  className="text-base font-semibold text-[#191919]"
+                  className="text-base font-semibold text-[#F8FAFC]"
                 >
                   {title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#5E5E5E]">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#94A3B8]">
                   {description}
                 </p>
               </div>
@@ -95,7 +95,7 @@ export function ConfirmDialog({
                 type="button"
                 onClick={onCancel}
                 disabled={loading}
-                className="rounded-lg border border-[#E5E5E3] bg-white px-4 py-2 text-sm font-medium text-[#191919] transition hover:bg-[#F3F3F2] disabled:opacity-50"
+                className="rounded-xl border border-white/[0.12] bg-white/[0.05] px-4 py-2 text-sm font-medium text-[#CBD5E1] transition hover:bg-white/[0.1] hover:text-white disabled:opacity-50"
               >
                 {cancelLabel}
               </button>
@@ -103,10 +103,10 @@ export function ConfirmDialog({
                 type="button"
                 onClick={onConfirm}
                 disabled={loading}
-                className={`rounded-lg px-4 py-2 text-sm font-medium text-white transition disabled:opacity-50 ${
+                className={`rounded-xl px-4 py-2 text-sm font-medium text-white transition disabled:opacity-50 ${
                   destructive
-                    ? "bg-rose-600 hover:bg-rose-700"
-                    : "bg-[#191919] hover:bg-[#333333]"
+                    ? "bg-rose-600 hover:bg-rose-500 shadow-[0_8px_20px_-6px_rgba(225,29,72,0.5)]"
+                    : "bg-gradient-to-r from-[#7C3AED] to-[#3B82F6] hover:brightness-110"
                 }`}
               >
                 {loading ? "Working..." : confirmLabel}

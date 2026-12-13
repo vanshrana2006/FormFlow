@@ -20,32 +20,32 @@ interface BadgeProps {
 
 const TONE_MAP: Record<BadgeTone, { wrap: string; dot: string }> = {
   published: {
-    wrap: "bg-emerald-50/90 text-emerald-700 ring-1 ring-emerald-200/70",
-    dot: "bg-emerald-600",
+    wrap: "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30",
+    dot: "bg-emerald-400",
   },
   success: {
-    wrap: "bg-emerald-50/90 text-emerald-700 ring-1 ring-emerald-200/70",
-    dot: "bg-emerald-600",
+    wrap: "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-400/30",
+    dot: "bg-emerald-400",
   },
   draft: {
-    wrap: "bg-[#F1F3F9] text-[#5B6275] ring-1 ring-[#E2E6F0]",
-    dot: "bg-[#747B8C]",
+    wrap: "bg-white/[0.06] text-[#CBD5E1] ring-1 ring-white/[0.12]",
+    dot: "bg-[#94A3B8]",
   },
   neutral: {
-    wrap: "bg-[#F1F3F9] text-[#5B6275] ring-1 ring-[#E2E6F0]",
-    dot: "bg-[#747B8C]",
+    wrap: "bg-white/[0.06] text-[#CBD5E1] ring-1 ring-white/[0.12]",
+    dot: "bg-[#94A3B8]",
   },
   warning: {
-    wrap: "bg-amber-50/90 text-amber-700 ring-1 ring-amber-200/70",
-    dot: "bg-amber-600",
+    wrap: "bg-amber-500/15 text-amber-300 ring-1 ring-amber-400/30",
+    dot: "bg-amber-400",
   },
   error: {
-    wrap: "bg-rose-50/90 text-rose-700 ring-1 ring-rose-200/70",
-    dot: "bg-rose-600",
+    wrap: "bg-rose-500/15 text-rose-300 ring-1 ring-rose-400/30",
+    dot: "bg-rose-400",
   },
   info: {
-    wrap: "bg-indigo-50/90 text-[#4F46E5] ring-1 ring-indigo-200/70",
-    dot: "bg-[#4F46E5]",
+    wrap: "bg-[#8B5CF6]/20 text-[#C4B5FD] ring-1 ring-[#8B5CF6]/35",
+    dot: "bg-[#A78BFA]",
   },
 };
 

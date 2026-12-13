@@ -57,8 +57,8 @@ export function BuilderCanvas({
       className="bg-studio-dots flex flex-1 flex-col items-center justify-center overflow-y-auto p-4 sm:p-8"
     >
       {/* Subtle Studio Viewport Toolbar */}
-      <div className="mb-3 flex w-full max-w-3xl items-center justify-between text-xs text-[#73736D]">
-        <span className="font-medium">
+      <div className="mb-3 flex w-full max-w-3xl items-center justify-between text-xs text-[#94A3B8]">
+        <span className="font-medium text-[#CBD5E1]">
           {selectedWelcome
             ? "Welcome Screen"
             : selectedEnding
@@ -67,7 +67,7 @@ export function BuilderCanvas({
             ? `Question ${questionIndex + 1}`
             : "Canvas"}
         </span>
-        <div className="inline-flex items-center rounded-xl border border-[#E6E4DE] bg-white p-0.5 shadow-2xs">
+        <div className="inline-flex items-center rounded-xl border border-white/[0.12] bg-[#0D1020]/90 p-0.5 shadow-2xs backdrop-blur-md">
           <button
             type="button"
             onClick={() => setViewport("desktop")}
@@ -75,8 +75,8 @@ export function BuilderCanvas({
             aria-label="Desktop canvas preview"
             className={`rounded-lg p-1.5 transition ${
               viewport === "desktop"
-                ? "bg-[#F1F0EC] text-[#141413]"
-                : "text-[#86867F] hover:text-[#141413]"
+                ? "bg-[#8B5CF6]/25 text-white"
+                : "text-[#94A3B8] hover:text-white"
             }`}
           >
             <Monitor className="h-3.5 w-3.5" />
@@ -88,8 +88,8 @@ export function BuilderCanvas({
             aria-label="Mobile canvas preview"
             className={`rounded-lg p-1.5 transition ${
               viewport === "mobile"
-                ? "bg-[#F1F0EC] text-[#141413]"
-                : "text-[#86867F] hover:text-[#141413]"
+                ? "bg-[#8B5CF6]/25 text-white"
+                : "text-[#94A3B8] hover:text-white"
             }`}
           >
             <Smartphone className="h-3.5 w-3.5" />
@@ -106,7 +106,7 @@ export function BuilderCanvas({
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
-        className={`relative flex min-h-[460px] w-full flex-col justify-center rounded-2xl border border-[#E6E4DE] shadow-[0_18px_48px_-16px_rgba(20,20,19,0.12)] transition-all ${
+        className={`relative flex min-h-[460px] w-full flex-col justify-center rounded-2xl border border-white/[0.14] shadow-[0_24px_64px_-16px_rgba(0,0,0,0.8),0_0_40px_-14px_rgba(139,92,246,0.28)] transition-all ${
           viewport === "mobile"
             ? "max-w-[390px] px-6 py-10"
             : "max-w-3xl px-8 py-12 sm:px-14"

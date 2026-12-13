@@ -20,7 +20,7 @@ function EmbeddedFormBlock({ shareId }: { shareId: string }) {
 
   if (!form) return null;
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5E5E3] shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-white/[0.1] shadow-sm">
       <ConversationalFormPlayer form={form} mode="public" />
     </div>
   );
@@ -48,53 +48,53 @@ export default function PublicLandingPage({
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white">
-        <Loader2 className="h-5 w-5 animate-spin text-[#5E5E5E]" />
+      <div className="flex min-h-screen items-center justify-center bg-cosmos text-[#F8FAFC]">
+        <Loader2 className="h-5 w-5 animate-spin text-[#CBD5E1]" />
       </div>
     );
   }
 
   if (error || !page) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F7F7F6] p-6 text-center">
-        <Lock className="h-8 w-8 text-[#737373]" />
-        <h1 className="mt-3 text-base font-semibold text-[#191919]">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#080A16] p-6 text-center">
+        <Lock className="h-8 w-8 text-[#94A3B8]" />
+        <h1 className="mt-3 text-base font-semibold text-[#F8FAFC]">
           Page unavailable
         </h1>
-        <p className="mt-1 text-sm text-[#737373]">{error}</p>
+        <p className="mt-1 text-sm text-[#94A3B8]">{error}</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] px-4 py-12">
+    <div className="min-h-screen bg-[#0B0E1D] px-4 py-12">
       <div className="mx-auto max-w-3xl space-y-10">
         {page.blocks.map((blk) => (
           <section key={blk.id}>
             {blk.type === "hero" && (
-              <div className="rounded-2xl bg-white p-10 text-center shadow-xs ring-1 ring-[#E5E5E3]">
-                <h1 className="text-3xl font-bold text-[#191919]">
+              <div className="rounded-2xl bg-[#0D1020] p-10 text-center shadow-xs ring-1 ring-[#E5E5E3]">
+                <h1 className="text-3xl font-bold text-[#F8FAFC]">
                   {String(blk.data.headline || page.title)}
                 </h1>
                 {Boolean(blk.data.subheadline) && (
-                  <p className="mt-3 text-base text-[#5E5E5E]">
+                  <p className="mt-3 text-base text-[#CBD5E1]">
                     {String(blk.data.subheadline)}
                   </p>
                 )}
               </div>
             )}
             {blk.type === "text" && (
-              <div className="rounded-2xl bg-white p-8 shadow-xs ring-1 ring-[#E5E5E3]">
-                <h2 className="text-lg font-semibold text-[#191919]">
+              <div className="rounded-2xl bg-[#0D1020] p-8 shadow-xs ring-1 ring-[#E5E5E3]">
+                <h2 className="text-lg font-semibold text-[#F8FAFC]">
                   {String(blk.data.heading || "")}
                 </h2>
-                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-[#5E5E5E]">
+                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-[#CBD5E1]">
                   {String(blk.data.body || "")}
                 </p>
               </div>
             )}
             {blk.type === "image" && isSafeAssetUrl(String(blk.data.url || "")) && (
-              <figure className="overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-[#E5E5E3]">
+              <figure className="overflow-hidden rounded-2xl bg-[#0D1020] shadow-xs ring-1 ring-[#E5E5E3]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={String(blk.data.url)}
@@ -102,7 +102,7 @@ export default function PublicLandingPage({
                   className="w-full object-cover"
                 />
                 {Boolean(blk.data.caption) && (
-                  <figcaption className="p-3 text-center text-xs text-[#737373]">
+                  <figcaption className="p-3 text-center text-xs text-[#94A3B8]">
                     {String(blk.data.caption)}
                   </figcaption>
                 )}
@@ -116,7 +116,7 @@ export default function PublicLandingPage({
                 <a
                   href={String(blk.data.url)}
                   rel="noopener noreferrer"
-                  className="inline-block rounded-lg bg-[#191919] px-6 py-3 text-sm font-semibold text-white hover:bg-[#2E2E2E]"
+                  className="inline-block rounded-lg bg-[#7C3AED] px-6 py-3 text-sm font-semibold text-white hover:brightness-110"
                 >
                   {String(blk.data.label || "Continue")}
                 </a>

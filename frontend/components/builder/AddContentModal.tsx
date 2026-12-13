@@ -73,7 +73,7 @@ export function AddContentModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/35 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/70 backdrop-blur-[1px]"
           />
 
           <motion.div
@@ -81,14 +81,14 @@ export function AddContentModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 10 }}
             transition={{ duration: 0.16 }}
-            className="relative z-10 flex max-h-[80vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#E5E5E3] bg-white shadow-[0_24px_64px_rgba(0,0,0,0.16)]"
+            className="relative z-10 flex max-h-[80vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0D1020] shadow-[0_24px_64px_rgba(0,0,0,0.16)]"
           >
             {/* Header + Search */}
-            <div className="border-b border-[#E5E5E3] px-5 py-4">
+            <div className="border-b border-white/[0.1] px-5 py-4">
               <div className="flex items-center justify-between">
                 <h2
                   id="add-content-title"
-                  className="text-sm font-semibold text-[#191919]"
+                  className="text-sm font-semibold text-[#F8FAFC]"
                 >
                   Add content
                 </h2>
@@ -96,14 +96,14 @@ export function AddContentModal({
                   type="button"
                   onClick={onClose}
                   aria-label="Close add content modal"
-                  className="rounded-lg p-1.5 text-[#8C8C8C] transition hover:bg-[#F3F3F2] hover:text-[#191919]"
+                  className="rounded-lg p-1.5 text-[#94A3B8] transition hover:bg-white/[0.08] hover:text-[#F8FAFC]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               <div className="relative mt-3">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8C8C8C]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -111,14 +111,14 @@ export function AddContentModal({
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search question types (e.g. email, rating, dropdown)..."
                   aria-label="Search question types"
-                  className="w-full rounded-lg border border-[#E5E5E3] bg-[#FAFAFA] py-2 pl-9 pr-8 text-sm text-[#191919] outline-none transition placeholder:text-[#A3A3A3] focus:border-[#191919] focus:bg-white"
+                  className="w-full rounded-lg border border-white/[0.1] bg-[#0B0E1D] py-2 pl-9 pr-8 text-sm text-[#F8FAFC] outline-none transition placeholder:text-[#64748B] focus:border-[#8B5CF6] focus:bg-[#0D1020]"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear question search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-[#8C8C8C] hover:text-[#191919]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-[#94A3B8] hover:text-[#F8FAFC]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -129,14 +129,14 @@ export function AddContentModal({
             {/* Categorized Grid */}
             <div className="flex-1 overflow-y-auto p-5">
               {filteredByCategory.length === 0 ? (
-                <div className="py-12 text-center text-sm text-[#737373]">
+                <div className="py-12 text-center text-sm text-[#94A3B8]">
                   No question types match &ldquo;{query}&rdquo;.
                 </div>
               ) : (
                 <div className="space-y-6">
                   {filteredByCategory.map((group) => (
                     <div key={group.category}>
-                      <h3 className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#8C8C8C]">
+                      <h3 className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-[#94A3B8]">
                         {group.category}
                       </h3>
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -148,7 +148,7 @@ export function AddContentModal({
                               onSelectType(item.type);
                               onClose();
                             }}
-                            className="group flex items-start gap-3 rounded-xl border border-[#E5E5E3] bg-white p-3 text-left transition hover:border-[#191919] hover:bg-[#FAFAFA] focus:outline-none focus:ring-2 focus:ring-[#191919]"
+                            className="group flex items-start gap-3 rounded-xl border border-white/[0.1] bg-[#0D1020] p-3 text-left transition hover:border-[#8B5CF6]/55 hover:bg-[#0B0E1D] focus:outline-none focus:ring-2 focus:ring-[#191919]"
                           >
                             <div
                               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition group-hover:scale-105"
@@ -163,10 +163,10 @@ export function AddContentModal({
                               />
                             </div>
                             <div className="min-w-0">
-                              <p className="text-sm font-medium text-[#191919]">
+                              <p className="text-sm font-medium text-[#F8FAFC]">
                                 {item.label}
                               </p>
-                              <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[#737373]">
+                              <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-[#94A3B8]">
                                 {item.description}
                               </p>
                             </div>

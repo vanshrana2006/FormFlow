@@ -21,17 +21,17 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      className={`mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-dashed border-[#CBD2E1] bg-white/90 text-center shadow-[0_1px_2px_rgba(23,25,35,0.02)] backdrop-blur-xs ${
+      className={`mx-auto flex max-w-lg flex-col items-center rounded-2xl border border-dashed border-white/[0.16] bg-[#0D1020]/70 text-center backdrop-blur-xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.75)] ${
         compact ? "px-6 py-8" : "px-8 py-14"
       }`}
     >
-      <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E2E6F0] bg-gradient-to-br from-[#F8F9FC] to-[#EEF2FF] text-[#4F46E5] shadow-2xs">
+      <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[#8B5CF6]/30 bg-gradient-to-br from-[#8B5CF6]/20 to-[#38BDF8]/15 text-[#C4B5FD] shadow-[0_0_28px_-6px_rgba(139,92,246,0.45)]">
         {icon}
       </div>
-      <h2 className="mt-4 text-base font-semibold tracking-tight text-[#171923]">
+      <h2 className="mt-4 text-base font-semibold tracking-tight text-[#F8FAFC]">
         {title}
       </h2>
-      <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-[#747B8C]">
+      <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-[#94A3B8]">
         {description}
       </p>
       {(primaryAction || secondaryAction) && (

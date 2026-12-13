@@ -62,36 +62,36 @@ export function FormSettingsModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/30 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/70 backdrop-blur-[1px]"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.16 }}
-            className="relative z-10 max-h-[85vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[#E5E5E3] bg-white p-6 shadow-[0_20px_50px_rgba(0,0,0,0.14)]"
+            className="relative z-10 max-h-[85vh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/[0.1] bg-[#0D1020] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.14)]"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close settings modal"
-              className="absolute right-4 top-4 rounded-lg p-1 text-[#8C8C8C] transition hover:bg-[#F3F3F2] hover:text-[#191919]"
+              className="absolute right-4 top-4 rounded-lg p-1 text-[#94A3B8] transition hover:bg-white/[0.08] hover:text-[#F8FAFC]"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F3F3F2] text-[#191919]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.08] text-[#F8FAFC]">
                 <Settings2 className="h-4 w-4" />
               </div>
               <div>
                 <h2
                   id="form-settings-title"
-                  className="text-base font-semibold text-[#191919]"
+                  className="text-base font-semibold text-[#F8FAFC]"
                 >
                   Form settings
                 </h2>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-[#94A3B8]">
                   Behavior, contacts sync, and completion experience
                 </p>
               </div>
@@ -101,7 +101,7 @@ export function FormSettingsModal({
               <div>
                 <label
                   htmlFor="settings-form-description"
-                  className="mb-1.5 block text-xs font-medium text-[#5E5E5E]"
+                  className="mb-1.5 block text-xs font-medium text-[#CBD5E1]"
                 >
                   Form description
                 </label>
@@ -113,14 +113,14 @@ export function FormSettingsModal({
                     onUpdateFields({ description: e.target.value || null })
                   }
                   placeholder="Optional intro shown at the top..."
-                  className="w-full resize-none rounded-lg border border-[#E5E5E3] px-3 py-2 text-sm text-[#191919] outline-none focus:border-[#191919]"
+                  className="w-full resize-none rounded-lg border border-white/[0.1] px-3 py-2 text-sm text-[#F8FAFC] outline-none focus:border-[#8B5CF6]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="settings-thank-you"
-                  className="mb-1.5 block text-xs font-medium text-[#5E5E5E]"
+                  className="mb-1.5 block text-xs font-medium text-[#CBD5E1]"
                 >
                   Thank-you message
                 </label>
@@ -131,14 +131,14 @@ export function FormSettingsModal({
                   onChange={(e) =>
                     onUpdateFields({ thank_you_message: e.target.value })
                   }
-                  className="w-full resize-none rounded-lg border border-[#E5E5E3] px-3 py-2 text-sm text-[#191919] outline-none focus:border-[#191919]"
+                  className="w-full resize-none rounded-lg border border-white/[0.1] px-3 py-2 text-sm text-[#F8FAFC] outline-none focus:border-[#8B5CF6]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="settings-redirect-url"
-                  className="mb-1.5 block text-xs font-medium text-[#5E5E5E]"
+                  className="mb-1.5 block text-xs font-medium text-[#CBD5E1]"
                 >
                   Redirect URL after submission (optional)
                 </label>
@@ -152,11 +152,11 @@ export function FormSettingsModal({
                     })
                   }
                   placeholder="https://example.com/thank-you"
-                  className="w-full rounded-lg border border-[#E5E5E3] px-3 py-1.5 text-sm outline-none focus:border-[#191919]"
+                  className="w-full rounded-lg border border-white/[0.1] px-3 py-1.5 text-sm outline-none focus:border-[#8B5CF6]"
                 />
               </div>
 
-              <div className="space-y-3 border-t border-[#F0F0EE] pt-3">
+              <div className="space-y-3 border-t border-white/[0.07] pt-3">
                 {[
                   {
                     key: "show_progress_bar" as const,
@@ -177,7 +177,7 @@ export function FormSettingsModal({
                 ].map((item) => (
                   <label
                     key={item.key}
-                    className="flex cursor-pointer items-center justify-between text-xs font-medium text-[#191919]"
+                    className="flex cursor-pointer items-center justify-between text-xs font-medium text-[#F8FAFC]"
                   >
                     <span>{item.label}</span>
                     <input
@@ -197,7 +197,7 @@ export function FormSettingsModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg bg-[#191919] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#2E2E2E]"
+                className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white transition hover:brightness-110"
               >
                 Done
               </button>

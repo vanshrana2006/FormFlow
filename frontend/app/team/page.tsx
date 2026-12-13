@@ -110,7 +110,7 @@ export default function TeamPage() {
       <div className="flex-1 overflow-y-auto p-4 sm:p-6">
           <div className="mx-auto max-w-3xl space-y-6">
             {loading ? (
-              <Loader2 className="h-5 w-5 animate-spin text-[#5E5E5E]" />
+              <Loader2 className="h-5 w-5 animate-spin text-[#CBD5E1]" />
             ) : (
               <>
                 {!isAdmin && (
@@ -127,9 +127,9 @@ export default function TeamPage() {
 
                 <form
                   onSubmit={handleSaveWorkspace}
-                  className="rounded-xl border border-[#E5E5E3] bg-white p-5"
+                  className="rounded-xl border border-white/[0.1] bg-[#0D1020] p-5"
                 >
-                  <h2 className="text-sm font-semibold text-[#191919]">
+                  <h2 className="text-sm font-semibold text-[#F8FAFC]">
                     Workspace Profile
                   </h2>
                   <div className="mt-3 flex gap-2">
@@ -139,12 +139,12 @@ export default function TeamPage() {
                       disabled={!isAdmin}
                       value={wsName}
                       onChange={(e) => setWsName(e.target.value)}
-                      className="flex-1 rounded-lg border border-[#E5E5E3] px-3 py-2 text-sm disabled:bg-[#F7F7F6] disabled:text-[#737373]"
+                      className="flex-1 rounded-lg border border-white/[0.1] px-3 py-2 text-sm disabled:bg-[#080A16] disabled:text-[#94A3B8]"
                     />
                     <button
                       type="submit"
                       disabled={!isAdmin}
-                      className="rounded-lg bg-[#191919] px-4 py-2 text-xs font-medium text-white hover:bg-[#2E2E2E] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-lg bg-[#7C3AED] px-4 py-2 text-xs font-medium text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       Save name
                     </button>
@@ -153,9 +153,9 @@ export default function TeamPage() {
 
                 <form
                   onSubmit={handleAddMember}
-                  className="rounded-xl border border-[#E5E5E3] bg-white p-5"
+                  className="rounded-xl border border-white/[0.1] bg-[#0D1020] p-5"
                 >
-                  <h2 className="text-sm font-semibold text-[#191919]">
+                  <h2 className="text-sm font-semibold text-[#F8FAFC]">
                     Add Team Member
                   </h2>
                   <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-4">
@@ -166,7 +166,7 @@ export default function TeamPage() {
                       value={memberName}
                       onChange={(e) => setMemberName(e.target.value)}
                       placeholder="Full name"
-                      className="rounded-lg border border-[#E5E5E3] px-3 py-2 text-sm disabled:bg-[#F7F7F6]"
+                      className="rounded-lg border border-white/[0.1] px-3 py-2 text-sm disabled:bg-[#080A16]"
                     />
                     <input
                       type="email"
@@ -175,13 +175,13 @@ export default function TeamPage() {
                       value={memberEmail}
                       onChange={(e) => setMemberEmail(e.target.value)}
                       placeholder="Email"
-                      className="rounded-lg border border-[#E5E5E3] px-3 py-2 text-sm disabled:bg-[#F7F7F6]"
+                      className="rounded-lg border border-white/[0.1] px-3 py-2 text-sm disabled:bg-[#080A16]"
                     />
                     <select
                       disabled={!isAdmin}
                       value={memberRole}
                       onChange={(e) => setMemberRole(e.target.value)}
-                      className="rounded-lg border border-[#E5E5E3] bg-white px-3 py-2 text-sm disabled:bg-[#F7F7F6]"
+                      className="rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm disabled:bg-[#080A16]"
                     >
                       <option value="admin">Admin</option>
                       <option value="editor">Editor</option>
@@ -190,7 +190,7 @@ export default function TeamPage() {
                     <button
                       type="submit"
                       disabled={saving || !isAdmin}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#191919] px-3 py-2 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#7C3AED] px-3 py-2 text-xs font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <UserPlus className="h-3.5 w-3.5" />
                       <span>Add</span>
@@ -199,25 +199,25 @@ export default function TeamPage() {
                 </form>
 
                 <Card className="overflow-hidden">
-                  <div className="flex items-center justify-between border-b border-[#F1F0EC] px-5 py-3.5">
-                    <h2 className="text-sm font-semibold text-[#141413]">
+                  <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-3.5">
+                    <h2 className="text-sm font-semibold text-[#F8FAFC]">
                       Team Members
                     </h2>
                     <Badge tone="neutral" className="tabular-nums">
                       {members.length}
                     </Badge>
                   </div>
-                  <div className="divide-y divide-[#F1F0EC]">
+                  <div className="divide-y divide-white/[0.06]">
                     {members.map((m) => (
                       <div
                         key={m.id}
                         className="flex items-center justify-between px-5 py-3.5"
                       >
                         <div>
-                          <p className="text-sm font-medium text-[#191919]">
+                          <p className="text-sm font-medium text-[#F8FAFC]">
                             {m.name}
                           </p>
-                          <p className="text-xs text-[#737373]">{m.email}</p>
+                          <p className="text-xs text-[#94A3B8]">{m.email}</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <select
@@ -227,7 +227,7 @@ export default function TeamPage() {
                               void handleRoleChange(m.id, e.target.value)
                             }
                             aria-label={`Role for ${m.name}`}
-                            className="rounded-lg border border-[#E5E5E3] bg-white px-2.5 py-1 text-xs capitalize disabled:bg-[#F7F7F6] disabled:text-[#737373]"
+                            className="rounded-lg border border-white/[0.1] bg-[#0D1020] px-2.5 py-1 text-xs capitalize disabled:bg-[#080A16] disabled:text-[#94A3B8]"
                           >
                             <option value="owner">Owner</option>
                             <option value="admin">Admin</option>
@@ -239,7 +239,7 @@ export default function TeamPage() {
                               type="button"
                               onClick={() => void handleRemoveMember(m.id)}
                               aria-label={`Remove ${m.name}`}
-                              className="rounded p-1 text-[#8C8C8C] hover:bg-rose-50 hover:text-rose-600"
+                              className="rounded p-1 text-[#94A3B8] hover:bg-rose-500/15 hover:text-rose-400"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>

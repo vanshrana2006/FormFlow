@@ -82,12 +82,12 @@ export function WorkflowEditor({
   if (ordered.length < 2) {
     return (
       <div className="flex flex-1 items-center justify-center p-8">
-        <div className="max-w-md rounded-2xl border border-[#E5E5E3] bg-white p-8 text-center">
-          <GitBranch className="mx-auto h-8 w-8 text-[#737373]" />
-          <h2 className="mt-3 text-base font-semibold text-[#191919]">
+        <div className="max-w-md rounded-2xl border border-white/[0.1] bg-[#0D1020] p-8 text-center">
+          <GitBranch className="mx-auto h-8 w-8 text-[#94A3B8]" />
+          <h2 className="mt-3 text-base font-semibold text-[#F8FAFC]">
             Add at least 2 questions to build logic branches
           </h2>
-          <p className="mt-1.5 text-sm text-[#737373]">
+          <p className="mt-1.5 text-sm text-[#94A3B8]">
             Conditional jumps let respondents skip irrelevant questions or jump
             directly to an ending based on their answers.
           </p>
@@ -99,20 +99,20 @@ export function WorkflowEditor({
   const questionMap = new Map(ordered.map((q, i) => [q.id, { q, idx: i }]));
 
   return (
-    <div className="flex-1 overflow-y-auto bg-[#F7F7F6] p-6">
+    <div className="flex-1 overflow-y-auto bg-[#080A16] p-6">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left: Visual Flow Diagram */}
         <div className="space-y-3 lg:col-span-7">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold text-[#191919]">
+              <h2 className="text-sm font-semibold text-[#F8FAFC]">
                 Visual Question Flow
               </h2>
-              <p className="text-xs text-[#737373]">
+              <p className="text-xs text-[#94A3B8]">
                 Forward-only branching prevents infinite loops automatically.
               </p>
             </div>
-            <span className="rounded-full bg-white px-2.5 py-1 text-xs font-medium text-[#5E5E5E] ring-1 ring-[#E5E5E3]">
+            <span className="rounded-full bg-white px-2.5 py-1 text-xs font-medium text-[#CBD5E1] ring-1 ring-[#E5E5E3]">
               {logicRules.length} {logicRules.length === 1 ? "rule" : "rules"}
             </span>
           </div>
@@ -125,16 +125,16 @@ export function WorkflowEditor({
               return (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-[#E5E5E3] bg-white p-4 shadow-2xs"
+                  className="rounded-xl border border-white/[0.1] bg-[#0D1020] p-4 shadow-2xs"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-2.5">
                       <QuestionTypeBadge type={q.type} number={idx + 1} />
-                      <span className="truncate text-sm font-medium text-[#191919]">
+                      <span className="truncate text-sm font-medium text-[#F8FAFC]">
                         {q.title}
                       </span>
                     </div>
-                    <span className="shrink-0 text-xs text-[#8C8C8C]">
+                    <span className="shrink-0 text-xs text-[#94A3B8]">
                       {qRules.length > 0
                         ? `${qRules.length} branch${qRules.length > 1 ? "es" : ""}`
                         : idx < ordered.length - 1
@@ -144,7 +144,7 @@ export function WorkflowEditor({
                   </div>
 
                   {qRules.length > 0 && (
-                    <div className="mt-3 space-y-2 border-t border-[#F0F0EE] pt-3">
+                    <div className="mt-3 space-y-2 border-t border-white/[0.07] pt-3">
                       {qRules.map((rule) => {
                         const targetInfo = rule.target_question_id
                           ? questionMap.get(rule.target_question_id)
@@ -152,10 +152,10 @@ export function WorkflowEditor({
                         return (
                           <div
                             key={rule.id}
-                            className="flex items-center justify-between gap-2 rounded-lg bg-[#F7F7F6] px-3 py-2 text-xs"
+                            className="flex items-center justify-between gap-2 rounded-lg bg-[#080A16] px-3 py-2 text-xs"
                           >
-                            <div className="flex flex-wrap items-center gap-1.5 text-[#191919]">
-                              <span className="font-semibold text-[#0445AF]">IF</span>
+                            <div className="flex flex-wrap items-center gap-1.5 text-[#F8FAFC]">
+                              <span className="font-semibold text-[#38BDF8]">IF</span>
                               <span>
                                 {
                                   OPERATORS.find(
@@ -166,12 +166,12 @@ export function WorkflowEditor({
                               {rule.condition_value !== null &&
                                 rule.condition_value !== undefined &&
                                 rule.condition_value !== "" && (
-                                  <code className="rounded bg-white px-1.5 py-0.5 font-mono text-[11px] ring-1 ring-[#E5E5E3]">
+                                  <code className="rounded bg-[#0D1020] px-1.5 py-0.5 font-mono text-[11px] ring-1 ring-[#E5E5E3]">
                                     {String(rule.condition_value)}
                                   </code>
                                 )}
-                              <ArrowRight className="h-3.5 w-3.5 text-[#737373]" />
-                              <span className="font-semibold text-emerald-700">
+                              <ArrowRight className="h-3.5 w-3.5 text-[#94A3B8]" />
+                              <span className="font-semibold text-emerald-300">
                                 {rule.action_type === "skip_to_end"
                                   ? "Skip to Thank You screen"
                                   : rule.action_type === "redirect_url"
@@ -185,7 +185,7 @@ export function WorkflowEditor({
                               type="button"
                               onClick={() => void onDeleteRule(rule.id)}
                               aria-label="Delete logic rule"
-                              className="rounded p-1 text-[#8C8C8C] hover:bg-rose-50 hover:text-rose-600"
+                              className="rounded p-1 text-[#94A3B8] hover:bg-rose-500/15 hover:text-rose-400"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -204,17 +204,17 @@ export function WorkflowEditor({
         <div className="lg:col-span-5">
           <form
             onSubmit={handleCreate}
-            className="sticky top-4 space-y-4 rounded-2xl border border-[#E5E5E3] bg-white p-5 shadow-2xs"
+            className="sticky top-4 space-y-4 rounded-2xl border border-white/[0.1] bg-[#0D1020] p-5 shadow-2xs"
           >
             <div className="flex items-center gap-2">
-              <GitBranch className="h-4 w-4 text-[#0445AF]" />
-              <h3 className="text-sm font-semibold text-[#191919]">
+              <GitBranch className="h-4 w-4 text-[#38BDF8]" />
+              <h3 className="text-sm font-semibold text-[#F8FAFC]">
                 Add Conditional Rule
               </h3>
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#5E5E5E]">
+              <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
                 When question
               </label>
               <select
@@ -229,7 +229,7 @@ export function WorkflowEditor({
                     setActionType("skip_to_end");
                   }
                 }}
-                className="w-full rounded-lg border border-[#E5E5E3] bg-white px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
               >
                 {ordered.map((q, idx) => (
                   <option key={q.id} value={q.id}>
@@ -240,13 +240,13 @@ export function WorkflowEditor({
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#5E5E5E]">
+              <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
                 Condition
               </label>
               <select
                 value={operator}
                 onChange={(e) => setOperator(e.target.value as LogicOperator)}
-                className="w-full rounded-lg border border-[#E5E5E3] bg-white px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
               >
                 {OPERATORS.map((op) => (
                   <option key={op.value} value={op.value}>
@@ -258,7 +258,7 @@ export function WorkflowEditor({
 
             {opMeta?.needsValue && (
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#5E5E5E]">
+                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
                   Value
                 </label>
                 {selectedSource && selectedSource.options.length > 0 ? (
@@ -266,7 +266,7 @@ export function WorkflowEditor({
                     value={conditionValue}
                     onChange={(e) => setConditionValue(e.target.value)}
                     required
-                    className="w-full rounded-lg border border-[#E5E5E3] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
                   >
                     <option value="">Choose option...</option>
                     {selectedSource.options.map((opt) => (
@@ -280,7 +280,7 @@ export function WorkflowEditor({
                     value={conditionValue}
                     onChange={(e) => setConditionValue(e.target.value)}
                     required
-                    className="w-full rounded-lg border border-[#E5E5E3] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
                   >
                     <option value="">Choose Yes or No...</option>
                     <option value="yes">Yes</option>
@@ -293,20 +293,20 @@ export function WorkflowEditor({
                     value={conditionValue}
                     onChange={(e) => setConditionValue(e.target.value)}
                     placeholder="Enter comparison value..."
-                    className="w-full rounded-lg border border-[#E5E5E3] px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
                   />
                 )}
               </div>
             )}
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-[#5E5E5E]">
+              <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
                 Then perform action
               </label>
               <select
                 value={actionType}
                 onChange={(e) => setActionType(e.target.value as LogicActionType)}
-                className="w-full rounded-lg border border-[#E5E5E3] bg-white px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
               >
                 {forwardTargets.length > 0 && (
                   <option value="jump_to_question">Jump to question</option>
@@ -318,13 +318,13 @@ export function WorkflowEditor({
 
             {actionType === "jump_to_question" && forwardTargets.length > 0 && (
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#5E5E5E]">
+                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
                   Destination question
                 </label>
                 <select
                   value={targetId || forwardTargets[0]?.id || ""}
                   onChange={(e) => setTargetId(e.target.value)}
-                  className="w-full rounded-lg border border-[#E5E5E3] bg-white px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
                 >
                   {forwardTargets.map((q) => {
                     const globalIdx = ordered.findIndex((x) => x.id === q.id);
@@ -340,7 +340,7 @@ export function WorkflowEditor({
 
             {actionType === "redirect_url" && (
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#5E5E5E]">
+                <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
                   Destination URL
                 </label>
                 <input
@@ -349,7 +349,7 @@ export function WorkflowEditor({
                   value={targetUrl}
                   onChange={(e) => setTargetUrl(e.target.value)}
                   placeholder="https://example.com/offer"
-                  className="w-full rounded-lg border border-[#E5E5E3] px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
                 />
               </div>
             )}
@@ -357,7 +357,7 @@ export function WorkflowEditor({
             <button
               type="submit"
               disabled={saving}
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#191919] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#2E2E2E] disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white transition hover:brightness-110 disabled:opacity-50"
             >
               <Plus className="h-4 w-4" />
               <span>{saving ? "Adding rule..." : "Add logic rule"}</span>

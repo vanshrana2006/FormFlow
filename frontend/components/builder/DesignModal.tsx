@@ -61,36 +61,36 @@ export function DesignModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/30 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/70 backdrop-blur-[1px]"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.16 }}
-            className="relative z-10 max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E5E5E3] bg-white p-6 shadow-[0_20px_50px_rgba(0,0,0,0.14)]"
+            className="relative z-10 max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/[0.1] bg-[#0D1020] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.14)]"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close design modal"
-              className="absolute right-4 top-4 rounded-lg p-1 text-[#8C8C8C] transition hover:bg-[#F3F3F2] hover:text-[#191919]"
+              className="absolute right-4 top-4 rounded-lg p-1 text-[#94A3B8] transition hover:bg-white/[0.08] hover:text-[#F8FAFC]"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F3F3F2] text-[#191919]">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/[0.08] text-[#F8FAFC]">
                 <Palette className="h-4 w-4" />
               </div>
               <div>
                 <h2
                   id="design-modal-title"
-                  className="text-base font-semibold text-[#191919]"
+                  className="text-base font-semibold text-[#F8FAFC]"
                 >
                   Design &amp; Customization
                 </h2>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-[#94A3B8]">
                   Colors, typography, layout alignment, and brand identity
                 </p>
               </div>
@@ -100,10 +100,10 @@ export function DesignModal({
               {/* Background Color */}
               <div>
                 <div className="mb-2 flex items-center justify-between">
-                  <label className="text-xs font-medium text-[#5E5E5E]">
+                  <label className="text-xs font-medium text-[#CBD5E1]">
                     Background color
                   </label>
-                  <span className="font-mono text-xs text-[#8C8C8C]">
+                  <span className="font-mono text-xs text-[#94A3B8]">
                     {theme.background_color}
                   </span>
                 </div>
@@ -126,7 +126,7 @@ export function DesignModal({
                         theme.background_color.toUpperCase() ===
                         preset.value.toUpperCase()
                           ? "ring-2 ring-[#191919] ring-offset-2"
-                          : "border-[#D4D4D1]"
+                          : "border-white/[0.18]"
                       }`}
                     />
                   ))}
@@ -140,7 +140,7 @@ export function DesignModal({
                         background_color: e.target.value,
                       })
                     }
-                    className="h-8 w-8 cursor-pointer rounded-full border border-[#E5E5E3] bg-transparent p-0"
+                    className="h-8 w-8 cursor-pointer rounded-full border border-white/[0.1] bg-transparent p-0"
                   />
                 </div>
               </div>
@@ -149,7 +149,7 @@ export function DesignModal({
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <div className="mb-2 flex items-center justify-between">
-                    <label className="text-xs font-medium text-[#5E5E5E]">
+                    <label className="text-xs font-medium text-[#CBD5E1]">
                       Button &amp; accent
                     </label>
                   </div>
@@ -178,13 +178,13 @@ export function DesignModal({
                       onChange={(e) =>
                         onChangeTheme({ ...theme, accent_color: e.target.value })
                       }
-                      className="h-7 w-7 cursor-pointer rounded-full border border-[#E5E5E3]"
+                      className="h-7 w-7 cursor-pointer rounded-full border border-white/[0.1]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs font-medium text-[#5E5E5E]">
+                  <label className="mb-2 block text-xs font-medium text-[#CBD5E1]">
                     Text color
                   </label>
                   <div className="flex items-center gap-2">
@@ -195,9 +195,9 @@ export function DesignModal({
                       onChange={(e) =>
                         onChangeTheme({ ...theme, text_color: e.target.value })
                       }
-                      className="h-8 w-8 cursor-pointer rounded border border-[#E5E5E3]"
+                      className="h-8 w-8 cursor-pointer rounded border border-white/[0.1]"
                     />
-                    <span className="font-mono text-xs text-[#5E5E5E]">
+                    <span className="font-mono text-xs text-[#CBD5E1]">
                       {theme.text_color || "#191919"}
                     </span>
                   </div>
@@ -209,7 +209,7 @@ export function DesignModal({
                 <div>
                   <label
                     htmlFor="design-font-select"
-                    className="mb-1.5 block text-xs font-medium text-[#5E5E5E]"
+                    className="mb-1.5 block text-xs font-medium text-[#CBD5E1]"
                   >
                     Typography
                   </label>
@@ -219,7 +219,7 @@ export function DesignModal({
                     onChange={(e) =>
                       onChangeTheme({ ...theme, font_family: e.target.value })
                     }
-                    className="w-full rounded-lg border border-[#E5E5E3] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
                   >
                     {FONT_OPTIONS.map((font) => (
                       <option key={font} value={font}>
@@ -231,7 +231,7 @@ export function DesignModal({
                 <div>
                   <label
                     htmlFor="design-font-size"
-                    className="mb-1.5 block text-xs font-medium text-[#5E5E5E]"
+                    className="mb-1.5 block text-xs font-medium text-[#CBD5E1]"
                   >
                     Question font size
                   </label>
@@ -241,7 +241,7 @@ export function DesignModal({
                     onChange={(e) =>
                       onChangeTheme({ ...theme, font_size: e.target.value })
                     }
-                    className="w-full rounded-lg border border-[#E5E5E3] bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-2 text-sm"
                   >
                     <option value="sm">Compact</option>
                     <option value="md">Standard</option>
@@ -253,7 +253,7 @@ export function DesignModal({
               {/* Alignment + Form Width + Button Style */}
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#5E5E5E]">
+                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
                     Alignment
                   </label>
                   <select
@@ -261,14 +261,14 @@ export function DesignModal({
                     onChange={(e) =>
                       onChangeTheme({ ...theme, alignment: e.target.value })
                     }
-                    className="w-full rounded-lg border border-[#E5E5E3] bg-white px-2.5 py-2 text-xs"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-2.5 py-2 text-xs"
                   >
                     <option value="left">Left</option>
                     <option value="center">Center</option>
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#5E5E5E]">
+                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
                     Width
                   </label>
                   <select
@@ -276,7 +276,7 @@ export function DesignModal({
                     onChange={(e) =>
                       onChangeTheme({ ...theme, form_width: e.target.value })
                     }
-                    className="w-full rounded-lg border border-[#E5E5E3] bg-white px-2.5 py-2 text-xs"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-2.5 py-2 text-xs"
                   >
                     <option value="narrow">Narrow</option>
                     <option value="medium">Medium</option>
@@ -284,7 +284,7 @@ export function DesignModal({
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#5E5E5E]">
+                  <label className="mb-1 block text-xs font-medium text-[#CBD5E1]">
                     Buttons
                   </label>
                   <select
@@ -292,7 +292,7 @@ export function DesignModal({
                     onChange={(e) =>
                       onChangeTheme({ ...theme, button_style: e.target.value })
                     }
-                    className="w-full rounded-lg border border-[#E5E5E3] bg-white px-2.5 py-2 text-xs"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#0D1020] px-2.5 py-2 text-xs"
                   >
                     <option value="rounded">Rounded</option>
                     <option value="pill">Pill</option>
@@ -306,7 +306,7 @@ export function DesignModal({
                 <div>
                   <label
                     htmlFor="design-button-text"
-                    className="mb-1 block text-xs font-medium text-[#5E5E5E]"
+                    className="mb-1 block text-xs font-medium text-[#CBD5E1]"
                   >
                     Button label
                   </label>
@@ -318,13 +318,13 @@ export function DesignModal({
                     onChange={(e) =>
                       onChangeTheme({ ...theme, button_text: e.target.value })
                     }
-                    className="w-full rounded-lg border border-[#E5E5E3] px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="design-logo-url"
-                    className="mb-1 block text-xs font-medium text-[#5E5E5E]"
+                    className="mb-1 block text-xs font-medium text-[#CBD5E1]"
                   >
                     Brand logo URL (optional)
                   </label>
@@ -339,7 +339,7 @@ export function DesignModal({
                       })
                     }
                     placeholder="https://.../logo.png"
-                    className="w-full rounded-lg border border-[#E5E5E3] px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
                   />
                 </div>
               </div>
@@ -347,7 +347,7 @@ export function DesignModal({
               <div>
                 <label
                   htmlFor="design-bg-image-url"
-                  className="mb-1 block text-xs font-medium text-[#5E5E5E]"
+                  className="mb-1 block text-xs font-medium text-[#CBD5E1]"
                 >
                   Background image URL (optional)
                 </label>
@@ -362,7 +362,7 @@ export function DesignModal({
                     })
                   }
                   placeholder="https://.../backdrop.jpg"
-                  className="w-full rounded-lg border border-[#E5E5E3] px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-white/[0.1] px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -371,7 +371,7 @@ export function DesignModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg bg-[#191919] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#2E2E2E]"
+                className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white transition hover:brightness-110"
               >
                 Done
               </button>

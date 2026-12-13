@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { authService, type AuthSession } from "@/services/authService";
@@ -17,6 +24,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 function isPublicRoute(pathname: string): boolean {
   return (
+    pathname === "/" ||
     pathname === "/login" ||
     pathname.startsWith("/form/") ||
     pathname.startsWith("/p/")
@@ -50,6 +58,23 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (publicRoute) {
       setLoading(false);
+      // On homepage, check session passively if user already has a token
+      if (pathname === "/" && !sessionRef.current) {
+        try {
+          const hasStoredToken = Boolean(
+            typeof window !== "undefined" &&
+              window.localStorage.getItem("ff_auth_token")
+          );
+          if (hasStoredToken) {
+            void authService
+              .me()
+              .then(setSession)
+              .catch(() => setSession(null));
+          }
+        } catch {
+          // ignore storage unavailability
+        }
+      }
       return;
     }
     if (sessionRef.current) {
@@ -57,7 +82,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return;
     }
     void refreshSession();
-  }, [publicRoute, refreshSession]);
+  }, [pathname, publicRoute, refreshSession]);
 
   const logout = useCallback(async () => {
     await authService.logout();
@@ -67,10 +92,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   if (!publicRoute && loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F7F7F6]">
-        <div className="flex items-center gap-2 text-sm text-[#5E5E5E]">
-          <Loader2 className="h-4 w-4 animate-spin" />
-          <span>Checking session...</span>
+      <div className="flex min-h-screen items-center justify-center bg-[#05050A]">
+        <div className="flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-[#0D1020]/90 px-4 py-2 text-sm text-[#CBD5E1] shadow-[0_0_32px_-8px_rgba(139,92,246,0.45)] backdrop-blur-xl">
+          <Loader2 className="h-4 w-4 animate-spin text-[#A78BFA]" />
+          <span>Synchronizing workspace...</span>
         </div>
       </div>
     );

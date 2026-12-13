@@ -25,11 +25,60 @@ function attachConsoleWatch(page: Page, errors: string[]) {
 async function loginAsDemo(page: Page) {
   await page.goto("/login");
   await page.getByRole("button", { name: /use demo/i }).click();
-  await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByText("Customer Feedback Survey")).toBeVisible();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(
+    page.getByRole("heading", { name: "Customer Feedback Survey" })
+  ).toBeVisible();
 }
 
 test.describe.serial("FormFlow Complete Playwright E2E & Responsive Suite", () => {
+  test("3D Landing Universe: Hero, 5 destinations, Scroll section, InteractiveFormDemo, and responsive mobile", async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    attachConsoleWatch(page, errors);
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+
+    await expect(
+      page.getByRole("heading", { name: /forms are just the beginning\./i })
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: /start creating/i }).first()).toBeVisible();
+    await expect(page.getByRole("button", { name: /explore formflow/i })).toBeVisible();
+
+    const destChecks = [
+      { tab: /create/i, tagline: "Visual Studio Builder" },
+      { tab: /experience/i, tagline: "Fluid Respondent Stage" },
+      { tab: /connect/i, tagline: "Incoming Signals & Contacts" },
+      { tab: /analyze/i, tagline: "Live Response Telemetry" },
+      { tab: /automate/i, tagline: "Idempotent Workflows" },
+    ];
+    for (const d of destChecks) {
+      await page.getByRole("tab", { name: d.tab }).click();
+      await expect(page.getByRole("heading", { name: d.tagline })).toBeVisible();
+    }
+
+    // Interactive product demo on landing page
+    await page.getByRole("button", { name: /continue/i }).first().click();
+    await expect(page.getByText(/how important is spatial motion/i)).toBeVisible();
+
+    // Check mobile viewport (390x844 & 360x800) zero horizontal overflow
+    for (const vp of [
+      { width: 390, height: 844 },
+      { width: 360, height: 800 },
+    ]) {
+      await page.setViewportSize(vp);
+      await page.waitForTimeout(150);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth
+      );
+      expect(overflow, `Landing overflow at ${vp.width}x${vp.height}`).toBeLessThanOrEqual(2);
+    }
+
+    expect(errors).toEqual([]);
+  });
+
   test("TESTS 1-4 & 9: Create form, welcome screen + Start preview, publish, public submit, results & CSV export", async ({
     page,
   }) => {
@@ -258,20 +307,26 @@ test.describe.serial("FormFlow Complete Playwright E2E & Responsive Suite", () =
     // TEST 7: Duplicate "Playwright E2E Audit Form"
     await page.getByRole("button", { name: "Actions for Playwright E2E Audit Form" }).click();
     await page.getByRole("button", { name: /^duplicate$/i }).click();
-    await expect(page.getByText("Playwright E2E Audit Form (Copy)")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Playwright E2E Audit Form (Copy)" })
+    ).toBeVisible();
 
     // TEST 8: Delete the duplicated copy -> reload -> confirm deleted
     await page.getByRole("button", { name: "Actions for Playwright E2E Audit Form (Copy)" }).click();
     await page.getByRole("button", { name: /^delete$/i }).click();
     await page.getByRole("dialog").getByRole("button", { name: /delete form/i }).click();
     await page.reload();
-    await expect(page.getByText("Playwright E2E Audit Form (Copy)")).toHaveCount(0);
-    await expect(page.getByText("Playwright E2E Audit Form")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Playwright E2E Audit Form (Copy)" })
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("heading", { name: "Playwright E2E Audit Form" })
+    ).toBeVisible();
 
     // TEST 12: Visit every sidebar route & verify rendering
     const navRoutes = [
       { link: /overview/i, url: /\/overview$/ },
-      { link: /^forms\b/i, url: /\/$/ },
+      { link: /^forms\b/i, url: /\/dashboard$/ },
       { link: /insights/i, url: /\/insights$/ },
       { link: /contacts/i, url: /\/contacts$/ },
       { link: /automations/i, url: /\/automations$/ },
@@ -302,8 +357,12 @@ test.describe.serial("FormFlow Complete Playwright E2E & Responsive Suite", () =
     const errors: string[] = [];
     attachConsoleWatch(page, errors);
 
-    // TEST 15: Unauthenticated access redirects to /login
+    // TEST 15: Unauthenticated protected route redirects to /login while / serves 3D landing
     await page.goto("/");
+    await expect(
+      page.getByRole("heading", { name: /forms are just the beginning\./i })
+    ).toBeVisible();
+    await page.goto("/dashboard");
     await expect(page).toHaveURL(/\/login$/);
 
     // Unauthenticated API rejection
@@ -335,7 +394,7 @@ test.describe.serial("FormFlow Complete Playwright E2E & Responsive Suite", () =
     await p2.locator("input[type='password']").nth(0).fill("secretpass9");
     await p2.locator("input[type='password']").nth(1).fill("secretpass9");
     await p2.getByRole("button", { name: /create workspace/i }).click();
-    await expect(p2).toHaveURL(/\/$/);
+    await expect(p2).toHaveURL(/\/dashboard$/);
     await expect(p2.getByText("Customer Feedback Survey")).toHaveCount(0);
     await expect(p2.getByRole("heading", { name: "Create your first form" })).toBeVisible();
     await ctx2.close();
@@ -351,7 +410,7 @@ test.describe.serial("FormFlow Complete Playwright E2E & Responsive Suite", () =
       { width: 390, height: 844 },
       { width: 360, height: 800 },
     ];
-    await page.goto("/");
+    await page.goto("/dashboard");
     for (const vp of viewports) {
       await page.setViewportSize(vp);
       await page.waitForTimeout(150);
@@ -531,7 +590,7 @@ test.describe.serial("FormFlow Complete Playwright E2E & Responsive Suite", () =
     // Edit description & IMMEDIATELY navigate via Back to workspace link (tests pending flush without wait)
     await page.getByLabel("Question description").fill("Persisted via nav flush");
     await page.getByRole("link", { name: /back to workspace/i }).click();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/dashboard$/);
 
     // Reopen builder & verify swapped order + description persisted
     await page.goto(`/forms/${qaFormId}/edit`);
@@ -658,7 +717,7 @@ test.describe.serial("FormFlow Complete Playwright E2E & Responsive Suite", () =
     await ap.locator("input[type='password']").nth(0).fill("relpass123");
     await ap.locator("input[type='password']").nth(1).fill("relpass123");
     await ap.getByRole("button", { name: /create workspace/i }).click();
-    await expect(ap).toHaveURL(/\/$/);
+    await expect(ap).toHaveURL(/\/dashboard$/);
 
     // Sign out -> Sign back in cleanly
     await ap.getByRole("button", { name: "Sign out" }).first().click();
@@ -670,7 +729,7 @@ test.describe.serial("FormFlow Complete Playwright E2E & Responsive Suite", () =
     await expect(loginEmailInput).toHaveValue(qaEmail);
     await ap.locator("input[type='password']").first().fill("relpass123");
     await ap.locator("form").getByRole("button", { name: /^sign in$/i }).click();
-    await expect(ap).toHaveURL(/\/$/);
+    await expect(ap).toHaveURL(/\/dashboard$/);
 
     // Workspace rename & Team member addition -> reload persistence
     await ap.goto("/team");

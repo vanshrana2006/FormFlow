@@ -67,20 +67,20 @@ export function ShareModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/30 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/70 backdrop-blur-[1px]"
           />
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.16 }}
-            className="relative z-10 w-full max-w-md rounded-2xl border border-[#E5E5E3] bg-white p-6 shadow-[0_20px_50px_rgba(0,0,0,0.14)]"
+            className="relative z-10 w-full max-w-md rounded-2xl border border-white/[0.1] bg-[#0D1020] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.14)]"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close share modal"
-              className="absolute right-4 top-4 rounded-lg p-1 text-[#8C8C8C] transition hover:bg-[#F3F3F2] hover:text-[#191919]"
+              className="absolute right-4 top-4 rounded-lg p-1 text-[#94A3B8] transition hover:bg-white/[0.08] hover:text-[#F8FAFC]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -89,8 +89,8 @@ export function ShareModal({
               <div
                 className={`flex h-10 w-10 items-center justify-center rounded-full ${
                   isPublished
-                    ? "bg-emerald-50 text-emerald-700"
-                    : "bg-[#F3F3F2] text-[#5E5E5E]"
+                    ? "bg-emerald-500/15 text-emerald-300"
+                    : "bg-white/[0.08] text-[#CBD5E1]"
                 }`}
               >
                 {isPublished ? (
@@ -102,11 +102,11 @@ export function ShareModal({
               <div>
                 <h2
                   id="share-modal-title"
-                  className="text-base font-semibold text-[#191919]"
+                  className="text-base font-semibold text-[#F8FAFC]"
                 >
                   {isPublished ? "Your form is live" : "Publish your form"}
                 </h2>
-                <p className="text-xs text-[#737373]">
+                <p className="text-xs text-[#94A3B8]">
                   {isPublished
                     ? "Anyone with the link can submit responses without signing in."
                     : "Publish to generate a shareable public URL and collect responses."}
@@ -117,7 +117,7 @@ export function ShareModal({
             {isPublished ? (
               <div className="mt-5 space-y-4">
                 <div>
-                  <label className="mb-1.5 block text-xs font-medium text-[#5E5E5E]">
+                  <label className="mb-1.5 block text-xs font-medium text-[#CBD5E1]">
                     Shareable public link
                   </label>
                   <div className="flex items-center gap-2">
@@ -126,12 +126,12 @@ export function ShareModal({
                       readOnly
                       value={fullShareUrl}
                       aria-label="Public form URL"
-                      className="min-w-0 flex-1 rounded-lg border border-[#E5E5E3] bg-[#FAFAFA] px-3 py-2 text-xs font-medium text-[#191919] outline-none"
+                      className="min-w-0 flex-1 rounded-lg border border-white/[0.1] bg-[#0B0E1D] px-3 py-2 text-xs font-medium text-[#F8FAFC] outline-none"
                     />
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#191919] px-3 py-2 text-xs font-medium text-white transition hover:bg-[#2E2E2E]"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#7C3AED] px-3 py-2 text-xs font-medium text-white transition hover:brightness-110"
                     >
                       {copied ? (
                         <>
@@ -148,12 +148,12 @@ export function ShareModal({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-[#E5E5E3] pt-4">
+                <div className="flex items-center justify-between border-t border-white/[0.1] pt-4">
                   <button
                     type="button"
                     onClick={onUnpublish}
                     disabled={publishing}
-                    className="rounded-lg border border-[#E5E5E3] bg-white px-3 py-1.5 text-xs font-medium text-[#5E5E5E] transition hover:bg-[#F3F3F2] hover:text-[#191919] disabled:opacity-50"
+                    className="rounded-lg border border-white/[0.1] bg-[#0D1020] px-3 py-1.5 text-xs font-medium text-[#CBD5E1] transition hover:bg-white/[0.08] hover:text-[#F8FAFC] disabled:opacity-50"
                   >
                     {publishing ? "Updating..." : "Unpublish"}
                   </button>
@@ -161,7 +161,7 @@ export function ShareModal({
                   <Link
                     href={sharePath}
                     target="_blank"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E5E3] bg-white px-3.5 py-1.5 text-xs font-medium text-[#191919] transition hover:bg-[#F3F3F2]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#0D1020] px-3.5 py-1.5 text-xs font-medium text-[#F8FAFC] transition hover:bg-white/[0.08]"
                   >
                     <span>Open live form</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -175,7 +175,7 @@ export function ShareModal({
                     Add at least one question before publishing this form.
                   </p>
                 ) : (
-                  <p className="rounded-lg bg-[#F7F7F6] p-3 text-xs text-[#5E5E5E]">
+                  <p className="rounded-lg bg-[#080A16] p-3 text-xs text-[#CBD5E1]">
                     Ready to publish <strong>{form.title}</strong> with{" "}
                     {form.questions.length}{" "}
                     {form.questions.length === 1 ? "question" : "questions"}.
@@ -186,7 +186,7 @@ export function ShareModal({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="rounded-lg border border-[#E5E5E3] bg-white px-4 py-2 text-sm font-medium text-[#191919] transition hover:bg-[#F3F3F2]"
+                    className="rounded-lg border border-white/[0.1] bg-[#0D1020] px-4 py-2 text-sm font-medium text-[#F8FAFC] transition hover:bg-white/[0.08]"
                   >
                     Cancel
                   </button>
@@ -194,7 +194,7 @@ export function ShareModal({
                     type="button"
                     onClick={onPublish}
                     disabled={publishing || form.questions.length === 0}
-                    className="rounded-lg bg-[#191919] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#2E2E2E] disabled:opacity-50"
+                    className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white transition hover:brightness-110 disabled:opacity-50"
                   >
                     {publishing ? "Publishing..." : "Publish form"}
                   </button>

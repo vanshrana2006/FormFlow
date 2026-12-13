@@ -15,11 +15,11 @@ export function FieldLabel({
     <div className="mb-1.5 flex items-center justify-between">
       <label
         htmlFor={htmlFor}
-        className="block text-xs font-medium text-[#4A5060]"
+        className="block text-xs font-medium text-[#CBD5E1]"
       >
         {children}
       </label>
-      {hint && <span className="text-[11px] text-[#747B8C]">{hint}</span>}
+      {hint && <span className="text-[11px] text-[#94A3B8]">{hint}</span>}
     </div>
   );
 }
@@ -30,7 +30,7 @@ export function TextInput({
 }: React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
-      className={`w-full rounded-xl border border-[#E2E6F0] bg-white px-3.5 py-2 text-sm text-[#171923] shadow-[0_1px_2px_rgba(23,25,35,0.03)] outline-none transition placeholder:text-[#9AA1B2] hover:border-[#CBD2E1] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15 disabled:bg-[#F8F9FC] disabled:text-[#747B8C] ${className}`}
+      className={`w-full rounded-xl border border-white/[0.12] bg-[#0B0E1D]/90 px-3.5 py-2 text-sm text-[#F8FAFC] shadow-2xs outline-none transition placeholder:text-[#64748B] hover:border-white/[0.22] focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/25 disabled:bg-[#090B16] disabled:text-[#64748B] ${className}`}
       {...props}
     />
   );
@@ -42,7 +42,7 @@ export function TextArea({
 }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
     <textarea
-      className={`w-full resize-none rounded-xl border border-[#E2E6F0] bg-white px-3.5 py-2 text-sm text-[#171923] shadow-[0_1px_2px_rgba(23,25,35,0.03)] outline-none transition placeholder:text-[#9AA1B2] hover:border-[#CBD2E1] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15 disabled:bg-[#F8F9FC] disabled:text-[#747B8C] ${className}`}
+      className={`w-full resize-none rounded-xl border border-white/[0.12] bg-[#0B0E1D]/90 px-3.5 py-2 text-sm text-[#F8FAFC] shadow-2xs outline-none transition placeholder:text-[#64748B] hover:border-white/[0.22] focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/25 disabled:bg-[#090B16] disabled:text-[#64748B] ${className}`}
       {...props}
     />
   );
@@ -55,7 +55,7 @@ export function SelectInput({
 }: React.SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <select
-      className={`rounded-xl border border-[#E2E6F0] bg-white px-3 py-2 text-xs font-medium text-[#171923] shadow-[0_1px_2px_rgba(23,25,35,0.03)] outline-none transition hover:border-[#CBD2E1] focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15 disabled:bg-[#F8F9FC] ${className}`}
+      className={`rounded-xl border border-white/[0.12] bg-[#0B0E1D] px-3 py-2 text-xs font-medium text-[#F8FAFC] shadow-2xs outline-none transition hover:border-white/[0.22] focus:border-[#8B5CF6] focus:ring-2 focus:ring-[#8B5CF6]/25 disabled:bg-[#090B16] ${className}`}
       {...props}
     >
       {children}

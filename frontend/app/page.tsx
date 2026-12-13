@@ -1,5 +1,5 @@
-import { DashboardClient } from "@/components/dashboard/DashboardClient";
+import { LandingUniverseClient } from "@/components/landing/LandingUniverseClient";
 
 export default function HomePage() {
-  return <DashboardClient />;
+  return <LandingUniverseClient />;
 }

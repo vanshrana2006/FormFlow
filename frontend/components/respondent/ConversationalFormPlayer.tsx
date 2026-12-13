@@ -416,13 +416,16 @@ export function ConversationalFormPlayer({
     >
       {/* Top Progress Bar */}
       {showProgressBar && (
-        <div className="fixed left-0 right-0 top-0 z-30 h-1 bg-black/10">
+        <div className="fixed left-0 right-0 top-0 z-30 h-1.5 bg-black/15">
           <motion.div
             className="h-full"
-            style={{ backgroundColor: accent }}
+            style={{
+              backgroundColor: accent,
+              boxShadow: `0 0 14px ${accent}`,
+            }}
             initial={{ width: 0 }}
             animate={{ width: `${progressPercent}%` }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
+            transition={{ duration: 0.35, ease: "easeOut" }}
           />
         </div>
       )}
@@ -707,14 +710,15 @@ export function ConversationalFormPlayer({
         </div>
 
         {!completed && !onWelcome && totalQuestions > 0 && (
-          <div className="flex items-center overflow-hidden rounded-lg border border-[#E5E5E3] bg-white shadow-xs">
+          <div className="flex items-center overflow-hidden rounded-xl border border-white/15 bg-black/10 backdrop-blur-md shadow-xs">
             <button
               type="button"
               onClick={handlePrev}
               disabled={(historyStack.length <= 1 && !welcomeEnabled) || submitting}
               aria-label="Previous question"
               title="Previous question (Arrow Up)"
-              className="flex h-8 w-8 items-center justify-center border-r border-[#E5E5E3] text-[#191919] transition hover:bg-[#F3F3F2] disabled:opacity-35"
+              style={{ color: ink }}
+              className="flex h-8 w-8 items-center justify-center border-r border-white/15 transition hover:bg-black/10 disabled:opacity-35"
             >
               <ArrowUp className="h-4 w-4" />
             </button>
@@ -724,7 +728,8 @@ export function ConversationalFormPlayer({
               disabled={submitting}
               aria-label="Next question"
               title="Next question (Arrow Down)"
-              className="flex h-8 w-8 items-center justify-center text-[#191919] transition hover:bg-[#F3F3F2] disabled:opacity-35"
+              style={{ color: ink }}
+              className="flex h-8 w-8 items-center justify-center transition hover:bg-black/10 disabled:opacity-35"
             >
               <ArrowDown className="h-4 w-4" />
             </button>
