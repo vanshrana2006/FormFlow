@@ -10,7 +10,6 @@ import {
   FolderKanban,
   Home,
   KeyRound,
-  Layers,
   LayoutTemplate,
   Loader2,
   LogOut,
@@ -24,6 +23,7 @@ import {
   Zap,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { FormFlowLogo } from "@/components/common/FormFlowLogo";
 import { useToast } from "@/components/common/ToastProvider";
 import { extractErrorMessage } from "@/lib/api";
 import { authService } from "@/services/authService";
@@ -136,21 +136,14 @@ export function WorkspaceSidebar({
             href="/dashboard"
             onClick={onNavigate}
             title="FormFlow Studio"
-            className="group flex items-center gap-2.5"
+            className="group flex items-center"
           >
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-white/20 bg-[#F4F3EE] text-[#08080A] transition group-hover:border-[#D4FF00] group-hover:bg-[#D4FF00]">
-              <Layers className="h-3.5 w-3.5" />
-            </div>
-            {!collapsed && (
-              <div>
-                <span className="font-display block text-[15px] font-semibold leading-none tracking-[-0.02em] text-[#F4F3EE]">
-                  FormFlow
-                </span>
-                <span className="font-mono-tech mt-1 block text-[9px] font-medium uppercase tracking-[0.16em] text-[#7A7B86]">
-                  STUDIO // V2
-                </span>
-              </div>
-            )}
+            <FormFlowLogo
+              size="sm"
+              surface="dark"
+              subtitle="STUDIO // V2"
+              collapsed={collapsed}
+            />
           </Link>
 
           {!collapsed && onToggleCollapse && (

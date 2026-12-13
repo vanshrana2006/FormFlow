@@ -26,10 +26,51 @@ const fontMono = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://formflow-studio-tau.vercel.app";
+
 export const metadata: Metadata = {
-  title: "FormFlow — Conversational Architecture & Telemetry",
+  metadataBase: new URL(SITE_URL),
+  applicationName: "FormFlow",
+  title: {
+    default: "FormFlow — Conversational Form Builder",
+    template: "%s | FormFlow",
+  },
   description:
-    "Forms are just the beginning. Create extraordinary experiences, collect meaningful responses, and understand what people really think.",
+    "Create conversational forms, multi-page branching workflows, and real-time response analytics with FormFlow.",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: ["/favicon.svg"],
+    apple: [
+      { url: "/apple-icon", sizes: "180x180", type: "image/png" },
+      { url: "/apple-touch-icon.svg", type: "image/svg+xml" },
+    ],
+  },
+  openGraph: {
+    type: "website",
+    siteName: "FormFlow",
+    title: "FormFlow — Conversational Form Builder",
+    description:
+      "Create conversational forms, multi-page branching workflows, and real-time response analytics with FormFlow.",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "FormFlow — Conversational Form Builder",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "FormFlow — Conversational Form Builder",
+    description:
+      "Create conversational forms, multi-page branching workflows, and real-time response analytics with FormFlow.",
+    images: ["/opengraph-image"],
+  },
 };
 
 export default function RootLayout({

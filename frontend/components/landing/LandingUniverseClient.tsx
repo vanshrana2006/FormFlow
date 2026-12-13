@@ -9,9 +9,12 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Layers,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import {
+  FormFlowLogo,
+  FormFlowMark,
+} from "@/components/common/FormFlowLogo";
 import { MagneticButton } from "@/components/common/MagneticButton";
 import { MotionText } from "@/components/common/MotionText";
 import {
@@ -111,13 +114,8 @@ export function LandingUniverseClient() {
         {/* TOP ARCHITECTURAL HEADER */}
         <header className="glass-header fixed inset-x-0 top-0 z-50 border-b border-white/[0.12]">
           <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8">
-            <Link href="/" className="group flex items-center gap-3">
-              <div className="flex h-7 w-7 items-center justify-center rounded-[3px] bg-[#F4F3EE] text-[#08080A] transition group-hover:bg-[#D4FF00]">
-                <Layers className="h-3.5 w-3.5" />
-              </div>
-              <span className="font-display text-sm font-bold tracking-[0.06em] uppercase text-[#F4F3EE]">
-                FORMFLOW
-              </span>
+            <Link href="/" className="group flex items-center" aria-label="FormFlow Home">
+              <FormFlowLogo size="sm" surface="dark" uppercaseWordmark />
             </Link>
 
             <nav
@@ -476,7 +474,10 @@ export function LandingUniverseClient() {
           </div>
 
           <div className="mx-auto mt-16 flex max-w-[1440px] flex-col justify-between gap-4 border-t border-white/[0.12] px-4 pt-8 font-mono-tech text-xs text-[#71717A] sm:flex-row sm:items-center sm:px-8">
-            <span>FF // FORMFLOW CONVERSATIONAL STUDIO</span>
+            <span className="inline-flex items-center gap-2">
+              <FormFlowMark size="xs" surface="dark" />
+              <span>FF // FORMFLOW CONVERSATIONAL STUDIO</span>
+            </span>
             <div className="flex flex-wrap gap-6">
               <Link href="/dashboard" className="transition hover:text-[#F4F3EE]">
                 STUDIO

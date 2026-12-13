@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { FormFlowMark } from "@/components/common/FormFlowLogo";
 
 export function CustomCursor() {
   const reduced = useReducedMotion();
@@ -94,6 +95,7 @@ export function TransitionManager({
               <span>Calibration</span>
             </div>
             <div className="mx-auto flex flex-col items-center">
+              <FormFlowMark size="md" surface="dark" className="mb-3" />
               <div className="h-px w-32 overflow-hidden bg-white/15">
                 <motion.div
                   initial={{ x: "-100%" }}

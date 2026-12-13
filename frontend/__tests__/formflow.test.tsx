@@ -3,6 +3,7 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ToastProvider } from "@/components/common/ToastProvider";
+import { FormFlowLogo, FormFlowMark } from "@/components/common/FormFlowLogo";
 import { DashboardClient } from "@/components/dashboard/DashboardClient";
 import { CreateFormModal } from "@/components/dashboard/CreateFormModal";
 import { AddContentModal } from "@/components/builder/AddContentModal";
@@ -937,5 +938,24 @@ describe("3D Landing Universe & Interactive Demo", () => {
     expect(
       screen.getByRole("link", { name: /configure integrations/i })
     ).toHaveAttribute("href", "/integrations");
+  });
+
+  it("renders FormFlowLogo and FormFlowMark across dark, light, collapsed, and auto surfaces", () => {
+    const { rerender } = render(
+      <FormFlowLogo surface="dark" subtitle="STUDIO // V2" />
+    );
+    expect(screen.getByText("FormFlow")).toHaveClass("text-[#F4F3EE]");
+    expect(screen.getByText("STUDIO // V2")).toBeInTheDocument();
+
+    rerender(<FormFlowLogo surface="light" />);
+    expect(screen.getByText("FormFlow")).toHaveClass("text-[#111113]");
+
+    rerender(<FormFlowLogo surface="dark" collapsed />);
+    expect(screen.queryByText("FormFlow")).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "FormFlow" })).toBeInTheDocument();
+
+    rerender(<FormFlowMark variant="glyph" surface="auto" decorative={false} />);
+    const glyphSvg = screen.getByRole("img", { name: "FormFlow" });
+    expect(glyphSvg.querySelector("path")).toHaveAttribute("fill", "currentColor");
   });
 });

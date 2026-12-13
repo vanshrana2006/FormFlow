@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Building2, Menu, Users, X } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { FormFlowMark } from "@/components/common/FormFlowLogo";
 import { WorkspaceSidebar } from "@/components/layout/WorkspaceSidebar";
 
 interface WorkspaceShellProps {
@@ -125,6 +126,14 @@ export function WorkspaceShell({
             >
               <Menu className="h-4 w-4" />
             </button>
+
+            <Link
+              href="/dashboard"
+              aria-label="FormFlow Workspace"
+              className="group shrink-0 md:hidden"
+            >
+              <FormFlowMark size="sm" surface="dark" />
+            </Link>
 
             <div className="min-w-0">
               <div className="flex items-center gap-2.5">

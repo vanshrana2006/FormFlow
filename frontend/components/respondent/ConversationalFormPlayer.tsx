@@ -13,6 +13,7 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
+import { FormFlowMark } from "@/components/common/FormFlowLogo";
 import { QuestionAnswerInput } from "@/components/questions/QuestionAnswerInput";
 import {
   ApiValidationError,
@@ -723,8 +724,16 @@ export function ConversationalFormPlayer({
 
       {/* Bottom Navigation Controls */}
       <footer className="relative z-20 flex items-center justify-between px-6 py-4">
-        <div className="text-xs" style={{ color: mutedInk }}>
-          Powered by <strong style={{ color: ink }}>FormFlow</strong>
+        <div className="inline-flex items-center gap-1.5 text-xs" style={{ color: mutedInk }}>
+          <FormFlowMark
+            size="xs"
+            variant="glyph"
+            surface="auto"
+            className="h-3.5 w-3.5"
+          />
+          <span>
+            Powered by <strong style={{ color: ink }}>FormFlow</strong>
+          </span>
         </div>
 
         {!completed && !onWelcome && totalQuestions > 0 && (

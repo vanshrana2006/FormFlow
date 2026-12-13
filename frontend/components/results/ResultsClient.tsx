@@ -22,6 +22,7 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { FormFlowMark } from "@/components/common/FormFlowLogo";
 import { QuestionTypeBadge } from "@/components/common/QuestionTypeBadge";
 import { Badge, EmptyState, MetricCard } from "@/components/ui";
 import {
@@ -260,6 +261,13 @@ export function ResultsClient({ formId }: ResultsClientProps) {
             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] text-[#8E9099] transition hover:bg-white/[0.08] hover:text-[#F4F3EE]"
           >
             <ArrowLeft className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/dashboard"
+            aria-label="FormFlow Studio"
+            className="group hidden shrink-0 sm:inline-flex"
+          >
+            <FormFlowMark size="sm" surface="dark" />
           </Link>
           <div className="min-w-0">
             <div className="flex items-center gap-2">

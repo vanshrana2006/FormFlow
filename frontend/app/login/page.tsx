@@ -10,7 +10,6 @@ import {
   Eye,
   EyeOff,
   KeyRound,
-  Layers,
   Loader2,
   Lock,
   Mail,
@@ -18,6 +17,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { FormFlowLogo } from "@/components/common/FormFlowLogo";
 import { GlassPanel } from "@/components/common/GlassPanel";
 import { useToast } from "@/components/common/ToastProvider";
 import { extractErrorMessage } from "@/lib/api";
@@ -211,18 +211,12 @@ export default function LoginPage() {
       {/* Left Architectural Studio Showcase */}
       <div className="bg-studio-dots relative hidden flex-col justify-between overflow-hidden border-r border-white/[0.09] bg-[#08080A] p-12 text-[#F4F3EE] lg:col-span-5 lg:flex">
         <div className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-6">
-          <Link href="/" className="group flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/20 bg-[#F4F3EE] text-[#08080A] transition group-hover:border-[#D4FF00] group-hover:bg-[#D4FF00]">
-              <Layers className="h-4 w-4" />
-            </div>
-            <div>
-              <span className="font-display text-lg font-semibold tracking-[-0.02em]">
-                FormFlow
-              </span>
-              <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#7A7B86]">
-                STUDIO // AUTH_GATE
-              </p>
-            </div>
+          <Link href="/" className="group flex items-center" aria-label="FormFlow Home">
+            <FormFlowLogo
+              size="lg"
+              surface="dark"
+              subtitle="STUDIO // AUTH_GATE"
+            />
           </Link>
           <Link
             href="/"
@@ -295,13 +289,8 @@ export default function LoginPage() {
       <div className="bg-cosmos flex flex-col items-center justify-center px-4 py-10 sm:px-8 lg:col-span-7">
         <GlassPanel glow className="w-full max-w-md border-white/[0.14] bg-[#0F0F13] p-7 sm:p-8">
           <div className="mb-6 flex items-center justify-between lg:hidden">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-white/20 bg-[#F4F3EE] text-[#08080A]">
-                <Layers className="h-4 w-4" />
-              </div>
-              <span className="font-display text-base font-semibold tracking-tight text-[#F4F3EE]">
-                FormFlow
-              </span>
+            <Link href="/" className="group flex items-center" aria-label="FormFlow Home">
+              <FormFlowLogo size="md" surface="dark" />
             </Link>
             <Link
               href="/"
