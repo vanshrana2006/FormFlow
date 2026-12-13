@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --bg-app: #f5f6fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8f9fc;
+  --border-subtle: #e2e6f0;
+  --border-strong: #cbd2e1;
+  --text-primary: #171923;
+  --text-secondary: #747b8c;
+  --text-muted: #8f96a6;
+  --accent-primary: #4f46e5;
+  --accent-blue: #4f46e5;
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  --font-lora: "Lora", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bg-studio-dots {
+  background-color: #f1f3f9;
+  background-image: radial-gradient(#d3d9e6 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.glass-header {
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: #e0e7ff;
+  color: #171923;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd2e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

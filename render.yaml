@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: formflow-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && python -m app.seed && uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: APP_NAME
+        value: FormFlow
+      - key: DATABASE_URL
+        fromDatabase:
+          name: formflow-db
+          property: connectionString
+      - key: CREDENTIAL_SECRET
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: TRUSTED_HOSTS
+        sync: false
+      - key: RATE_LIMIT_BACKEND
+        value: auto
+      - key: REDIS_URL
+        sync: false
+
+databases:
+  - name: formflow-db
+    plan: free
+    databaseName: formflow
+    user: formflow

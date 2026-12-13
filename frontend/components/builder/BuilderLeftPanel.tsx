@@ -1,0 +1,411 @@
+"use client";
+
+import React, { useState } from "react";
+import {
+  DndContext,
+  DragEndEvent,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import {
+  Copy,
+  FilePlus2,
+  GripVertical,
+  HeartHandshake,
+  Plus,
+  Sparkles,
+  Trash2,
+} from "lucide-react";
+import { QuestionTypeBadge } from "@/components/common/QuestionTypeBadge";
+import type { FormPage, Question } from "@/types/form";
+
+interface SortableQuestionRowProps {
+  question: Question;
+  index: number;
+  selected: boolean;
+  onSelect: () => void;
+  onDuplicate: () => void;
+  onDelete: () => void;
+}
+
+function SortableQuestionRow({
+  question,
+  index,
+  selected,
+  onSelect,
+  onDuplicate,
+  onDelete,
+}: SortableQuestionRowProps) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: question.id });
+
+  const style: React.CSSProperties = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.55 : 1,
+  };
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={`group flex items-center gap-1.5 rounded-xl px-2 py-2 text-left transition ${
+        selected
+          ? "bg-[#F1F0EC] ring-1 ring-[#D0CEC6]"
+          : "hover:bg-[#FAF9F7]"
+      }`}
+    >
+      <button
+        type="button"
+        {...attributes}
+        {...listeners}
+        aria-label={`Reorder question ${index + 1}`}
+        className="cursor-grab rounded p-0.5 text-[#A3A3A3] opacity-60 transition hover:bg-[#E5E5E3] hover:text-[#191919] group-hover:opacity-100 active:cursor-grabbing"
+      >
+        <GripVertical className="h-3.5 w-3.5" />
+      </button>
+
+      <button
+        type="button"
+        onClick={onSelect}
+        className="flex min-w-0 flex-1 items-center gap-2 text-left"
+      >
+        <QuestionTypeBadge type={question.type} number={index + 1} />
+        <span className="truncate text-[13px] font-medium text-[#191919]">
+          {question.title || "Untitled question"}
+        </span>
+      </button>
+
+      <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onDuplicate();
+          }}
+          title="Duplicate question"
+          aria-label={`Duplicate question ${index + 1}`}
+          className="rounded p-1 text-[#737373] hover:bg-[#E5E5E3] hover:text-[#191919]"
+        >
+          <Copy className="h-3 w-3" />
+        </button>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete();
+          }}
+          title="Delete question"
+          aria-label={`Delete question ${index + 1}`}
+          className="rounded p-1 text-[#737373] hover:bg-rose-50 hover:text-rose-600"
+        >
+          <Trash2 className="h-3 w-3" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+interface BuilderLeftPanelProps {
+  pages?: FormPage[];
+  questions: Question[];
+  selectedId: string | "welcome" | "ending" | null;
+  welcomeEnabled?: boolean;
+  onSelectQuestion: (id: string) => void;
+  onSelectWelcome?: () => void;
+  onSelectEnding: () => void;
+  onOpenAddContent: (pageId?: string) => void;
+  onAddPage?: () => void;
+  onRenamePage?: (pageId: string, title: string) => void;
+  onDeletePage?: (pageId: string) => void;
+  onReorder: (orderedIds: string[]) => void;
+  onDuplicateQuestion: (question: Question) => void;
+  onDeleteQuestion: (question: Question) => void;
+}
+
+export function BuilderLeftPanel({
+  pages = [],
+  questions,
+  selectedId,
+  welcomeEnabled = false,
+  onSelectQuestion,
+  onSelectWelcome,
+  onSelectEnding,
+  onOpenAddContent,
+  onAddPage,
+  onRenamePage,
+  onDeletePage,
+  onReorder,
+  onDuplicateQuestion,
+  onDeleteQuestion,
+}: BuilderLeftPanelProps) {
+  const [editingPageId, setEditingPageId] = useState<string | null>(null);
+  const [pageDraftTitle, setPageDraftTitle] = useState("");
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: { distance: 5 },
+    }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+    const oldIndex = questions.findIndex((q) => q.id === active.id);
+    const newIndex = questions.findIndex((q) => q.id === over.id);
+    if (oldIndex === -1 || newIndex === -1) return;
+    const reordered = arrayMove(questions, oldIndex, newIndex);
+    onReorder(reordered.map((q) => q.id));
+  };
+
+  const sortedPages = [...pages].sort((a, b) => a.position - b.position);
+  const hasMultiplePages = sortedPages.length > 1;
+  const globalIndexById = new Map(questions.map((q, i) => [q.id, i]));
+
+  return (
+    <aside className="flex h-full w-68 shrink-0 flex-col border-r border-[#E6E4DE] bg-white">
+      {/* Header */}
+      <div className="flex items-center justify-between border-b border-[#E6E4DE] px-4 py-3">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#86867F]">
+          Form Outline
+        </span>
+        <div className="flex items-center gap-1">
+          {onAddPage && (
+            <button
+              type="button"
+              onClick={onAddPage}
+              aria-label="Add page"
+              title="Add page"
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E6E4DE] bg-white text-[#585852] transition hover:bg-[#F6F6F4] hover:text-[#141413]"
+            >
+              <FilePlus2 className="h-3.5 w-3.5" />
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => onOpenAddContent()}
+            aria-label="Add content"
+            title="Add content"
+            className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#E6E4DE] bg-white text-[#141413] transition hover:bg-[#F6F6F4]"
+          >
+            <Plus className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Welcome Screen entry */}
+      {onSelectWelcome && (
+        <div className="border-b border-[#F0F0EE] px-2.5 py-2">
+          <button
+            type="button"
+            onClick={onSelectWelcome}
+            className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[13px] font-medium transition ${
+              selectedId === "welcome"
+                ? "bg-[#F3F3F2] text-[#191919] ring-1 ring-[#D4D4D1]"
+                : "text-[#5E5E5E] hover:bg-[#F7F7F6] hover:text-[#191919]"
+            }`}
+          >
+            <span className="flex items-center gap-2 truncate">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-blue-50 text-blue-700">
+                <Sparkles className="h-3.5 w-3.5" />
+              </span>
+              <span className="truncate">Welcome screen</span>
+            </span>
+            <span
+              className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
+                welcomeEnabled
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "bg-[#F3F3F2] text-[#8C8C8C]"
+              }`}
+            >
+              {welcomeEnabled ? "On" : "Off"}
+            </span>
+          </button>
+        </div>
+      )}
+
+      {/* Questions list (grouped by page when > 1 page) */}
+      <div className="flex-1 overflow-y-auto p-2.5">
+        {questions.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-[#E5E5E3] p-4 text-center">
+            <p className="text-xs text-[#737373]">No questions yet.</p>
+            <button
+              type="button"
+              onClick={() => onOpenAddContent()}
+              className="mt-2 text-xs font-medium text-[#0445AF] hover:underline"
+            >
+              + Add first question
+            </button>
+          </div>
+        ) : (
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleDragEnd}
+          >
+            <SortableContext
+              items={questions.map((q) => q.id)}
+              strategy={verticalListSortingStrategy}
+            >
+              {hasMultiplePages ? (
+                <div className="space-y-4">
+                  {sortedPages.map((page) => {
+                    const pageQuestions = questions.filter(
+                      (q) =>
+                        q.page_id === page.id ||
+                        (!q.page_id && page.position === 0)
+                    );
+                    return (
+                      <div key={page.id} className="space-y-1">
+                        <div className="flex items-center justify-between px-1.5 py-1">
+                          {editingPageId === page.id ? (
+                            <input
+                              type="text"
+                              autoFocus
+                              value={pageDraftTitle}
+                              onChange={(e) => setPageDraftTitle(e.target.value)}
+                              onBlur={() => {
+                                if (onRenamePage && pageDraftTitle.trim()) {
+                                  onRenamePage(page.id, pageDraftTitle.trim());
+                                }
+                                setEditingPageId(null);
+                              }}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter") {
+                                  if (onRenamePage && pageDraftTitle.trim()) {
+                                    onRenamePage(page.id, pageDraftTitle.trim());
+                                  }
+                                  setEditingPageId(null);
+                                } else if (e.key === "Escape") {
+                                  setEditingPageId(null);
+                                }
+                              }}
+                              className="w-full rounded border border-[#191919] px-1.5 py-0.5 text-xs font-semibold text-[#191919] outline-none"
+                            />
+                          ) : (
+                            <button
+                              type="button"
+                              onDoubleClick={() => {
+                                setEditingPageId(page.id);
+                                setPageDraftTitle(page.title);
+                              }}
+                              title="Double-click to rename page"
+                              className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#737373] hover:text-[#191919]"
+                            >
+                              {page.title}
+                            </button>
+                          )}
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => onOpenAddContent(page.id)}
+                              title={`Add question to ${page.title}`}
+                              className="rounded p-0.5 text-[#8C8C8C] hover:bg-[#F3F3F2] hover:text-[#191919]"
+                            >
+                              <Plus className="h-3 w-3" />
+                            </button>
+                            {onDeletePage && sortedPages.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => onDeletePage(page.id)}
+                                title={`Delete ${page.title}`}
+                                className="rounded p-0.5 text-[#8C8C8C] hover:bg-rose-50 hover:text-rose-600"
+                              >
+                                <Trash2 className="h-3 w-3" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        {pageQuestions.length === 0 ? (
+                          <p className="px-2 py-1.5 text-[11px] text-[#A3A3A3]">
+                            Empty page
+                          </p>
+                        ) : (
+                          pageQuestions.map((question) => (
+                            <SortableQuestionRow
+                              key={question.id}
+                              question={question}
+                              index={globalIndexById.get(question.id) ?? 0}
+                              selected={selectedId === question.id}
+                              onSelect={() => onSelectQuestion(question.id)}
+                              onDuplicate={() => onDuplicateQuestion(question)}
+                              onDelete={() => onDeleteQuestion(question)}
+                            />
+                          ))
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="space-y-1">
+                  {questions.map((question, idx) => (
+                    <SortableQuestionRow
+                      key={question.id}
+                      question={question}
+                      index={idx}
+                      selected={selectedId === question.id}
+                      onSelect={() => onSelectQuestion(question.id)}
+                      onDuplicate={() => onDuplicateQuestion(question)}
+                      onDelete={() => onDeleteQuestion(question)}
+                    />
+                  ))}
+                </div>
+              )}
+            </SortableContext>
+          </DndContext>
+        )}
+
+        <button
+          type="button"
+          onClick={() => onOpenAddContent()}
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-[#D4D4D1] px-3 py-2 text-xs font-medium text-[#5E5E5E] transition hover:border-[#191919] hover:bg-[#FAFAFA] hover:text-[#191919]"
+        >
+          <Plus className="h-3.5 w-3.5" />
+          <span>Add content</span>
+        </button>
+      </div>
+
+      {/* Endings section */}
+      <div className="border-t border-[#E5E5E3] p-2.5">
+        <div className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#8C8C8C]">
+          Endings
+        </div>
+        <button
+          type="button"
+          onClick={onSelectEnding}
+          className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] font-medium transition ${
+            selectedId === "ending"
+              ? "bg-[#F3F3F2] text-[#191919] ring-1 ring-[#D4D4D1]"
+              : "text-[#5E5E5E] hover:bg-[#F7F7F6] hover:text-[#191919]"
+          }`}
+        >
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-emerald-50 text-emerald-700">
+            <HeartHandshake className="h-3.5 w-3.5" />
+          </span>
+          <span className="truncate">Thank you screen</span>
+        </button>
+      </div>
+    </aside>
+  );
+}

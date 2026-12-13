@@ -1,0 +1,31 @@
+export const ffTokens = {
+  colors: {
+    bgApp: "#F5F6FA",
+    bgSurface: "#FFFFFF",
+    bgSubtle: "#F8F9FC",
+    bgHover: "#F2F4F9",
+    borderSubtle: "#E2E6F0",
+    borderStrong: "#CBD2E1",
+    inkPrimary: "#171923",
+    inkSecondary: "#747B8C",
+    inkMuted: "#8F96A6",
+    accentPrimary: "#4F46E5",
+    accentHover: "#4338CA",
+    accentSoft: "#EEF2FF",
+    success: "#059669",
+    warning: "#D97706",
+    danger: "#E11D48",
+  },
+  radii: {
+    sm: "8px",
+    md: "12px",
+    lg: "16px",
+    pill: "9999px",
+  },
+  shadows: {
+    xs: "0 1px 2px rgba(23, 25, 35, 0.04)",
+    cardHover: "0 12px 32px -12px rgba(23, 25, 35, 0.12)",
+    glass: "0 8px 32px -8px rgba(23, 25, 35, 0.08)",
+    modal: "0 24px 64px -16px rgba(23, 25, 35, 0.24)",
+  },
+} as const;
